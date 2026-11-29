@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Plus, Edit2, Trash2, FolderTree, X, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { Plus, PencilSimple, Trash, X } from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { Category } from "@/types";
@@ -95,7 +95,7 @@ export default function AdminCategoriesPage({
           <Button
             variant="amber"
             size="sm"
-            leftIcon={<Plus className="w-4 h-4" />}
+            leftIcon={<Plus className="w-4 h-4" weight="bold" />}
             onClick={handleOpenCreate}
             className="font-bold text-xs"
           >
@@ -166,7 +166,7 @@ export default function AdminCategoriesPage({
                       className="p-1.5 rounded-lg text-amber-700 hover:bg-amber-100 transition-colors"
                       title="Edit Category"
                     >
-                      <Edit2 className="w-4 h-4" />
+                      <PencilSimple className="w-4 h-4" weight="duotone" />
                     </button>
                     <button
                       type="button"
@@ -178,7 +178,7 @@ export default function AdminCategoriesPage({
                       className="p-1.5 rounded-lg text-red-600 hover:bg-red-100 transition-colors"
                       title="Delete"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash className="w-4 h-4" weight="duotone" />
                     </button>
                   </div>
                 </div>
@@ -204,7 +204,7 @@ export default function AdminCategoriesPage({
               onClick={() => setIsModalOpen(false)}
               className="text-charcoal-subtle hover:text-charcoal p-1"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" weight="bold" />
             </button>
           </div>
 

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ShieldX, Lock, ArrowLeft, ArrowRight, Building2, HelpCircle } from "lucide-react";
+import { ShieldSlash, LockKey, ArrowLeft, ArrowRight } from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Button } from "@/components/ui/Button";
 
@@ -18,12 +18,12 @@ export default function UnauthorizedPage() {
           href="/"
           className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-xs font-semibold group"
         >
-          <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" weight="bold" />
           <span>Return to Public Website</span>
         </Link>
 
         <div className="flex items-center gap-2 text-xs text-amber-300 font-semibold bg-white/10 px-3 py-1 rounded-full border border-white/15">
-          <ShieldX className="w-3.5 h-3.5 text-red-400" />
+          <ShieldSlash className="w-3.5 h-3.5 text-red-400" weight="duotone" />
           <span>Access Restricted</span>
         </div>
       </header>
@@ -33,7 +33,7 @@ export default function UnauthorizedPage() {
         <div className="bg-[#0B241B] rounded-3xl border border-white/20 p-6 sm:p-9 shadow-2xl backdrop-blur-xl text-center space-y-6">
           {/* Lock Badge */}
           <div className="w-16 h-16 rounded-3xl bg-red-500/10 text-red-400 border border-red-500/30 flex items-center justify-center mx-auto shadow-inner">
-            <Lock className="w-8 h-8" />
+            <LockKey className="w-8 h-8" weight="duotone" />
           </div>
 
           {/* Copy */}
@@ -57,7 +57,7 @@ export default function UnauthorizedPage() {
               variant="amber"
               size="lg"
               className="w-full font-bold shadow-lg shadow-amber-950/60"
-              rightIcon={<ArrowRight className="w-4 h-4 ml-1" />}
+              rightIcon={<ArrowRight className="w-4 h-4 ml-1" weight="bold" />}
             >
               Sign In to Staff Account
             </Button>
@@ -67,7 +67,7 @@ export default function UnauthorizedPage() {
               variant="secondary"
               size="default"
               className="w-full text-white bg-white/10 hover:bg-white/15 border-white/15"
-              leftIcon={<ArrowLeft className="w-4 h-4 mr-1" />}
+              leftIcon={<ArrowLeft className="w-4 h-4 mr-1" weight="bold" />}
             >
               Return to Catalog
             </Button>

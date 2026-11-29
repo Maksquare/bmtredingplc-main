@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Cookie, Check, ShieldCheck, X } from "lucide-react";
+import { Cookie, X } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/Button";
 
 export function CookieConsent() {
@@ -64,7 +64,7 @@ export function CookieConsent() {
     >
       <div className="flex items-start gap-3">
         <div className="w-9 h-9 rounded-xl bg-amber-pale text-amber-oak flex items-center justify-center shrink-0 border border-amber-oak/20">
-          <Cookie className="w-5 h-5" />
+          <Cookie className="w-5 h-5" weight="duotone" />
         </div>
         <div className="space-y-1.5 flex-1 min-w-0">
           <h3 className="font-display font-bold text-sm text-charcoal">
@@ -128,7 +128,7 @@ export function CookieConsent() {
           className="text-charcoal-subtle hover:text-charcoal p-1"
           aria-label="Dismiss cookie notice"
         >
-          <X className="w-4 h-4" />
+          <X className="w-4 h-4" weight="bold" />
         </button>
       </div>
     </div>

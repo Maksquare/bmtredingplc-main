@@ -2,13 +2,13 @@ import React from "react";
 import Link from "next/link";
 import {
   MapPin,
-  Phone,
-  Mail,
+  PhoneCall,
+  EnvelopeSimple,
   Factory,
   ArrowUpRight,
-  MessageSquare,
-  Send,
-} from "lucide-react";
+  WhatsappLogo,
+  TelegramLogo,
+} from "@phosphor-icons/react/ssr";
 import { siteConfig } from "@/lib/siteConfig";
 import { Container } from "@/components/ui/Container";
 
@@ -19,11 +19,11 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-gradient-to-b from-[#FCFBF8] via-[#FAF3E7] to-[#F3E5CE] text-[#141715] border-t border-[#E5DEC9]">
       <div className="pt-14 pb-8 sm:pt-20 sm:pb-10">
         <Container size="wide">
-          {/* Top 3-Column Editorial Links Grid (Inspo 00:26–00:30) */}
+          {/* Top 3-Column Editorial Links Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-[#DFD4C0]">
             {/* Col 1: Product Lineup */}
             <div className="space-y-4">
-              <h4 className="font-display text-xs font-extrabold uppercase tracking-widest text-[#C8832A]">
+              <h4 className="font-display text-xs font-extrabold uppercase tracking-widest text-[#9A5D12]">
                 Our Products
               </h4>
               <ul className="space-y-2.5 text-sm font-medium text-[#2D332F]">
@@ -33,7 +33,7 @@ export function Footer() {
                     className="hover:text-[#C8832A] transition-colors inline-flex items-center gap-1.5"
                   >
                     <span>Safarian Boards (03mm, 06mm, 08mm, 12mm)</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                    <ArrowUpRight weight="bold" className="w-3.5 h-3.5 opacity-60" />
                   </Link>
                 </li>
                 <li>
@@ -42,7 +42,7 @@ export function Footer() {
                     className="hover:text-[#C8832A] transition-colors inline-flex items-center gap-1.5"
                   >
                     <span>Plywood (16mm)</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                    <ArrowUpRight weight="bold" className="w-3.5 h-3.5 opacity-60" />
                   </Link>
                 </li>
                 <li>
@@ -51,7 +51,7 @@ export function Footer() {
                     className="hover:text-[#C8832A] font-bold text-[#0B241B] transition-colors inline-flex items-center gap-1.5"
                   >
                     <span>18mm Plywood (Special Product)</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#C8832A]" />
+                    <ArrowUpRight weight="bold" className="w-3.5 h-3.5 text-[#C8832A]" />
                   </Link>
                 </li>
                 <li>
@@ -64,7 +64,7 @@ export function Footer() {
 
             {/* Col 2: Company */}
             <div className="space-y-4">
-              <h4 className="font-display text-xs font-extrabold uppercase tracking-widest text-[#C8832A]">
+              <h4 className="font-display text-xs font-extrabold uppercase tracking-widest text-[#9A5D12]">
                 Company
               </h4>
               <ul className="space-y-2.5 text-sm font-medium text-[#2D332F]">
@@ -93,24 +93,24 @@ export function Footer() {
 
             {/* Col 3: Locations & Direct Contact */}
             <div className="space-y-4">
-              <h4 className="font-display text-xs font-extrabold uppercase tracking-widest text-[#C8832A]">
+              <h4 className="font-display text-xs font-extrabold uppercase tracking-widest text-[#9A5D12]">
                 Office, Factory &amp; Contact
               </h4>
               <ul className="space-y-3 text-xs sm:text-sm text-[#2D332F]">
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#C8832A] shrink-0 mt-0.5" />
+                  <MapPin weight="duotone" className="w-4 h-4 text-[#C8832A] shrink-0 mt-0.5" />
                   <span>
                     <strong className="text-[#141715]">Office:</strong> {siteConfig.contact.address.full}
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Factory className="w-4 h-4 text-[#0B241B] shrink-0 mt-0.5" />
+                  <Factory weight="duotone" className="w-4 h-4 text-[#0B241B] shrink-0 mt-0.5" />
                   <span>
                     <strong className="text-[#141715]">Factory:</strong> {siteConfig.contact.factory.full}
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Phone className="w-4 h-4 text-[#C8832A] shrink-0 mt-0.5" />
+                  <PhoneCall weight="duotone" className="w-4 h-4 text-[#C8832A] shrink-0 mt-0.5" />
                   <div className="flex flex-wrap gap-x-3 gap-y-1 tabular-nums">
                     <a
                       href={`tel:${siteConfig.contact.phone}`}
@@ -133,7 +133,7 @@ export function Footer() {
                   </div>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-[#C8832A] shrink-0" />
+                  <EnvelopeSimple weight="duotone" className="w-4 h-4 text-[#C8832A] shrink-0" />
                   <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-[#C8832A]">
                     {siteConfig.contact.email}
                   </a>
@@ -145,7 +145,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#128C7E] hover:bg-[#075E54] text-white text-xs font-bold transition-colors"
                   >
-                    <MessageSquare className="w-3.5 h-3.5" />
+                    <WhatsappLogo weight="duotone" className="w-4 h-4" />
                     <span>WhatsApp</span>
                   </a>
                   <a
@@ -154,7 +154,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#229ED9] hover:bg-[#1982b8] text-white text-xs font-bold transition-colors"
                   >
-                    <Send className="w-3.5 h-3.5" />
+                    <TelegramLogo weight="duotone" className="w-4 h-4" />
                     <span>Telegram</span>
                   </a>
                 </li>
@@ -162,7 +162,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Supersized Edge-to-Edge Signature Wordmark (Inspo 00:27–00:30) */}
+          {/* Supersized Edge-to-Edge Signature Wordmark */}
           <div className="py-6 sm:py-10 select-none overflow-hidden text-center" aria-hidden="true">
             <div className="font-display font-extrabold text-[clamp(2.65rem,11.2vw,9.5rem)] leading-[0.88] tracking-[-0.04em] whitespace-nowrap">
               <span className="text-[#141715]">bm</span>

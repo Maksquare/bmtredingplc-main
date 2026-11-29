@@ -4,13 +4,13 @@ import React from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Phone,
-  MessageSquare,
-  Send,
-  CheckCircle2,
+  PhoneCall,
+  WhatsappLogo,
+  TelegramLogo,
+  CheckCircle,
   MapPin,
   Factory,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Container } from "@/components/ui/Container";
 
@@ -49,7 +49,7 @@ export function CTABanner() {
                 >
                   <span>Request a Quote</span>
                   <span className="w-8 h-8 rounded-full bg-[#C8832A] text-white flex items-center justify-center transition-transform group-hover:rotate-45">
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight weight="bold" className="w-4 h-4" />
                   </span>
                 </Link>
 
@@ -63,19 +63,19 @@ export function CTABanner() {
 
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs font-bold text-[#141715]">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#C8832A]" />
+                  <CheckCircle weight="duotone" className="w-4 h-4 text-[#C8832A]" />
                   10+ Years Experience
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#C8832A]" />
+                  <CheckCircle weight="duotone" className="w-4 h-4 text-[#C8832A]" />
                   200+ Trusted Clients
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#C8832A]" />
+                  <CheckCircle weight="duotone" className="w-4 h-4 text-[#C8832A]" />
                   100% Quality
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#C8832A]" />
+                  <CheckCircle weight="duotone" className="w-4 h-4 text-[#C8832A]" />
                   Werabe Factory Direct
                 </span>
               </div>
@@ -100,7 +100,7 @@ export function CTABanner() {
 
                 <div className="space-y-3 text-xs">
                   <div className="flex items-start gap-2.5 text-white/85">
-                    <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <MapPin weight="duotone" className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                     <div>
                       <span className="text-[10px] uppercase tracking-wider text-white/55 block">
                         Office Address
@@ -112,7 +112,7 @@ export function CTABanner() {
                   </div>
 
                   <div className="flex items-start gap-2.5 text-white/85">
-                    <Factory className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <Factory weight="duotone" className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                     <div>
                       <span className="text-[10px] uppercase tracking-wider text-white/55 block">
                         Factory Location
@@ -131,10 +131,10 @@ export function CTABanner() {
                     className="flex items-center justify-between p-3 rounded-xl bg-white/10 hover:bg-white/15 transition-colors"
                   >
                     <span className="flex items-center gap-2 text-xs font-bold text-white tabular-nums">
-                      <Phone className="w-4 h-4 text-amber-300" />
+                      <PhoneCall weight="duotone" className="w-4 h-4 text-amber-300" />
                       {siteConfig.contact.phoneDisplay} (Primary)
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-amber-300" />
+                    <ArrowUpRight weight="bold" className="w-4 h-4 text-amber-300" />
                   </a>
 
                   <div className="grid grid-cols-2 gap-2 text-xs tabular-nums">
@@ -159,7 +159,7 @@ export function CTABanner() {
                       rel="noopener noreferrer"
                       className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#128C7E] hover:bg-[#075E54] text-white text-xs font-bold transition-colors"
                     >
-                      <MessageSquare className="w-3.5 h-3.5" />
+                      <WhatsappLogo weight="duotone" className="w-4 h-4" />
                       <span>WhatsApp</span>
                     </a>
                     <a
@@ -168,7 +168,7 @@ export function CTABanner() {
                       rel="noopener noreferrer"
                       className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#229ED9] hover:bg-[#1982b8] text-white text-xs font-bold transition-colors"
                     >
-                      <Send className="w-3.5 h-3.5" />
+                      <TelegramLogo weight="duotone" className="w-4 h-4" />
                       <span>Telegram</span>
                     </a>
                   </div>

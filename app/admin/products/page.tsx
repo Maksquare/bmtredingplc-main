@@ -5,26 +5,21 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Plus,
-  Search,
-  Filter,
-  Edit2,
-  Trash2,
-  CheckCircle2,
-  Eye,
+  MagnifyingGlass,
+  PencilSimple,
+  Trash,
   X,
-  Layers,
   Star,
-  Download,
-  AlertCircle,
-  AlertTriangle,
-  ExternalLink,
-  Upload,
-  Loader2,
+  DownloadSimple,
+  WarningCircle,
+  Warning,
+  ArrowSquareOut,
+  UploadSimple,
+  CircleNotch,
   Check,
   Image as ImageIcon,
-  RotateCw,
-  FileSpreadsheet,
-} from "lucide-react";
+  ArrowsClockwise,
+} from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { Product, ProductSpecs } from "@/types";
@@ -389,7 +384,7 @@ export default function AdminProductsPage({
           <Button
             variant="amber"
             size="sm"
-            leftIcon={<Plus className="w-4 h-4" />}
+            leftIcon={<Plus className="w-4 h-4" weight="bold" />}
             onClick={handleOpenCreate}
             className="font-bold text-xs"
           >
@@ -403,7 +398,7 @@ export default function AdminProductsPage({
         {undoDeletedProduct && (
           <div className="bg-amber-100 border border-amber-300 text-amber-900 px-4 py-3 rounded-2xl flex items-center justify-between shadow-xs animate-in slide-in-from-top duration-200">
             <div className="flex items-center gap-2 text-xs font-semibold">
-              <RotateCw className="w-4 h-4 text-amber-700 animate-spin" />
+              <ArrowsClockwise className="w-4 h-4 text-amber-700 animate-spin" weight="bold" />
               <span>
                 Specification &ldquo;<strong>{undoDeletedProduct.name}</strong>&rdquo; was deleted from inventory.
               </span>
@@ -421,7 +416,7 @@ export default function AdminProductsPage({
         {/* Controls Toolbar: Search, Filters, Import/Export */}
         <div className="bg-white rounded-2xl border border-cream-border/90 p-4 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-charcoal-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <MagnifyingGlass className="w-4 h-4 text-charcoal-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" weight="bold" />
             <input
               type="text"
               placeholder="Search by name, thickness (e.g. Safarian, 18mm Plywood)..."
@@ -463,7 +458,7 @@ export default function AdminProductsPage({
               size="sm"
               onClick={() => setIsImportModalOpen(true)}
               className="text-xs h-10 px-3"
-              leftIcon={<Upload className="w-3.5 h-3.5" />}
+              leftIcon={<UploadSimple className="w-3.5 h-3.5" weight="bold" />}
             >
               Import CSV
             </Button>
@@ -475,7 +470,7 @@ export default function AdminProductsPage({
               loadingText="Exporting..."
               onClick={handleExportCSV}
               className="text-xs h-10 px-3"
-              leftIcon={<Download className="w-3.5 h-3.5" />}
+              leftIcon={<DownloadSimple className="w-3.5 h-3.5" weight="bold" />}
             >
               Export CSV
             </Button>
@@ -643,7 +638,7 @@ export default function AdminProductsPage({
 
                           {p.is_featured && (
                             <span className="text-[9px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded flex items-center gap-0.5">
-                              <Star className="w-2.5 h-2.5 fill-amber-600" />
+                              <Star className="w-2.5 h-2.5 text-amber-600" weight="fill" />
                               <span>Featured</span>
                             </span>
                           )}
@@ -659,7 +654,7 @@ export default function AdminProductsPage({
                             className="p-1.5 rounded-lg text-charcoal-subtle hover:text-charcoal hover:bg-cream-surface transition-colors"
                             title="Preview Public Page"
                           >
-                            <ExternalLink className="w-3.5 h-3.5" />
+                            <ArrowSquareOut className="w-3.5 h-3.5" weight="bold" />
                           </Link>
 
                           <button
@@ -668,7 +663,7 @@ export default function AdminProductsPage({
                             className="p-1.5 rounded-lg text-amber-700 hover:bg-amber-100 transition-colors"
                             title="Edit Specification"
                           >
-                            <Edit2 className="w-3.5 h-3.5" />
+                            <PencilSimple className="w-3.5 h-3.5" weight="duotone" />
                           </button>
 
                           <button
@@ -681,7 +676,7 @@ export default function AdminProductsPage({
                             className="p-1.5 rounded-lg text-red-600 hover:bg-red-100 transition-colors"
                             title="Delete"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash className="w-3.5 h-3.5" weight="duotone" />
                           </button>
                         </div>
                       </td>
@@ -703,7 +698,7 @@ export default function AdminProductsPage({
                   primaryAction={{
                     label: "Add New Product",
                     onClick: handleOpenCreate,
-                    icon: <Plus className="w-4 h-4 mr-1" />,
+                    icon: <Plus className="w-4 h-4 mr-1" weight="bold" />,
                   }}
                   secondaryAction={
                     search || selectedCategory !== "all" || selectedStatus !== "all"
@@ -741,7 +736,7 @@ export default function AdminProductsPage({
               onClick={() => setIsModalOpen(false)}
               className="text-charcoal-subtle hover:text-charcoal p-1"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" weight="bold" />
             </button>
           </div>
 
@@ -864,7 +859,7 @@ export default function AdminProductsPage({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <label className="font-bold text-charcoal text-xs flex items-center gap-1.5">
-                    <ImageIcon className="w-4 h-4 text-amber-oak" />
+                    <ImageIcon className="w-4 h-4 text-amber-oak" weight="duotone" />
                     <span>Product Photography & Specification Imagery *</span>
                   </label>
                   <p className="text-[11px] text-charcoal-muted">
@@ -912,7 +907,7 @@ export default function AdminProductsPage({
 
               {uploadError && (
                 <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <WarningCircle className="w-4 h-4 shrink-0" weight="fill" />
                   <span>{uploadError}</span>
                 </div>
               )}
@@ -933,7 +928,7 @@ export default function AdminProductsPage({
                         <p className="text-xs font-bold text-charcoal truncate">Primary Catalog Photograph</p>
                         <p className="text-[11px] text-charcoal-muted truncate font-mono">{formData.imageUrl}</p>
                         <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 mt-1">
-                          <Check className="w-3 h-3" /> Ready for catalog
+                          <Check className="w-3 h-3" weight="bold" /> Ready for catalog
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
@@ -957,7 +952,7 @@ export default function AdminProductsPage({
                           className="p-1.5 rounded-lg text-charcoal-subtle hover:text-red-600 hover:bg-red-50 transition-colors"
                           title="Remove image"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash className="w-4 h-4" weight="duotone" />
                         </button>
                       </div>
                     </div>
@@ -981,13 +976,13 @@ export default function AdminProductsPage({
                       >
                         {isUploading ? (
                           <div className="flex flex-col items-center gap-2 text-amber-oak py-2">
-                            <Loader2 className="w-8 h-8 animate-spin" />
+                            <CircleNotch className="w-8 h-8 animate-spin" weight="bold" />
                             <span className="text-xs font-bold">Uploading specification image to server...</span>
                           </div>
                         ) : (
                           <>
                             <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-oak flex items-center justify-center">
-                              <Upload className="w-5 h-5" />
+                              <UploadSimple className="w-5 h-5" weight="duotone" />
                             </div>
                             <div>
                               <span className="text-xs font-bold text-charcoal block">
@@ -1014,7 +1009,7 @@ export default function AdminProductsPage({
                     </span>
                     {formData.imageUrl && (
                       <span className="text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
-                        <Check className="w-3 h-3" /> Image Selected
+                        <Check className="w-3 h-3" weight="bold" /> Image Selected
                       </span>
                     )}
                   </div>
@@ -1040,7 +1035,7 @@ export default function AdminProductsPage({
                           />
                           {isSelected && (
                             <div className="absolute top-1 right-1 bg-[#C8832A] text-white p-0.5 rounded-full shadow-xs">
-                              <Check className="w-3 h-3" />
+                              <Check className="w-3 h-3" weight="bold" />
                             </div>
                           )}
                         </button>
@@ -1083,7 +1078,7 @@ export default function AdminProductsPage({
                     </span>
                   </div>
                   <label className="cursor-pointer text-[11px] font-bold text-amber-oak hover:underline flex items-center gap-1">
-                    <Plus className="w-3.5 h-3.5" />
+                    <Plus className="w-3.5 h-3.5" weight="bold" />
                     <span>Upload Angle Photo</span>
                     <input
                       type="file"
@@ -1116,7 +1111,7 @@ export default function AdminProductsPage({
                           className="absolute top-0.5 right-0.5 p-0.5 rounded-full bg-red-600 text-white opacity-0 group-hover:opacity-100 transition-opacity"
                           title="Remove angle"
                         >
-                          <X className="w-3 h-3" />
+                          <X className="w-3 h-3" weight="bold" />
                         </button>
                       </div>
                     ))}
@@ -1164,7 +1159,7 @@ export default function AdminProductsPage({
             {/* Duplicate SKU / Name Warning Alert */}
             {skuError && (
               <div className="md:col-span-2 p-3 rounded-xl bg-red-50 border border-red-300 text-red-800 text-xs flex items-center gap-2 font-semibold">
-                <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+                <WarningCircle className="w-4 h-4 shrink-0 text-red-600" weight="fill" />
                 <span>{skuError}</span>
               </div>
             )}
@@ -1199,7 +1194,7 @@ export default function AdminProductsPage({
           </p>
 
           <div className="p-4 rounded-2xl border-2 border-dashed border-cream-border bg-cream-surface/40 text-center space-y-3">
-            <Upload className="w-8 h-8 text-amber-oak mx-auto" />
+            <UploadSimple className="w-8 h-8 text-amber-oak mx-auto" weight="duotone" />
             <div>
               <span className="font-bold text-sm text-charcoal block">
                 Drag &amp; drop your contractor inventory sheet (.csv, .xlsx)
@@ -1241,7 +1236,7 @@ export default function AdminProductsPage({
           {importErrors.length > 0 && (
             <div className="p-4 rounded-xl bg-amber-50 border border-amber-300 space-y-2">
               <div className="flex items-center gap-1.5 font-bold text-amber-900 text-xs">
-                <AlertTriangle className="w-4 h-4 text-amber-700" />
+                <Warning className="w-4 h-4 text-amber-700" weight="fill" />
                 <span>Partial Validation Diagnostics ({importErrors.length} notices)</span>
               </div>
               <ul className="space-y-1 text-amber-800 text-[11px]">

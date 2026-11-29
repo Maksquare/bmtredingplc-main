@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Clock, ShieldAlert, LogIn, RefreshCw } from "lucide-react";
+import { Clock, SignIn, ArrowsClockwise } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/Button";
 
 interface SessionTimeoutModalProps {
@@ -50,7 +50,7 @@ export function SessionTimeoutModal({
     >
       <div className="bg-white rounded-3xl max-w-md w-full border border-cream-border p-6 sm:p-8 shadow-2xl text-center space-y-5 animate-in zoom-in-95 duration-200">
         <div className="w-14 h-14 rounded-2xl bg-amber-100 text-amber-800 border border-amber-300 flex items-center justify-center mx-auto shadow-inner">
-          <Clock className="w-7 h-7 animate-pulse" />
+          <Clock className="w-7 h-7 animate-pulse" weight="duotone" />
         </div>
 
         <div className="space-y-2">
@@ -77,7 +77,7 @@ export function SessionTimeoutModal({
             size="default"
             onClick={onStayLoggedIn}
             className="w-full justify-center text-xs sm:text-sm font-bold shadow-md"
-            leftIcon={<RefreshCw className="w-4 h-4" />}
+            leftIcon={<ArrowsClockwise className="w-4 h-4" weight="bold" />}
           >
             Stay Signed In
           </Button>
@@ -87,7 +87,7 @@ export function SessionTimeoutModal({
             size="default"
             onClick={onLogout}
             className="w-full justify-center text-xs sm:text-sm font-semibold"
-            leftIcon={<LogIn className="w-4 h-4" />}
+            leftIcon={<SignIn className="w-4 h-4" weight="bold" />}
           >
             Log Out Now
           </Button>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, Edit2, Trash2, X, ExternalLink } from "lucide-react";
+import { Plus, PencilSimple, Trash, X, ArrowSquareOut } from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { Partner } from "@/types";
@@ -95,7 +95,7 @@ export default function AdminPartnersPage({
           <Button
             variant="amber"
             size="sm"
-            leftIcon={<Plus className="w-4 h-4" />}
+            leftIcon={<Plus className="w-4 h-4" weight="bold" />}
             onClick={handleOpenCreate}
             className="font-bold text-xs"
           >
@@ -128,7 +128,7 @@ export default function AdminPartnersPage({
                       className="p-1.5 rounded-lg text-charcoal-subtle hover:text-forest hover:bg-cream transition-colors"
                       title="Visit website"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <ArrowSquareOut className="w-3.5 h-3.5" weight="bold" />
                     </a>
                   )}
                   <button
@@ -137,7 +137,7 @@ export default function AdminPartnersPage({
                     className="p-1.5 rounded-lg text-amber-700 hover:bg-amber-100 transition-colors"
                     title="Edit"
                   >
-                    <Edit2 className="w-3.5 h-3.5" />
+                    <PencilSimple className="w-3.5 h-3.5" weight="duotone" />
                   </button>
                   <button
                     type="button"
@@ -149,7 +149,7 @@ export default function AdminPartnersPage({
                     className="p-1.5 rounded-lg text-red-600 hover:bg-red-100 transition-colors"
                     title="Delete"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash className="w-3.5 h-3.5" weight="duotone" />
                   </button>
                 </div>
               </div>
@@ -183,7 +183,7 @@ export default function AdminPartnersPage({
               onClick={() => setIsModalOpen(false)}
               className="text-charcoal-subtle hover:text-charcoal p-1"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" weight="bold" />
             </button>
           </div>
 

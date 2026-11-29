@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { CaretDown } from "@phosphor-icons/react";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -87,7 +87,7 @@ export function FAQSection() {
                         : "bg-[#F4EFE6] text-[#0B241B] hover:bg-[#C8832A]/20"
                     }`}
                   >
-                    <ChevronDown className="w-4 h-4" />
+                    <CaretDown weight="bold" className="w-4 h-4" />
                   </span>
                 </button>
 

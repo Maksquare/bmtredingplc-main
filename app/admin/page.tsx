@@ -4,25 +4,18 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   FileText,
-  Layers,
-  MessageSquare,
-  TrendingUp,
-  Clock,
-  CheckCircle2,
-  AlertCircle,
-  AlertTriangle,
+  Stack,
+  ChatCircleDots,
+  CheckCircle,
+  Warning,
   Plus,
   ArrowRight,
-  Building2,
-  Phone,
-  HardDrive,
-  Eye,
-  ExternalLink,
-  RotateCw,
-  Calendar,
+  Buildings,
+  HardDrives,
+  ArrowsClockwise,
+  CalendarBlank,
   Truck,
-  Package,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { Button } from "@/components/ui/Button";
@@ -88,7 +81,7 @@ export default function AdminDashboardPage({
               href="/admin/products?action=new"
               variant="amber"
               size="sm"
-              leftIcon={<Plus className="w-4 h-4" />}
+              leftIcon={<Plus className="w-4 h-4" weight="bold" />}
               className="text-xs font-bold"
             >
               Add Product
@@ -101,7 +94,7 @@ export default function AdminDashboardPage({
         {/* Date Range Selector & Stale Data Refresh Ticker */}
         <div className="bg-white p-4 rounded-2xl border border-cream-border/90 shadow-2xs flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-amber-oak" />
+            <CalendarBlank className="w-4 h-4 text-amber-oak" weight="duotone" />
             <span className="text-xs font-bold text-charcoal">Report Scope:</span>
             <div className="flex items-center gap-1 bg-cream-surface/80 p-1 rounded-xl border border-cream-border">
               {[
@@ -136,7 +129,7 @@ export default function AdminDashboardPage({
               loadingText="Syncing..."
               onClick={handleRefreshData}
               className="text-xs h-8 px-2.5"
-              leftIcon={<RotateCw className="w-3.5 h-3.5" />}
+              leftIcon={<ArrowsClockwise className="w-3.5 h-3.5" weight="bold" />}
             >
               Refresh
             </Button>
@@ -147,7 +140,7 @@ export default function AdminDashboardPage({
         {lowStockProducts.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-300 flex items-start gap-3 shadow-2xs">
-              <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+              <Warning className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" weight="fill" />
               <div className="space-y-1 flex-1 text-xs">
                 <div className="flex justify-between items-center">
                   <span className="font-bold text-amber-900">
@@ -176,7 +169,7 @@ export default function AdminDashboardPage({
           <EmptyState
             title="No Commercial Activity in Selected Range"
             description="No quote requests or client inquiries occurred during this selected period."
-            icon={Calendar}
+            icon={CalendarBlank}
             badge="0 Transactions"
             primaryAction={{
               label: "Reset to This Month",
@@ -194,7 +187,7 @@ export default function AdminDashboardPage({
                 Contractor RFQs
               </span>
               <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
-                <FileText className="w-4 h-4" />
+                <FileText className="w-4 h-4" weight="duotone" />
               </div>
             </div>
             <div className="mt-3 flex items-baseline justify-between">
@@ -219,7 +212,7 @@ export default function AdminDashboardPage({
                 Timber Products
               </span>
               <div className="w-9 h-9 rounded-xl bg-forest/10 text-forest flex items-center justify-center">
-                <Layers className="w-4 h-4" />
+                <Stack className="w-4 h-4" weight="duotone" />
               </div>
             </div>
             <div className="mt-3 flex items-baseline justify-between">
@@ -242,7 +235,7 @@ export default function AdminDashboardPage({
                 Client Inquiries
               </span>
               <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center">
-                <MessageSquare className="w-4 h-4" />
+                <ChatCircleDots className="w-4 h-4" weight="duotone" />
               </div>
             </div>
             <div className="mt-3 flex items-baseline justify-between">
@@ -267,7 +260,7 @@ export default function AdminDashboardPage({
                 Partner Companies
               </span>
               <div className="w-9 h-9 rounded-xl bg-amber-oak/10 text-amber-oak flex items-center justify-center">
-                <Building2 className="w-4 h-4" />
+                <Buildings className="w-4 h-4" weight="duotone" />
               </div>
             </div>
             <div className="mt-3 flex items-baseline justify-between">
@@ -303,7 +296,7 @@ export default function AdminDashboardPage({
                   className="text-xs font-bold text-forest hover:text-amber-oak transition-colors flex items-center gap-1"
                 >
                   <span>View All</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5" weight="bold" />
                 </Link>
               </div>
 
@@ -387,7 +380,7 @@ export default function AdminDashboardPage({
                   className="p-3 rounded-xl bg-cream-surface hover:bg-cream-border/80 transition-all text-center flex flex-col items-center gap-1.5 group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-700 flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <Plus className="w-4 h-4" />
+                    <Plus className="w-4 h-4" weight="bold" />
                   </div>
                   <span className="text-xs font-bold text-charcoal">New Product</span>
                 </Link>
@@ -397,7 +390,7 @@ export default function AdminDashboardPage({
                   className="p-3 rounded-xl bg-cream-surface hover:bg-cream-border/80 transition-all text-center flex flex-col items-center gap-1.5 group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-forest/10 text-forest flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <FileText className="w-4 h-4" />
+                    <FileText className="w-4 h-4" weight="duotone" />
                   </div>
                   <span className="text-xs font-bold text-charcoal">Process RFQs</span>
                 </Link>
@@ -407,7 +400,7 @@ export default function AdminDashboardPage({
                   className="p-3 rounded-xl bg-cream-surface hover:bg-cream-border/80 transition-all text-center flex flex-col items-center gap-1.5 group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-amber-oak/10 text-amber-oak flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <Building2 className="w-4 h-4" />
+                    <Buildings className="w-4 h-4" weight="duotone" />
                   </div>
                   <span className="text-xs font-bold text-charcoal">Testimonials</span>
                 </Link>
@@ -417,7 +410,7 @@ export default function AdminDashboardPage({
                   className="p-3 rounded-xl bg-cream-surface hover:bg-cream-border/80 transition-all text-center flex flex-col items-center gap-1.5 group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-700 flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <Building2 className="w-4 h-4" />
+                    <Buildings className="w-4 h-4" weight="duotone" />
                   </div>
                   <span className="text-xs font-bold text-charcoal">Yard Settings</span>
                 </Link>
@@ -520,7 +513,7 @@ export default function AdminDashboardPage({
             <div className="bg-white rounded-2xl border border-cream-border/90 p-5 shadow-2xs space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Truck className="w-4 h-4 text-amber-oak" />
+                  <Truck className="w-4 h-4 text-amber-oak" weight="duotone" />
                   <h3 className="font-display text-sm font-bold text-charcoal">
                     Dry Port Telemetry Widget
                   </h3>
@@ -531,7 +524,7 @@ export default function AdminDashboardPage({
               {partialWidgetError ? (
                 <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 space-y-2">
                   <div className="flex items-center gap-1.5 font-bold text-xs">
-                    <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
+                    <Warning className="w-4 h-4 text-red-600 shrink-0" weight="fill" />
                     <span>Widget Connection Timeout</span>
                   </div>
                   <p className="text-[11px] text-red-700 leading-tight">
@@ -544,7 +537,7 @@ export default function AdminDashboardPage({
                     loadingText="Retrying widget..."
                     onClick={handleRetryWidget}
                     className="text-xs h-7 px-2.5 border-red-300 text-red-800 hover:bg-red-100"
-                    leftIcon={<RotateCw className="w-3 h-3" />}
+                    leftIcon={<ArrowsClockwise className="w-3 h-3" weight="bold" />}
                   >
                     Retry Just This Widget
                   </Button>
@@ -552,7 +545,7 @@ export default function AdminDashboardPage({
               ) : (
                 <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 space-y-1">
                   <div className="flex items-center gap-1.5 font-bold text-xs text-emerald-900">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    <CheckCircle className="w-3.5 h-3.5 text-emerald-600" weight="fill" />
                     <span>Werabe Factory Sync: Online</span>
                   </div>
                   <p className="text-[11px] text-emerald-700">
@@ -565,7 +558,7 @@ export default function AdminDashboardPage({
             {/* Storage & Database Health Box */}
             <div className="bg-[#0B241B] text-white rounded-2xl p-5 border border-white/15 space-y-3 shadow-md">
               <div className="flex items-center gap-2 text-xs font-bold text-amber-300">
-                <HardDrive className="w-4 h-4" />
+                <HardDrives className="w-4 h-4" weight="duotone" />
                 <span>System Architecture Status</span>
               </div>
               <p className="text-xs text-white/80 leading-relaxed">

@@ -3,14 +3,14 @@
 import React, { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import {
-  Search,
+  MagnifyingGlass,
   SlidersHorizontal,
   X,
-  RotateCcw,
-  Sparkles,
-  Layers,
-  ArrowUpDown,
-} from "lucide-react";
+  ArrowCounterClockwise,
+  CrownSimple,
+  Stack,
+  ArrowsDownUp,
+} from "@phosphor-icons/react";
 import { Product, Category } from "@/types";
 import { ProductCard } from "@/components/products/ProductCard";
 import { Button } from "@/components/ui/Button";
@@ -170,7 +170,7 @@ export function ProductFilterGrid({
           {/* Search & Sort */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <div className="relative flex-1 sm:w-72">
-              <Search className="w-4 h-4 text-charcoal-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <MagnifyingGlass weight="bold" className="w-4 h-4 text-charcoal-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
@@ -186,13 +186,13 @@ export function ProductFilterGrid({
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-charcoal-subtle hover:text-charcoal"
                   aria-label="Clear search"
                 >
-                  <X className="w-4 h-4" />
+                  <X weight="bold" className="w-4 h-4" />
                 </button>
               )}
             </div>
 
             <div className="flex items-center gap-2 bg-cream/40 border border-cream-border rounded-xl px-3 py-2">
-              <ArrowUpDown className="w-4 h-4 text-charcoal-subtle shrink-0" />
+              <ArrowsDownUp weight="duotone" className="w-4 h-4 text-charcoal-subtle shrink-0" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as "featured" | "thickness" | "name")}
@@ -211,7 +211,7 @@ export function ProductFilterGrid({
         <div className="pt-4 border-t border-cream-border/70 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-charcoal-subtle mr-1">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-amber-oak" />
+              <SlidersHorizontal weight="duotone" className="w-4 h-4 text-amber-oak" />
               Thickness:
             </span>
 
@@ -231,7 +231,7 @@ export function ProductFilterGrid({
                       : "bg-cream/60 text-charcoal border-cream-border hover:border-forest"
                   }`}
                 >
-                  <Layers className="w-3 h-3" />
+                  <Stack weight="duotone" className="w-3.5 h-3.5" />
                   <span>{t}</span>
                 </button>
               );
@@ -246,7 +246,7 @@ export function ProductFilterGrid({
                   : "bg-amber-oak/15 text-amber-900 border-amber-oak/40 hover:bg-amber-oak/25"
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <CrownSimple weight="duotone" className="w-4 h-4" />
               <span>18mm Special Product</span>
             </button>
           </div>
@@ -257,7 +257,7 @@ export function ProductFilterGrid({
               variant="ghost"
               size="sm"
               onClick={clearFilters}
-              leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
+              leftIcon={<ArrowCounterClockwise weight="bold" className="w-3.5 h-3.5" />}
               className="text-xs font-bold text-charcoal-light hover:text-amber-oak"
             >
               Clear Filters
@@ -283,13 +283,13 @@ export function ProductFilterGrid({
       {/* Product Grid or Friendly Empty State */}
       {filteredProducts.length === 0 ? (
         <EmptyState
-          icon={RotateCcw}
+          icon={ArrowCounterClockwise}
           title="No products match those filters"
           description="Try clearing your active thickness or search filters to view both Safarian (03mm–12mm) and Plywood (16mm / 18mm Special Product)."
           primaryAction={{
             label: "Clear All Filters",
             onClick: clearFilters,
-            icon: <RotateCcw className="w-4 h-4" />,
+            icon: <ArrowCounterClockwise weight="bold" className="w-4 h-4" />,
           }}
         />
       ) : (

@@ -1,5 +1,5 @@
 import React from "react";
-import { Star, Quote } from "lucide-react";
+import { Star, Quotes } from "@phosphor-icons/react/ssr";
 import { testimonials, partners } from "@/data/seed-data";
 import { Container } from "@/components/ui/Container";
 import { PartnerLogoBadge } from "@/components/ui/PartnerLogoBadge";
@@ -28,10 +28,10 @@ export function Testimonials() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1 text-[#C8832A]">
                     {[...Array(test.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#C8832A] text-[#C8832A]" />
+                      <Star key={i} weight="fill" className="w-4 h-4 text-[#C8832A]" />
                     ))}
                   </div>
-                  <Quote className="w-5 h-5 text-[#D8CFC0] group-hover:text-[#C8832A] transition-colors" />
+                  <Quotes weight="duotone" className="w-6 h-6 text-[#D8CFC0] group-hover:text-[#C8832A] transition-colors" />
                 </div>
 
                 {test.project_type && (

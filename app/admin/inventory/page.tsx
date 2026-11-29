@@ -3,18 +3,12 @@
 import React, { useState } from "react";
 import {
   Package,
-  AlertTriangle,
-  CheckCircle2,
-  TrendingDown,
-  TrendingUp,
-  History,
-  RotateCw,
-  Plus,
-  Minus,
+  TrendDown,
+  TrendUp,
+  ClockCounterClockwise,
   X,
-  AlertCircle,
-  ShieldCheck,
-} from "lucide-react";
+  WarningCircle,
+} from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { Button } from "@/components/ui/Button";
@@ -267,7 +261,7 @@ export default function AdminInventoryPage() {
       {/* Stock Adjustment Audit Logs */}
       <div className="bg-white rounded-2xl border border-cream-border shadow-xs p-5 space-y-4">
         <div className="flex items-center gap-2">
-          <History className="w-4 h-4 text-amber-oak" />
+          <ClockCounterClockwise className="w-4 h-4 text-amber-oak" weight="duotone" />
           <h3 className="font-display font-bold text-base text-charcoal">
             Recent Stock Adjustment Audit Trail
           </h3>
@@ -301,7 +295,7 @@ export default function AdminInventoryPage() {
                           log.delta > 0 ? "text-emerald-700" : "text-red-700"
                         }`}
                       >
-                        {log.delta > 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
+                        {log.delta > 0 ? <TrendUp className="w-3 h-3" weight="bold" /> : <TrendDown className="w-3 h-3" weight="bold" />}
                         {log.delta > 0 ? `+${log.delta}` : log.delta}
                       </span>
                     </td>
@@ -338,7 +332,7 @@ export default function AdminInventoryPage() {
           <div className="bg-white rounded-3xl max-w-md w-full border border-cream-border p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-cream-border pb-3">
               <div className="flex items-center gap-2">
-                <Package className="w-5 h-5 text-amber-oak" />
+                <Package className="w-5 h-5 text-amber-oak" weight="duotone" />
                 <h3 className="font-display font-bold text-base text-charcoal">
                   Adjust Yard Inventory
                 </h3>
@@ -348,7 +342,7 @@ export default function AdminInventoryPage() {
                 onClick={() => setIsAdjustModalOpen(false)}
                 className="p-1 rounded-lg hover:bg-cream-surface text-charcoal-subtle"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" weight="bold" />
               </button>
             </div>
 
@@ -388,7 +382,7 @@ export default function AdminInventoryPage() {
               {/* Negative Stock Warning */}
               {(selectedProduct.stock_quantity ?? 0) + adjustDelta < 0 && (
                 <div className="p-2.5 rounded-xl bg-red-50 border border-red-300 text-red-800 text-xs flex items-start gap-1.5 font-semibold">
-                  <AlertCircle className="w-4 h-4 shrink-0 text-red-600 mt-0.5" />
+                  <WarningCircle className="w-4 h-4 shrink-0 text-red-600 mt-0.5" weight="fill" />
                   <span>
                     Negative stock prohibited! Delta exceeds total available yard inventory.
                   </span>
@@ -429,7 +423,7 @@ export default function AdminInventoryPage() {
 
               {modalError && (
                 <div className="p-2.5 rounded-xl bg-red-50 border border-red-300 text-red-800 text-xs flex items-center gap-1.5">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <WarningCircle className="w-4 h-4 shrink-0" weight="fill" />
                   <span>{modalError}</span>
                 </div>
               )}

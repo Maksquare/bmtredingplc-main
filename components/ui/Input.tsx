@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { WarningCircle, CheckCircle } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -57,7 +57,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
             {showValidCheck && isValid && !error && (
               <span className="text-[11px] text-emerald-600 normal-case font-medium flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" />
+                <CheckCircle weight="duotone" className="w-3.5 h-3.5" />
                 <span>Valid</span>
               </span>
             )}
@@ -91,7 +91,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
           {error && (
             <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-red-500">
-              <AlertCircle className="w-4 h-4" />
+              <WarningCircle weight="duotone" className="w-4 h-4" />
             </div>
           )}
         </div>

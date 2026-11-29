@@ -4,39 +4,19 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  Layers,
-  Sparkles,
-  CheckCircle2,
-  AlertTriangle,
-  AlertCircle,
-  Info,
-  RotateCw,
-  Eye,
-  Sliders,
-  Send,
-  WifiOff,
-  Wifi,
-  Lock,
-  Wrench,
-  PackageSearch,
-  ExternalLink,
-  ShieldCheck,
+  Stack,
+  CrownSimple,
+  CheckCircle,
+  Warning,
+  WarningCircle,
+  ArrowsClockwise,
+  UploadSimple,
+  ArrowSquareOut,
   Check,
-  FileText,
-  Package,
-  Users,
-  Upload,
-  Download,
   Clock,
-  Tag,
-  Filter,
-  ArrowRight,
-  UserCheck,
-  Calendar,
-  Minus,
-  Plus,
-  Loader2,
-} from "lucide-react";
+  Funnel,
+  CircleNotch,
+} from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/Input";
@@ -158,7 +138,7 @@ export default function UIStatesShowcasePage() {
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div className="flex items-center gap-2.5">
               <span className="text-xs font-bold uppercase tracking-widest text-amber-400 bg-white/10 px-3.5 py-1 rounded-full border border-white/15 inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" />
+                <CrownSimple className="w-3.5 h-3.5" weight="duotone" />
                 <span>Plywood &amp; Admin Master State Machine</span>
               </span>
               <span className="text-xs text-white/50">WCAG AA Compliant</span>
@@ -268,7 +248,7 @@ export default function UIStatesShowcasePage() {
                 <div className="bg-white p-4 rounded-2xl border border-cream-border flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-forest flex items-center gap-1">
-                      <Filter className="w-3.5 h-3.5 text-amber-oak" /> Active Filter Chips:
+                      <Funnel className="w-3.5 h-3.5 text-amber-oak" weight="duotone" /> Active Filter Chips:
                     </span>
                     <span className="px-2.5 py-1 rounded-full bg-forest text-white font-bold flex items-center gap-1.5">
                       <span>Grade: {filterChipsGrade}</span>
@@ -317,7 +297,7 @@ export default function UIStatesShowcasePage() {
                 {/* End of List State */}
                 <div className="text-center py-4 border-t border-cream-border/60">
                   <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream-surface/70 border border-cream-border text-xs text-charcoal-muted">
-                    <Check className="w-3.5 h-3.5 text-forest" />
+                    <Check className="w-3.5 h-3.5 text-forest" weight="bold" />
                     <span>All specifications loaded (Safarian &amp; Plywood)</span>
                   </span>
                 </div>
@@ -328,7 +308,7 @@ export default function UIStatesShowcasePage() {
               <EmptyState
                 title="No Matching Boards Found"
                 description="No Safarian or Plywood sheets match your selected filters. Clear filters to view our full 03mm–18mm lineup."
-                icon={Layers}
+                icon={Stack}
                 badge="0 Results"
                 primaryAction={{
                   label: "Clear All Filter Chips",
@@ -479,7 +459,7 @@ export default function UIStatesShowcasePage() {
                 <div className="p-5 rounded-2xl border-2 border-dashed border-cream-border bg-cream-surface/30 text-center space-y-3">
                   {formFileStatus === "idle" && (
                     <div className="py-4 space-y-1">
-                      <Upload className="w-8 h-8 text-charcoal-subtle mx-auto" />
+                      <UploadSimple className="w-8 h-8 text-charcoal-subtle mx-auto" weight="duotone" />
                       <span className="font-bold text-xs text-charcoal block">No drawing file uploaded</span>
                       <span className="text-[11px] text-charcoal-muted">Select a simulation scenario above</span>
                     </div>
@@ -487,7 +467,7 @@ export default function UIStatesShowcasePage() {
 
                   {formFileStatus === "uploading" && (
                     <div className="py-4 space-y-2">
-                      <Loader2 className="w-6 h-6 animate-spin text-amber-oak mx-auto" />
+                      <CircleNotch className="w-6 h-6 animate-spin text-amber-oak mx-auto" weight="bold" />
                       <span className="text-xs font-bold text-charcoal block">
                         Uploading CAD Architectural Schedule... ({fileProgress}%)
                       </span>
@@ -503,7 +483,7 @@ export default function UIStatesShowcasePage() {
                   {formFileStatus === "success" && (
                     <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                        <CheckCircle className="w-4 h-4 text-emerald-600" weight="fill" />
                         <span className="font-bold">midroc_tower_formwork_schedule.dwg (2.4 MB)</span>
                       </div>
                       <span className="text-[10px] text-emerald-700 font-bold uppercase">Uploaded</span>
@@ -512,7 +492,7 @@ export default function UIStatesShowcasePage() {
 
                   {formFileStatus === "too_large" && (
                     <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-center gap-2">
-                      <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                      <Warning className="w-4 h-4 text-amber-600 shrink-0" weight="fill" />
                       <span>
                         <strong>File Too Large:</strong> 14.8 MB exceeds the 10 MB maximum upload limit for drawing specifications.
                       </span>
@@ -521,7 +501,7 @@ export default function UIStatesShowcasePage() {
 
                   {formFileStatus === "wrong_type" && (
                     <div className="p-3 rounded-xl bg-red-50 border border-red-300 text-red-800 text-xs flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+                      <WarningCircle className="w-4 h-4 text-red-600 shrink-0" weight="fill" />
                       <span>
                         <strong>Unsupported Format:</strong> Only certified CAD (.dwg, .dxf), PDF schedules, and high-res images are accepted.
                       </span>
@@ -672,7 +652,7 @@ export default function UIStatesShowcasePage() {
 
               {stockBalance + stockDelta < 0 && (
                 <div className="p-3 rounded-xl bg-red-50 border border-red-300 text-red-800 text-xs flex items-center gap-2 font-bold animate-in shake duration-200">
-                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+                  <WarningCircle className="w-4 h-4 text-red-600 shrink-0" weight="fill" />
                   <span>
                     Negative stock warning: Operation blocked! Cannot dispatch {Math.abs(stockDelta)} sheets when yard only holds {stockBalance}.
                   </span>
@@ -704,7 +684,7 @@ export default function UIStatesShowcasePage() {
               {showUndoBanner && (
                 <div className="bg-amber-100 border border-amber-300 text-amber-900 px-4 py-3 rounded-2xl flex items-center justify-between shadow-xs animate-in slide-in-from-top duration-200">
                   <div className="flex items-center gap-2 text-xs font-semibold">
-                    <RotateCw className="w-4 h-4 text-amber-700 animate-spin" />
+                    <ArrowsClockwise className="w-4 h-4 text-amber-700 animate-spin" weight="bold" />
                     <span>
                       Specification &ldquo;<strong>Plywood 18mm Special Product</strong>&rdquo; was deleted from inventory.
                     </span>
@@ -752,7 +732,7 @@ export default function UIStatesShowcasePage() {
                     <span className="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">
                       404 Not Found
                     </span>
-                    <ExternalLink className="w-3.5 h-3.5 text-charcoal-muted group-hover:text-forest" />
+                    <ArrowSquareOut className="w-3.5 h-3.5 text-charcoal-muted group-hover:text-forest" weight="bold" />
                   </div>
                   <h4 className="font-bold text-sm text-charcoal">Missing Spec Page</h4>
                   <p className="text-[11px] text-charcoal-muted">
@@ -768,7 +748,7 @@ export default function UIStatesShowcasePage() {
                     <span className="text-xs font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded">
                       403 Forbidden
                     </span>
-                    <ExternalLink className="w-3.5 h-3.5 text-charcoal-muted group-hover:text-forest" />
+                    <ArrowSquareOut className="w-3.5 h-3.5 text-charcoal-muted group-hover:text-forest" weight="bold" />
                   </div>
                   <h4 className="font-bold text-sm text-charcoal">Login Required Guard</h4>
                   <p className="text-[11px] text-charcoal-muted">
@@ -784,7 +764,7 @@ export default function UIStatesShowcasePage() {
                     <span className="text-xs font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded">
                       Maintenance Mode
                     </span>
-                    <ExternalLink className="w-3.5 h-3.5 text-charcoal-muted group-hover:text-forest" />
+                    <ArrowSquareOut className="w-3.5 h-3.5 text-charcoal-muted group-hover:text-forest" weight="bold" />
                   </div>
                   <h4 className="font-bold text-sm text-charcoal">Scheduled Inventory Upgrade</h4>
                   <p className="text-[11px] text-charcoal-muted">
@@ -801,7 +781,7 @@ export default function UIStatesShowcasePage() {
                     <span className="text-xs font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded">
                       Session Auto-Logout
                     </span>
-                    <Clock className="w-3.5 h-3.5 text-charcoal-muted group-hover:text-forest" />
+                    <Clock className="w-3.5 h-3.5 text-charcoal-muted group-hover:text-forest" weight="duotone" />
                   </div>
                   <h4 className="font-bold text-sm text-charcoal">Auto-Logout Modal</h4>
                   <p className="text-[11px] text-charcoal-muted">

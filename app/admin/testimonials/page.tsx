@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, Edit2, Trash2, Star, Quote, X, CheckCircle2 } from "lucide-react";
+import { Plus, PencilSimple, Trash, Star, X } from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { Testimonial } from "@/types";
@@ -91,7 +91,7 @@ export default function AdminTestimonialsPage({
           <Button
             variant="amber"
             size="sm"
-            leftIcon={<Plus className="w-4 h-4" />}
+            leftIcon={<Plus className="w-4 h-4" weight="bold" />}
             onClick={handleOpenCreate}
             className="font-bold text-xs"
           >
@@ -111,7 +111,7 @@ export default function AdminTestimonialsPage({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1 text-amber-500">
                     {[...Array(t.rating)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                      <Star key={i} className="w-3.5 h-3.5 text-amber-500" weight="fill" />
                     ))}
                   </div>
 
@@ -166,7 +166,7 @@ export default function AdminTestimonialsPage({
                     className="p-1.5 rounded-lg text-amber-700 hover:bg-amber-100 transition-colors"
                     title="Edit"
                   >
-                    <Edit2 className="w-3.5 h-3.5" />
+                    <PencilSimple className="w-3.5 h-3.5" weight="duotone" />
                   </button>
                   <button
                     type="button"
@@ -178,7 +178,7 @@ export default function AdminTestimonialsPage({
                     className="p-1.5 rounded-lg text-red-600 hover:bg-red-100 transition-colors"
                     title="Delete"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash className="w-3.5 h-3.5" weight="duotone" />
                   </button>
                 </div>
               </div>
@@ -203,7 +203,7 @@ export default function AdminTestimonialsPage({
               onClick={() => setIsModalOpen(false)}
               className="text-charcoal-subtle hover:text-charcoal p-1"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" weight="bold" />
             </button>
           </div>
 

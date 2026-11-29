@@ -6,14 +6,14 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
-  Phone,
-  MessageSquare,
-  Send,
+  PhoneCall,
+  WhatsappLogo,
+  TelegramLogo,
   ArrowUpRight,
   MapPin,
   Factory,
-  Layers,
-} from "lucide-react";
+  Stack,
+} from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { cn, isRouteActive } from "@/lib/utils";
 
@@ -75,7 +75,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   className="p-2 rounded-full bg-white text-[#141715] hover:bg-[#F4EFE6] active:scale-95 transition-all min-w-[42px] min-h-[42px] flex items-center justify-center border border-[#E5DEC9] shadow-2xs"
                   aria-label="Close navigation menu"
                 >
-                  <X className="w-5 h-5" />
+                  <X weight="bold" className="w-5 h-5" />
                 </button>
               </div>
 
@@ -120,6 +120,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                             </span>
                           )}
                           <ArrowUpRight
+                            weight="bold"
                             className={cn(
                               "w-4 h-4 transition-transform duration-200",
                               isActive
@@ -138,7 +139,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             {/* Bottom Contact & Locations */}
             <div className="pt-5 border-t border-[#E5DEC9] space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold text-[#0B241B] bg-[#FBF4EB] px-3.5 py-2.5 rounded-xl border border-[#C8832A]/30">
-                <Layers className="w-4 h-4 shrink-0 text-[#C8832A]" />
+                <Stack weight="duotone" className="w-4 h-4 shrink-0 text-[#C8832A]" />
                 <span>Safarian (03–12mm) • Plywood (16mm / 18mm Special)</span>
               </div>
 
@@ -150,7 +151,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 >
                   <span>Request a Quote</span>
                   <span className="w-8 h-8 rounded-full bg-[#C8832A] text-white flex items-center justify-center">
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight weight="bold" className="w-4 h-4" />
                   </span>
                 </Link>
 
@@ -159,7 +160,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                     href={`tel:${siteConfig.contact.phone}`}
                     className="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-white hover:bg-[#F4EFE6] text-xs font-bold text-[#141715] border border-[#E5DEC9] min-h-[44px]"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#C8832A]" />
+                    <PhoneCall weight="duotone" className="w-4 h-4 text-[#C8832A]" />
                     Call Us
                   </a>
                   <a
@@ -168,7 +169,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-[#128C7E] hover:bg-[#075E54] text-xs font-bold text-white min-h-[44px]"
                   >
-                    <MessageSquare className="w-3.5 h-3.5" />
+                    <WhatsappLogo weight="duotone" className="w-4 h-4" />
                     WhatsApp
                   </a>
                   <a
@@ -177,7 +178,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-[#229ED9] hover:bg-[#1982b8] text-xs font-bold text-white min-h-[44px]"
                   >
-                    <Send className="w-3.5 h-3.5" />
+                    <TelegramLogo weight="duotone" className="w-4 h-4" />
                     Telegram
                   </a>
                 </div>
@@ -185,13 +186,13 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
               <div className="text-[11px] text-[#3D4A43] space-y-1.5 pt-1 bg-white p-3 rounded-xl border border-[#E5DEC9]/80">
                 <div className="flex items-start gap-2">
-                  <MapPin className="w-3.5 h-3.5 shrink-0 text-[#C8832A] mt-0.5" />
+                  <MapPin weight="duotone" className="w-4 h-4 shrink-0 text-[#C8832A] mt-0.5" />
                   <span>
                     <strong className="text-[#141715]">Office:</strong> {siteConfig.contact.address.full}
                   </span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <Factory className="w-3.5 h-3.5 shrink-0 text-[#0B241B] mt-0.5" />
+                  <Factory weight="duotone" className="w-4 h-4 shrink-0 text-[#0B241B] mt-0.5" />
                   <span>
                     <strong className="text-[#141715]">Factory:</strong> {siteConfig.contact.factory.full}
                   </span>

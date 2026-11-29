@@ -164,3 +164,123 @@ textarea:focus-visible {
 .safe-area-inset-bottom {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
+
+/* ========================================================================
+ * Special Product (18mm Plywood) Subtle High-Craft Motion System
+ * GPU-composited sheen, soft ambient border breath & floating cadence.
+ * Automatically disabled under prefers-reduced-motion.
+ * ======================================================================== */
+@keyframes specialSheenSweep {
+  0%, 58% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  65% {
+    opacity: 0.7;
+  }
+  88% {
+    transform: translateX(260%) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes specialGlowBreath {
+  0%, 100% {
+    box-shadow: 0 18px 42px -14px rgba(200, 131, 42, 0.22), 0 8px 20px -8px rgba(11, 36, 27, 0.08);
+    border-color: rgba(200, 131, 42, 0.42);
+  }
+  50% {
+    box-shadow: 0 24px 52px -12px rgba(200, 131, 42, 0.36), 0 10px 24px -8px rgba(200, 131, 42, 0.16);
+    border-color: rgba(200, 131, 42, 0.72);
+  }
+}
+
+@keyframes specialFloatDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(5deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(4deg);
+  }
+}
+
+@keyframes specialBeaconPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.35;
+  }
+}
+
+@layer components {
+  .special-product-card {
+    position: relative;
+    overflow: hidden;
+    animation: specialGlowBreath 4.8s ease-in-out infinite;
+  }
+
+  .special-product-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(234, 168, 79, 0.14) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: 5;
+    transform: translateX(-140%) skewX(-18deg);
+    animation: specialSheenSweep 5.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .special-float-attention {
+    animation:
+      specialFloatDrift 5.2s ease-in-out infinite,
+      specialGlowBreath 4.8s ease-in-out infinite;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease;
+  }
+
+  .special-float-attention:hover,
+  .special-float-attention:focus-within {
+    animation-play-state: paused, running;
+    transform: translate3d(0, -3px, 0) rotate(0deg);
+  }
+
+  .special-beacon {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: #C8832A;
+  }
+
+  .special-beacon::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 9999px;
+    background-color: rgba(200, 131, 42, 0.55);
+    animation: specialBeaconPulse 2.4s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .special-product-card,
+  .special-product-card::after,
+  .special-float-attention,
+  .special-beacon::after {
+    animation: none !important;
+  }
+}

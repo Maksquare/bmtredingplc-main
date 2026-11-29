@@ -2,7 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
-import { Wrench, PhoneCall, MessageSquare, Send, ArrowRight, ShieldCheck } from "lucide-react";
+import {
+  Wrench,
+  PhoneCall,
+  WhatsappLogo,
+  TelegramLogo,
+  ArrowRight,
+  ShieldCheck,
+} from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -35,7 +42,7 @@ export default function MaintenancePage() {
         <Container size="narrow" className="text-center max-w-2xl space-y-8">
           <div className="inline-flex flex-col items-center">
             <div className="w-20 h-20 rounded-3xl bg-forest-surface border-2 border-amber-oak/40 text-amber-light flex items-center justify-center shadow-2xl">
-              <Wrench className="w-10 h-10" />
+              <Wrench className="w-10 h-10" weight="duotone" />
             </div>
             <span className="mt-4 px-3.5 py-1 rounded-full bg-amber-oak/20 border border-amber-oak/40 text-amber-300 text-xs font-extrabold uppercase tracking-widest">
               Scheduled Maintenance
@@ -55,7 +62,7 @@ export default function MaintenancePage() {
             <Button
               href={`tel:${siteConfig.contact.phone}`}
               variant="amber"
-              leftIcon={<PhoneCall className="w-4 h-4" />}
+              leftIcon={<PhoneCall className="w-4 h-4" weight="duotone" />}
               className="w-full sm:w-auto font-bold shadow-lg"
             >
               Call {siteConfig.contact.phoneDisplay}
@@ -63,7 +70,7 @@ export default function MaintenancePage() {
             <Button
               href={`https://wa.me/${siteConfig.contact.whatsapp.replace(/[^0-9]/g, "")}`}
               variant="outline"
-              leftIcon={<MessageSquare className="w-4 h-4" />}
+              leftIcon={<WhatsappLogo className="w-4 h-4" weight="duotone" />}
               className="w-full sm:w-auto border-emerald-400/40 text-emerald-300 hover:bg-emerald-950/50"
             >
               WhatsApp Desk
@@ -71,7 +78,7 @@ export default function MaintenancePage() {
             <Button
               href={siteConfig.contact.telegramUrl}
               variant="outline"
-              leftIcon={<Send className="w-4 h-4" />}
+              leftIcon={<TelegramLogo className="w-4 h-4" weight="duotone" />}
               className="w-full sm:w-auto border-sky-400/40 text-sky-300 hover:bg-sky-950/50"
             >
               Telegram
@@ -80,7 +87,7 @@ export default function MaintenancePage() {
 
           <div className="pt-6 border-t border-white/10 text-xs text-cream/60 flex flex-col sm:flex-row items-center justify-between gap-4">
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-amber-400" />
+              <ShieldCheck className="w-4 h-4 text-amber-400" weight="duotone" />
               <span>Office: {siteConfig.contact.address.full}</span>
             </span>
             <Link
@@ -88,7 +95,7 @@ export default function MaintenancePage() {
               className="inline-flex items-center gap-1 text-cream/50 hover:text-amber-300 transition-colors"
             >
               <span>Staff Admin Access</span>
-              <ArrowRight className="w-3 h-3" />
+              <ArrowRight className="w-3 h-3" weight="bold" />
             </Link>
           </div>
         </Container>

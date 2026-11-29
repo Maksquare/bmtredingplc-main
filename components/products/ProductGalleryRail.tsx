@@ -5,16 +5,16 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
-  ChevronLeft,
-  ChevronRight,
-  Maximize2,
-  ZoomIn,
+  CaretLeft,
+  CaretRight,
+  ArrowsOut,
+  MagnifyingGlassPlus,
   ShieldCheck,
-  CheckCircle2,
+  CheckCircle,
   Camera,
-  Box,
-  Sparkles,
-} from "lucide-react";
+  Cube,
+  CrownSimple,
+} from "@phosphor-icons/react";
 import { Product } from "@/types";
 import type { PanelGaugeSpec } from "@/components/products/PanelPrototype3D";
 
@@ -180,7 +180,7 @@ export function ProductGalleryRail({ product }: ProductGalleryRailProps) {
                 : "text-[#3D4A43] hover:text-[#141715]"
             }`}
           >
-            <Camera className="w-3.5 h-3.5" />
+            <Camera weight="duotone" className="w-3.5 h-3.5" />
             <span>Studio Photos ({images.length})</span>
           </button>
 
@@ -195,13 +195,13 @@ export function ProductGalleryRail({ product }: ProductGalleryRailProps) {
                 : "text-[#3D4A43] hover:text-[#141715]"
             }`}
           >
-            <Box className="w-3.5 h-3.5" />
+            <Cube weight="duotone" className="w-3.5 h-3.5" />
             <span>Interactive 3D Board</span>
           </button>
         </div>
 
         <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B241B]">
-          <ShieldCheck className="w-4 h-4 text-[#C8832A]" />
+          <ShieldCheck weight="duotone" className="w-4 h-4 text-[#C8832A]" />
           <span>100% Quality Inspected</span>
         </span>
       </div>
@@ -211,7 +211,7 @@ export function ProductGalleryRail({ product }: ProductGalleryRailProps) {
         <div className="rounded-3xl bg-white p-4 sm:p-5 border border-[#E5DEC9] shadow-sm space-y-3">
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="font-bold text-[#141715] inline-flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#C8832A]" />
+              <CrownSimple weight="duotone" className="w-4 h-4 text-[#C8832A]" />
               Proportional {product.name} Cross-Section Prototype
             </span>
             <button
@@ -289,7 +289,7 @@ export function ProductGalleryRail({ product }: ProductGalleryRailProps) {
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B241B]/90 backdrop-blur-md text-emerald-200 border border-emerald-400/30 text-xs font-bold shadow-sm">
-                <CheckCircle2 className="w-3.5 h-3.5" />
+                <CheckCircle weight="duotone" className="w-4 h-4" />
                 In Stock
               </span>
             )}
@@ -302,9 +302,9 @@ export function ProductGalleryRail({ product }: ProductGalleryRailProps) {
             className="absolute top-4 right-4 z-20 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#141715]/75 hover:bg-[#0B241B] text-white backdrop-blur-md border border-white/20 text-xs font-bold transition-all shadow-lg cursor-pointer"
             aria-label="Open high-resolution zoom lightbox"
           >
-            <ZoomIn className="w-3.5 h-3.5 text-[#EAA84F]" />
+            <MagnifyingGlassPlus weight="duotone" className="w-4 h-4 text-[#EAA84F]" />
             <span className="hidden sm:inline">Inspect 3.5× Zoom</span>
-            <Maximize2 className="w-3.5 h-3.5 sm:hidden" />
+            <ArrowsOut weight="bold" className="w-3.5 h-3.5 sm:hidden" />
           </button>
 
           {/* Bottom Studio Hint Gradient */}
@@ -330,7 +330,7 @@ export function ProductGalleryRail({ product }: ProductGalleryRailProps) {
                 className="absolute left-3.5 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-white/90 hover:bg-white text-[#141715] shadow-md transition-all cursor-pointer active:scale-90 opacity-85 group-hover:opacity-100"
                 aria-label="Previous studio photo"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <CaretLeft weight="bold" className="w-5 h-5" />
               </button>
               <button
                 type="button"
@@ -341,7 +341,7 @@ export function ProductGalleryRail({ product }: ProductGalleryRailProps) {
                 className="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-white/90 hover:bg-white text-[#141715] shadow-md transition-all cursor-pointer active:scale-90 opacity-85 group-hover:opacity-100"
                 aria-label="Next studio photo"
               >
-                <ChevronRight className="w-5 h-5" />
+                <CaretRight weight="bold" className="w-5 h-5" />
               </button>
             </>
           )}
@@ -393,7 +393,8 @@ export function ProductGalleryRail({ product }: ProductGalleryRailProps) {
               : "border-[#E5DEC9] bg-[#FAF5EB] text-[#0B241B] hover:border-[#C8832A]"
           }`}
         >
-          <Box
+          <Cube
+            weight="duotone"
             className={`w-5 h-5 ${
               viewerMode === "3d" ? "text-[#EAA84F]" : "text-[#C8832A]"
             }`}

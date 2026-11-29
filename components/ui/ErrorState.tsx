@@ -2,7 +2,12 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { AlertCircle, RotateCw, PhoneCall, ArrowLeft, ShieldAlert } from "lucide-react";
+import {
+  WarningCircle,
+  ArrowsClockwise,
+  PhoneCall,
+  ArrowLeft,
+} from "@phosphor-icons/react";
 import { Button } from "./Button";
 import { siteConfig } from "@/lib/siteConfig";
 import { cn } from "@/lib/utils";
@@ -52,7 +57,7 @@ export function ErrorState({
     >
       {/* Icon Badge */}
       <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-red-100/90 text-red-600 flex items-center justify-center shadow-inner border border-red-200">
-        <AlertCircle className="w-7 h-7 sm:w-8 sm:h-8" />
+        <WarningCircle className="w-7 h-7 sm:w-8 sm:h-8" weight="duotone" />
       </div>
 
       {/* Message Copy */}
@@ -73,7 +78,7 @@ export function ErrorState({
             size="sm"
             onClick={handleRetry}
             isLoading={isRetrying}
-            leftIcon={!isRetrying && <RotateCw className="w-3.5 h-3.5" />}
+            leftIcon={!isRetrying && <ArrowsClockwise className="w-3.5 h-3.5" weight="bold" />}
           >
             <span>{isRetrying ? "Retrying Connection..." : "Try Again"}</span>
           </Button>
@@ -84,7 +89,7 @@ export function ErrorState({
             variant="secondary"
             size="sm"
             href={backHref}
-            leftIcon={<ArrowLeft className="w-3.5 h-3.5" />}
+            leftIcon={<ArrowLeft className="w-3.5 h-3.5" weight="bold" />}
           >
             {backLabel}
           </Button>
@@ -98,7 +103,7 @@ export function ErrorState({
             href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
             className="font-bold text-red-900 hover:text-red-950 inline-flex items-center gap-1 underline underline-offset-2"
           >
-            <PhoneCall className="w-3 h-3" />
+            <PhoneCall className="w-3.5 h-3.5" weight="duotone" />
             <span>Call {siteConfig.contact.phoneDisplay}</span>
           </a>
         </div>

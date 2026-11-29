@@ -6,13 +6,14 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  Layers,
-  Sparkles,
+  Stack,
+  CrownSimple,
+  SealCheck,
   Factory,
   MapPin,
-  CheckCircle2,
-  Phone,
-} from "lucide-react";
+  CheckCircle,
+  PhoneCall,
+} from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Container } from "@/components/ui/Container";
 
@@ -156,7 +157,7 @@ export function Hero() {
 
       <Container size="wide" className="relative z-10">
         {/* Centered Typographic Anchor */}
-        <div className="relative max-w-6xl mx-auto text-center">
+        <div className="relative max-w-7xl mx-auto text-center">
           {/* Left Floating Card (Inspo 00:01–00:02 symmetry, 1280px+ clear clearance) */}
           <div
             ref={leftFloatRef}
@@ -166,7 +167,7 @@ export function Hero() {
               <span className="text-[10px] font-bold uppercase tracking-widest text-amber-300">
                 Safarian Series
               </span>
-              <Layers className="w-4 h-4 text-amber-300" />
+              <Stack weight="duotone" className="w-4 h-4 text-amber-300" />
             </div>
             <div className="my-3 flex flex-wrap gap-1.5">
               {["03mm", "06mm", "08mm", "12mm"].map((g) => (
@@ -186,53 +187,57 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Floating Card */}
+          {/* Right Floating Special Product Card */}
           <div
             ref={rightFloatRef}
-            className="hidden xl:flex flex-col justify-between text-left absolute right-0 top-8 w-60 p-4 rounded-2xl bg-white text-[#141715] shadow-2xl border border-[#E5DEC9] rotate-6 transition-transform duration-300 hover:rotate-0 z-20"
+            className="hidden xl:block text-left absolute right-0 top-8 w-[264px] z-20"
           >
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FBF4EB] text-[#C8832A] border border-[#C8832A]/30">
-                <Sparkles className="w-3 h-3" />
-                Special Product
-              </span>
-              <span className="text-[11px] font-bold text-[#0B241B] tabular-nums">
-                10+ Years
-              </span>
-            </div>
-
-            <div className="my-3">
-              <div className="font-display text-xl font-extrabold text-[#141715] tracking-tight">
-                18mm Plywood
+            <div className="special-product-card special-float-attention flex flex-col justify-between p-4 rounded-2xl bg-white text-[#141715] border border-[#C8832A]/45">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1 text-[9.5px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FBF4EB] text-[#9A5D12] border border-[#C8832A]/35 whitespace-nowrap shrink-0">
+                  <CrownSimple weight="duotone" className="w-3.5 h-3.5 text-[#C8832A] shrink-0" />
+                  <span>Special Product</span>
+                  <span className="special-beacon" aria-hidden="true" />
+                </span>
+                <span className="text-[11px] font-bold text-[#0B241B] tabular-nums whitespace-nowrap shrink-0">
+                  10+ Years
+                </span>
               </div>
-              <p className="text-[11px] text-[#5A6961] mt-0.5">
-                Flagship sheet thickness + 16mm structural panels
-              </p>
-            </div>
 
-            {/* Visual Thickness Duo Bar */}
-            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#E5DEC9]/70 text-xs">
-              <button
-                type="button"
-                onClick={() => setSelectedGaugeId("ply-16")}
-                className="px-2.5 py-1.5 rounded-lg bg-[#F4EFE6] hover:bg-[#0B241B] hover:text-white font-bold text-center transition-colors cursor-pointer tabular-nums"
-              >
-                16mm
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedGaugeId("ply-18")}
-                className="px-2.5 py-1.5 rounded-lg bg-[#C8832A] hover:bg-[#AF6F1E] text-white font-bold text-center transition-colors cursor-pointer tabular-nums"
-              >
-                18mm ★
-              </button>
+              <div className="my-3">
+                <div className="font-display text-xl font-extrabold text-[#141715] tracking-tight">
+                  18mm Plywood
+                </div>
+                <p className="text-[11px] text-[#5A6961] mt-0.5">
+                  Flagship sheet thickness + 16mm structural panels
+                </p>
+              </div>
+
+              {/* Visual Thickness Duo Bar */}
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#E5DEC9]/70 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setSelectedGaugeId("ply-16")}
+                  className="px-2.5 py-1.5 rounded-lg bg-[#F4EFE6] hover:bg-[#0B241B] hover:text-white font-bold text-center transition-colors cursor-pointer tabular-nums"
+                >
+                  16mm
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedGaugeId("ply-18")}
+                  className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#C8832A] hover:bg-[#AF6F1E] text-white font-bold transition-colors cursor-pointer tabular-nums shadow-xs"
+                >
+                  <SealCheck weight="fill" className="w-3.5 h-3.5 text-amber-100" />
+                  <span>18mm</span>
+                </button>
+              </div>
             </div>
           </div>
 
           {/* Top Pill Badge */}
           <div className="max-w-2xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E5DEC9] shadow-2xs text-xs font-bold text-[#0B241B] mb-5">
-              <Factory className="w-3.5 h-3.5 text-[#C8832A]" />
+              <Factory weight="duotone" className="w-4 h-4 text-[#C8832A]" />
               <span>Werabe Factory • Addis Ababa Office</span>
             </div>
 
@@ -261,7 +266,7 @@ export function Hero() {
             >
               <span>Request Quote</span>
               <span className="w-8 h-8 rounded-full bg-[#C8832A] text-white flex items-center justify-center transition-transform duration-200 group-hover:rotate-45">
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight weight="bold" className="w-4 h-4" />
               </span>
             </Link>
 
@@ -303,7 +308,7 @@ export function Hero() {
                   </span>
                   {activeGauge.special && (
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C8832A] text-white text-[10px] font-extrabold uppercase">
-                      <Sparkles className="w-3 h-3" />
+                      <CrownSimple weight="duotone" className="w-3.5 h-3.5" />
                       Special Product
                     </span>
                   )}
@@ -318,7 +323,7 @@ export function Hero() {
                       Interactive Spec Explorer
                     </span>
                     <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0B241B]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C8832A]" />
+                      <CheckCircle weight="duotone" className="w-4 h-4 text-[#C8832A]" />
                       <span>Ready for Order Scheduling</span>
                     </span>
                   </div>
@@ -351,7 +356,7 @@ export function Hero() {
                           )}
                           <span className="relative z-10 flex items-center gap-1">
                             <span>{g.product} {g.thickness}</span>
-                            {g.special && <Sparkles className="w-3 h-3" />}
+                            {g.special && <CrownSimple weight="duotone" className="w-3.5 h-3.5" />}
                           </span>
                         </button>
                       );
@@ -378,7 +383,7 @@ export function Hero() {
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
                   <div className="flex items-center gap-3 text-[#3D4A43]">
                     <span className="inline-flex items-center gap-1 font-medium">
-                      <MapPin className="w-3.5 h-3.5 text-[#C8832A]" />
+                      <MapPin weight="duotone" className="w-4 h-4 text-[#C8832A]" />
                       Ayer Tena, Shamo Tower 3F
                     </span>
                   </div>
@@ -388,7 +393,7 @@ export function Hero() {
                       href={`tel:${siteConfig.contact.phone}`}
                       className="inline-flex items-center gap-1.5 font-bold text-[#0B241B] hover:text-[#C8832A] transition-colors tabular-nums"
                     >
-                      <Phone className="w-3.5 h-3.5" />
+                      <PhoneCall weight="duotone" className="w-4 h-4" />
                       {siteConfig.contact.phoneDisplay}
                     </a>
                     <span className="text-[#D8CFC0]">•</span>
@@ -399,7 +404,7 @@ export function Hero() {
                       className="font-bold text-[#C8832A] hover:underline inline-flex items-center gap-1"
                     >
                       <span>Select &amp; Quote</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <ArrowUpRight weight="bold" className="w-3.5 h-3.5" />
                     </Link>
                   </div>
                 </div>

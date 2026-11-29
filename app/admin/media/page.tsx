@@ -3,24 +3,21 @@
 import React, { useState, useTransition } from "react";
 import Image from "next/image";
 import {
-  HardDrive,
-  Upload,
-  Search,
-  Filter,
+  HardDrives,
+  UploadSimple,
+  MagnifyingGlass,
   Copy,
   Check,
-  ExternalLink,
-  Trash2,
+  ArrowSquareOut,
+  Trash,
   FileText,
   FileCode,
-  Image as ImageIcon,
   FolderOpen,
   Plus,
   X,
-  AlertCircle,
+  WarningCircle,
   Eye,
-  Layers,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { MediaAsset } from "@/types";
 
@@ -164,7 +161,7 @@ export default function MediaAdminPage() {
           }}
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#C8832A] text-white text-sm font-semibold hover:bg-[#B37220] transition-colors shadow-sm active:scale-95"
         >
-          <Upload className="w-4 h-4" />
+          <UploadSimple className="w-4 h-4" weight="bold" />
           Upload Asset
         </button>
       </div>
@@ -198,7 +195,7 @@ export default function MediaAdminPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Search Bar */}
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+            <MagnifyingGlass className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" weight="bold" />
             <input
               type="text"
               value={searchQuery}
@@ -239,7 +236,7 @@ export default function MediaAdminPage() {
         {/* Folder Category Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
           <span className="text-neutral-500 font-medium whitespace-nowrap flex items-center gap-1 mr-1">
-            <FolderOpen className="w-3.5 h-3.5 text-neutral-400" /> Folder:
+            <FolderOpen className="w-3.5 h-3.5 text-neutral-400" weight="duotone" /> Folder:
           </span>
           {[
             { id: "all", label: "All Assets", count: media.length },
@@ -274,7 +271,7 @@ export default function MediaAdminPage() {
       {/* Media Content Display */}
       {filteredMedia.length === 0 ? (
         <div className="text-center py-16 px-4 bg-white rounded-xl border border-neutral-200">
-          <HardDrive className="w-12 h-12 text-neutral-300 mx-auto mb-3" />
+          <HardDrives className="w-12 h-12 text-neutral-300 mx-auto mb-3" weight="duotone" />
           <h3 className="text-base font-semibold text-neutral-900">No media assets found</h3>
           <p className="text-sm text-neutral-500 mt-1 max-w-sm mx-auto">
             {searchQuery
@@ -285,7 +282,7 @@ export default function MediaAdminPage() {
             onClick={() => setIsUploadModalOpen(true)}
             className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-neutral-900 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-3.5 h-3.5" weight="bold" />
             Upload File
           </button>
         </div>
@@ -314,14 +311,14 @@ export default function MediaAdminPage() {
                     />
                   ) : isPdf ? (
                     <div className="flex flex-col items-center justify-center gap-2 text-rose-600 p-4">
-                      <FileText className="w-12 h-12" />
+                      <FileText className="w-12 h-12" weight="duotone" />
                       <span className="text-[11px] font-bold uppercase tracking-wider bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
                         PDF Spec Sheet
                       </span>
                     </div>
                   ) : (
                     <div className="flex flex-col items-center justify-center gap-2 text-neutral-400 p-4">
-                      <FileCode className="w-12 h-12" />
+                      <FileCode className="w-12 h-12" weight="duotone" />
                       <span className="text-xs uppercase">{asset.mime_type || "Asset"}</span>
                     </div>
                   )}
@@ -338,7 +335,7 @@ export default function MediaAdminPage() {
                       title="Preview Asset"
                       className="p-2 rounded-lg bg-white/90 text-neutral-800 hover:bg-white hover:text-black transition-colors"
                     >
-                      <Eye className="w-4 h-4" />
+                      <Eye className="w-4 h-4" weight="duotone" />
                     </button>
                     <a
                       href={asset.file_url}
@@ -347,7 +344,7 @@ export default function MediaAdminPage() {
                       title="Open in new tab"
                       className="p-2 rounded-lg bg-white/90 text-neutral-800 hover:bg-white hover:text-black transition-colors"
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      <ArrowSquareOut className="w-4 h-4" weight="bold" />
                     </a>
                   </div>
                 </div>
@@ -378,12 +375,12 @@ export default function MediaAdminPage() {
                     >
                       {copiedId === asset.id ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <Check className="w-3.5 h-3.5 text-emerald-600" weight="bold" />
                           <span>Copied!</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3.5 h-3.5 text-neutral-400" />
+                          <Copy className="w-3.5 h-3.5 text-neutral-400" weight="duotone" />
                           <span>Copy URL</span>
                         </>
                       )}
@@ -398,7 +395,7 @@ export default function MediaAdminPage() {
                       title="Delete asset"
                       className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash className="w-3.5 h-3.5" weight="duotone" />
                     </button>
                   </div>
                 </div>
@@ -435,7 +432,7 @@ export default function MediaAdminPage() {
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            <FileText className="w-5 h-5 text-rose-500" />
+                            <FileText className="w-5 h-5 text-rose-500" weight="duotone" />
                           )}
                         </div>
                       </td>
@@ -463,7 +460,7 @@ export default function MediaAdminPage() {
                             }`}
                             title="Copy public URL"
                           >
-                            {copiedId === asset.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                            {copiedId === asset.id ? <Check className="w-3.5 h-3.5" weight="bold" /> : <Copy className="w-3.5 h-3.5" weight="duotone" />}
                           </button>
                           <a
                             href={asset.file_url}
@@ -472,7 +469,7 @@ export default function MediaAdminPage() {
                             className="p-1.5 rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 transition-colors"
                             title="View asset in new tab"
                           >
-                            <ExternalLink className="w-3.5 h-3.5" />
+                            <ArrowSquareOut className="w-3.5 h-3.5" weight="bold" />
                           </a>
                           <button
                             onClick={() => {
@@ -483,7 +480,7 @@ export default function MediaAdminPage() {
                             className="p-1.5 rounded-lg border border-neutral-200 bg-white text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                             title="Delete file"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash className="w-3.5 h-3.5" weight="duotone" />
                           </button>
                         </div>
                       </td>
@@ -506,13 +503,13 @@ export default function MediaAdminPage() {
                 onClick={() => setIsUploadModalOpen(false)}
                 className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" weight="bold" />
               </button>
             </div>
 
             {uploadError && (
               <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0" />
+                <WarningCircle className="w-4 h-4 shrink-0" weight="fill" />
                 <span>{uploadError}</span>
               </div>
             )}
@@ -579,7 +576,7 @@ export default function MediaAdminPage() {
                       htmlFor="media-file-input"
                       className="cursor-pointer flex flex-col items-center justify-center gap-2"
                     >
-                      <Upload className="w-8 h-8 text-[#C8832A]" />
+                      <UploadSimple className="w-8 h-8 text-[#C8832A]" weight="duotone" />
                       <span className="text-sm font-semibold text-neutral-800">
                         {selectedFile ? selectedFile.name : "Click to select or drag and drop"}
                       </span>
@@ -657,7 +654,7 @@ export default function MediaAdminPage() {
                 onClick={() => setPreviewAsset(null)}
                 className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" weight="bold" />
               </button>
             </div>
 
@@ -670,7 +667,7 @@ export default function MediaAdminPage() {
                 />
               ) : (
                 <div className="text-center p-6 space-y-3">
-                  <FileText className="w-16 h-16 text-rose-500 mx-auto" />
+                  <FileText className="w-16 h-16 text-rose-500 mx-auto" weight="duotone" />
                   <p className="text-sm font-semibold text-neutral-800">PDF Technical Document</p>
                   <a
                     href={previewAsset.file_url}
@@ -678,7 +675,7 @@ export default function MediaAdminPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-neutral-900 text-white text-xs font-semibold hover:bg-neutral-800"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ArrowSquareOut className="w-3.5 h-3.5" weight="bold" />
                     Open PDF in Full Tab
                   </a>
                 </div>

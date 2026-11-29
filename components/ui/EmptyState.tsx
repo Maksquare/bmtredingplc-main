@@ -1,13 +1,12 @@
 import React from "react";
-import Link from "next/link";
-import { PackageSearch, FolderPlus, ArrowRight, RotateCcw, LucideIcon } from "lucide-react";
+import { Package, ArrowRight, ArrowCounterClockwise } from "@phosphor-icons/react/ssr";
 import { Button } from "./Button";
 import { cn } from "@/lib/utils";
 
 export interface EmptyStateProps {
   title: string;
   description: string;
-  icon?: LucideIcon;
+  icon?: React.ElementType;
   badge?: string;
   primaryAction?: {
     label: string;
@@ -27,7 +26,7 @@ export interface EmptyStateProps {
 export function EmptyState({
   title,
   description,
-  icon: Icon = PackageSearch,
+  icon: Icon = Package,
   badge,
   primaryAction,
   secondaryAction,
@@ -75,7 +74,7 @@ export function EmptyState({
               size="sm"
               href={secondaryAction.href}
               onClick={secondaryAction.onClick}
-              leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
+              leftIcon={<ArrowCounterClockwise className="w-3.5 h-3.5" weight="bold" />}
             >
               {secondaryAction.label}
             </Button>
@@ -87,7 +86,7 @@ export function EmptyState({
               size="sm"
               href={primaryAction.href}
               onClick={primaryAction.onClick}
-              leftIcon={primaryAction.icon || <ArrowRight className="w-4 h-4" />}
+              leftIcon={primaryAction.icon || <ArrowRight className="w-4 h-4" weight="bold" />}
             >
               {primaryAction.label}
             </Button>

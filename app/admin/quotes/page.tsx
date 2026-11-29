@@ -1,24 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import {
-  FileText,
-  Search,
-  Filter,
-  CheckCircle2,
-  Clock,
-  Phone,
-  Mail,
-  MessageSquare,
-  Building2,
-  Truck,
-  Trash2,
-  Eye,
-  X,
-  Edit2,
-  Printer,
-  ChevronDown,
-} from "lucide-react";
+import { MagnifyingGlass, Trash, X } from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { Quote } from "@/types";
@@ -119,7 +102,7 @@ export default function AdminQuotesPage({
         {/* Toolbar: Search */}
         <div className="bg-white rounded-2xl border border-cream-border/90 p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-charcoal-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <MagnifyingGlass className="w-4 h-4 text-charcoal-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" weight="bold" />
             <input
               type="text"
               placeholder="Search by client name, product, phone, or company..."
@@ -227,7 +210,7 @@ export default function AdminQuotesPage({
                             className="p-1.5 rounded-lg text-red-600 hover:bg-red-100 transition-colors"
                             title="Delete"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash className="w-3.5 h-3.5" weight="duotone" />
                           </button>
                         </div>
                       </td>
@@ -287,7 +270,7 @@ export default function AdminQuotesPage({
                 onClick={() => setSelectedQuote(null)}
                 className="text-charcoal-subtle hover:text-charcoal p-1"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" weight="bold" />
               </button>
             </div>
 

@@ -2,13 +2,13 @@ import React from "react";
 import type { Metadata } from "next";
 import {
   MapPin,
-  Phone,
-  Mail,
+  PhoneCall,
+  EnvelopeSimple,
   Factory,
-  MessageSquare,
-  Send,
+  WhatsappLogo,
+  TelegramLogo,
   ArrowUpRight,
-} from "lucide-react";
+} from "@phosphor-icons/react/ssr";
 import { siteConfig } from "@/lib/siteConfig";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -57,7 +57,7 @@ export default function ContactPage() {
           <Container size="wide" className="relative z-10">
             <div className="max-w-3xl space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-surface border border-forest-light/40 text-xs font-bold tracking-widest uppercase text-amber-light">
-                <Phone className="w-3.5 h-3.5 text-amber-light" />
+                <PhoneCall weight="duotone" className="w-4 h-4 text-amber-light" />
                 <span>Direct Sales &amp; Coordination</span>
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-extrabold text-white tracking-tight">
@@ -80,7 +80,7 @@ export default function ContactPage() {
                 <div className="p-6 rounded-2xl bg-white border border-cream-border shadow-xs space-y-3 hover:border-amber-oak/40 transition-colors">
                   <div className="flex items-start gap-4">
                     <div className="w-11 h-11 rounded-xl bg-amber-oak/10 border border-amber-oak/20 flex items-center justify-center text-amber-oak shrink-0">
-                      <MapPin className="w-5 h-5" />
+                      <MapPin weight="duotone" className="w-5 h-5" />
                     </div>
                     <div className="space-y-1">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-amber-oak">
@@ -100,7 +100,7 @@ export default function ContactPage() {
                 <div className="p-6 rounded-2xl bg-white border border-cream-border shadow-xs space-y-3 hover:border-amber-oak/40 transition-colors">
                   <div className="flex items-start gap-4">
                     <div className="w-11 h-11 rounded-xl bg-forest/10 border border-forest/20 flex items-center justify-center text-forest shrink-0">
-                      <Factory className="w-5 h-5" />
+                      <Factory weight="duotone" className="w-5 h-5" />
                     </div>
                     <div className="space-y-1">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-forest">
@@ -120,7 +120,7 @@ export default function ContactPage() {
                 <div className="p-6 rounded-2xl bg-white border border-cream-border shadow-xs space-y-4">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-amber-oak/10 border border-amber-oak/20 flex items-center justify-center text-amber-oak shrink-0">
-                      <Phone className="w-5 h-5" />
+                      <PhoneCall weight="duotone" className="w-5 h-5" />
                     </div>
                     <div>
                       <span className="text-[11px] font-bold uppercase tracking-wider text-amber-oak">
@@ -148,7 +148,7 @@ export default function ContactPage() {
                           </div>
                         </div>
                         <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-oak group-hover:translate-x-0.5 transition-transform">
-                          Call <ArrowUpRight className="w-3.5 h-3.5" />
+                          Call <ArrowUpRight weight="bold" className="w-3.5 h-3.5" />
                         </span>
                       </a>
                     ))}
@@ -176,7 +176,7 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#128C7E] hover:bg-[#075E54] text-white text-xs font-bold transition-all active:scale-[0.98]"
                     >
-                      <MessageSquare className="w-4 h-4" />
+                      <WhatsappLogo weight="duotone" className="w-4 h-4" />
                       <span>WhatsApp</span>
                     </a>
                     <a
@@ -185,7 +185,7 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#229ED9] hover:bg-[#1982b8] text-white text-xs font-bold transition-all active:scale-[0.98]"
                     >
-                      <Send className="w-4 h-4" />
+                      <TelegramLogo weight="duotone" className="w-4 h-4" />
                       <span>Telegram</span>
                     </a>
                   </div>
@@ -194,7 +194,7 @@ export default function ContactPage() {
                     href={`mailto:${siteConfig.contact.email}`}
                     className="flex items-center gap-2.5 pt-2 border-t border-white/10 text-xs text-cream/85 hover:text-amber-light transition-colors"
                   >
-                    <Mail className="w-4 h-4 text-amber-light shrink-0" />
+                    <EnvelopeSimple weight="duotone" className="w-4 h-4 text-amber-light shrink-0" />
                     <span>{siteConfig.contact.email}</span>
                   </a>
                 </div>

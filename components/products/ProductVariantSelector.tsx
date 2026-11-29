@@ -3,16 +3,17 @@
 import React, { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import {
-  Layers,
-  CheckCircle2,
-  AlertTriangle,
-  Sparkles,
+  Stack,
+  CheckCircle,
+  Warning,
+  CrownSimple,
   FileText,
-  Phone,
+  PhoneCall,
   Minus,
   Plus,
   Factory,
-} from "lucide-react";
+  SealCheck,
+} from "@phosphor-icons/react";
 import { Product } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/lib/siteConfig";
@@ -72,12 +73,12 @@ export function ProductVariantSelector({
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
           <label className="text-xs font-bold uppercase tracking-wider text-charcoal-subtle flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-amber-oak" />
+            <Stack weight="duotone" className="w-4 h-4 text-amber-oak" />
             <span>Select Thickness Gauge</span>
           </label>
           {isSpecial && (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-oak/15 border border-amber-oak/40 text-amber-900 text-[11px] font-extrabold">
-              <Sparkles className="w-3 h-3 text-amber-oak" />
+              <CrownSimple weight="duotone" className="w-3.5 h-3.5 text-amber-oak" />
               Flagship Special Product
             </span>
           )}
@@ -113,7 +114,7 @@ export function ProductVariantSelector({
                     {variant.thickness}
                   </span>
                   {variant.is_special && (
-                    <Sparkles className="w-3.5 h-3.5 text-amber-oak shrink-0" />
+                    <SealCheck weight="fill" className="w-4 h-4 text-amber-oak shrink-0" />
                   )}
                 </div>
                 <div className="relative z-10 text-[10px] font-semibold text-charcoal-subtle mt-0.5">
@@ -142,17 +143,17 @@ export function ProductVariantSelector({
           </div>
           {stockStatus === "out_of_stock" ? (
             <div className="font-bold text-red-700 flex items-center gap-1.5 text-sm">
-              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <Warning weight="duotone" className="w-4 h-4 shrink-0" />
               <span>Schedule Allocation Needed</span>
             </div>
           ) : stockStatus === "low_stock" ? (
             <div className="font-bold text-amber-800 flex items-center gap-1.5 text-sm">
-              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <Warning weight="duotone" className="w-4 h-4 shrink-0" />
               <span>Limited Stock ({stockQty} sheets)</span>
             </div>
           ) : (
             <div className="font-bold text-forest flex items-center gap-1.5 text-sm">
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+              <CheckCircle weight="duotone" className="w-4 h-4 shrink-0 text-emerald-600" />
               <span>In Stock ({stockQty}+ sheets ready)</span>
             </div>
           )}
@@ -194,7 +195,7 @@ export function ProductVariantSelector({
               className="w-9 h-9 rounded-lg flex items-center justify-center text-charcoal hover:bg-white transition-colors"
               aria-label="Decrease sheet quantity"
             >
-              <Minus className="w-4 h-4" />
+              <Minus weight="bold" className="w-4 h-4" />
             </button>
             <input
               id={`qty-${product.id}`}
@@ -213,7 +214,7 @@ export function ProductVariantSelector({
               className="w-9 h-9 rounded-lg flex items-center justify-center text-charcoal hover:bg-white transition-colors"
               aria-label="Increase sheet quantity"
             >
-              <Plus className="w-4 h-4" />
+              <Plus weight="bold" className="w-4 h-4" />
             </button>
           </div>
           <div className="text-xs text-charcoal-subtle">
@@ -231,21 +232,21 @@ export function ProductVariantSelector({
           variant="amber"
           size="lg"
           className="w-full font-bold shadow-md"
-          leftIcon={<FileText className="w-4 h-4" />}
+          leftIcon={<FileText weight="duotone" className="w-4 h-4" />}
         >
           Request Quote for {selectedThickness} {product.name}
         </Button>
 
         <div className="flex items-center justify-between gap-3 pt-1 text-xs text-charcoal-subtle">
           <span className="flex items-center gap-1.5">
-            <Factory className="w-3.5 h-3.5 text-amber-oak" />
+            <Factory weight="duotone" className="w-4 h-4 text-amber-oak" />
             Supplied direct from Werabe &amp; Addis Ababa
           </span>
           <a
             href={`tel:${siteConfig.contact.phone}`}
             className="inline-flex items-center gap-1 font-bold text-forest hover:text-amber-oak transition-colors shrink-0"
           >
-            <Phone className="w-3.5 h-3.5" />
+            <PhoneCall weight="duotone" className="w-4 h-4" />
             {siteConfig.contact.phoneDisplay}
           </a>
         </div>

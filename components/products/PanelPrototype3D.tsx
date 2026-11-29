@@ -3,7 +3,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { Layers, RotateCcw, Sparkles, Move3d } from "lucide-react";
+import {
+  Stack,
+  ArrowCounterClockwise,
+  SealCheck,
+  CubeFocus,
+} from "@phosphor-icons/react";
 
 export interface PanelGaugeSpec {
   gauge: string;
@@ -391,7 +396,7 @@ export function PanelPrototype3D({
 
           <div className="inline-flex items-center gap-1.5 pointer-events-auto">
             <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/85 backdrop-blur-xs border border-[#E5DEC9] text-[10px] font-bold text-[#3D4A43]">
-              <Move3d className="w-3 h-3 text-[#C8832A]" />
+              <CubeFocus weight="duotone" className="w-3.5 h-3.5 text-[#C8832A]" />
               Drag to Rotate
             </span>
             <button
@@ -403,7 +408,7 @@ export function PanelPrototype3D({
               title="Reset 3D angle"
               aria-label="Reset 3D board angle"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <ArrowCounterClockwise weight="bold" className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
@@ -411,7 +416,7 @@ export function PanelPrototype3D({
         {/* WebGL Mount or Graceful Fallback */}
         {webglError ? (
           <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center space-y-2">
-            <Layers className="w-8 h-8 text-[#C8832A]" />
+            <Stack weight="duotone" className="w-8 h-8 text-[#C8832A]" />
             <div className="font-display font-bold text-sm text-[#141715]">
               {activeSpec.gauge} {variant === "safarian" ? "Safarian" : "Plywood"} ({activeSpec.plies} plies)
             </div>
@@ -436,7 +441,7 @@ export function PanelPrototype3D({
             <span className="font-semibold text-[#141715] truncate">{activeSpec.use}</span>
           </div>
           <span className="hidden sm:inline-flex items-center gap-1 font-bold text-[#5A6961] shrink-0 tabular-nums">
-            {activeSpec.special && <Sparkles className="w-3 h-3 text-[#C8832A]" />}
+            {activeSpec.special && <SealCheck weight="fill" className="w-3.5 h-3.5 text-[#C8832A]" />}
             {activeSpec.plies}-Ply Core
           </span>
         </div>
@@ -463,11 +468,18 @@ export function PanelPrototype3D({
             >
               <span className="text-xs block">{g.gauge}</span>
               <span
-                className={`text-[9px] font-semibold block ${
-                  isSelected ? "text-white/85" : "text-[#5A6961]"
+                className={`text-[9px] font-semibold inline-flex items-center justify-center gap-0.5 ${
+                  isSelected ? "text-white/90" : "text-[#5A6961]"
                 }`}
               >
-                {g.special ? "Special ★" : `${g.plies}-Ply`}
+                {g.special ? (
+                  <>
+                    <SealCheck weight="fill" className="w-2.5 h-2.5" />
+                    <span>Special</span>
+                  </>
+                ) : (
+                  `${g.plies}-Ply`
+                )}
               </span>
             </button>
           );

@@ -4,24 +4,21 @@ import React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  LayoutDashboard,
-  Layers,
-  FolderTree,
+  Layout,
+  Stack,
+  FolderOpen,
   FileText,
-  MessageSquare,
-  Images,
-  Building2,
+  ChatCircleDots,
+  Buildings,
   Star,
-  HardDrive,
-  Settings,
-  ExternalLink,
-  LogOut,
+  HardDrives,
+  GearSix,
+  ArrowSquareOut,
+  SignOut,
   X,
-  ShieldCheck,
-  Truck,
   Package,
   Users,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { useAdminData } from "@/lib/admin-store";
 
@@ -42,13 +39,13 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
     {
       name: "Dashboard Overview",
       href: "/admin",
-      icon: LayoutDashboard,
+      icon: Layout,
       badge: null,
     },
     {
       name: "Products & Specs",
       href: "/admin/products",
-      icon: Layers,
+      icon: Stack,
       badge: products.length.toString(),
     },
     {
@@ -60,7 +57,7 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
     {
       name: "Product Categories",
       href: "/admin/categories",
-      icon: FolderTree,
+      icon: FolderOpen,
       badge: null,
     },
     {
@@ -73,7 +70,7 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
     {
       name: "Inquiries & Leads",
       href: "/admin/inquiries",
-      icon: MessageSquare,
+      icon: ChatCircleDots,
       badge: newInquiriesCount > 0 ? `${newInquiriesCount} New` : null,
       badgeVariant: "emerald",
     },
@@ -86,7 +83,7 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
     {
       name: "Client Partners",
       href: "/admin/partners",
-      icon: Building2,
+      icon: Buildings,
       badge: null,
     },
     {
@@ -98,13 +95,13 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
     {
       name: "Media & Assets",
       href: "/admin/media",
-      icon: HardDrive,
+      icon: HardDrives,
       badge: null,
     },
     {
       name: "Yard & Site Settings",
       href: "/admin/settings",
-      icon: Settings,
+      icon: GearSix,
       badge: null,
     },
   ];
@@ -159,7 +156,7 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
               className="p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 lg:hidden"
               aria-label="Close sidebar"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" weight="bold" />
             </button>
           </div>
         </div>
@@ -187,6 +184,7 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
               >
                 <div className="flex items-center gap-2.5 truncate">
                   <Icon
+                    weight={isActive ? "fill" : "duotone"}
                     className={`w-4 h-4 shrink-0 transition-colors ${
                       isActive ? "text-white" : "text-amber-400/80 group-hover:text-amber-300"
                     }`}
@@ -221,7 +219,7 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
               className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs text-white/70 hover:text-white hover:bg-white/10 transition-colors"
             >
               <span className="flex items-center gap-2">
-                <ExternalLink className="w-3.5 h-3.5 text-amber-400" />
+                <ArrowSquareOut className="w-3.5 h-3.5 text-amber-400" weight="bold" />
                 <span>View Live Website</span>
               </span>
               <span className="text-[9px] uppercase font-bold text-amber-300 bg-white/10 px-1.5 py-0.5 rounded">
@@ -255,7 +253,7 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
               title="Sign Out"
               aria-label="Sign Out"
             >
-              <LogOut className="w-4 h-4" />
+              <SignOut className="w-4 h-4" weight="duotone" />
             </button>
           </div>
         </div>

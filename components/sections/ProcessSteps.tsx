@@ -1,5 +1,11 @@
 import React from "react";
-import { ClipboardList, MessageSquare, Truck, ArrowRight, CheckCircle2 } from "lucide-react";
+import {
+  ClipboardText,
+  ChatCircleDots,
+  Truck,
+  ArrowRight,
+  CheckCircle,
+} from "@phosphor-icons/react/ssr";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/Reveal";
@@ -9,7 +15,7 @@ export function ProcessSteps() {
   const steps = [
     {
       step: "01",
-      icon: ClipboardList,
+      icon: ClipboardText,
       title: "Choose Your Product & Thickness",
       description:
         "Select Safarian (03mm, 06mm, 08mm, 12mm) or Plywood (16mm or our 18mm Special Product) along with your estimated sheet quantity.",
@@ -17,7 +23,7 @@ export function ProcessSteps() {
     },
     {
       step: "02",
-      icon: MessageSquare,
+      icon: ChatCircleDots,
       title: "Connect with Our Addis Ababa Office",
       description:
         "Submit your request online or contact our Ayer Tena desk via phone, WhatsApp, or Telegram to confirm warehouse availability and delivery timelines.",
@@ -71,7 +77,7 @@ export function ProcessSteps() {
                         {step.step}
                       </span>
                       <div className="w-11 h-11 rounded-xl bg-forest/5 group-hover:bg-amber-pale text-forest group-hover:text-amber-oak flex items-center justify-center transition-colors duration-200">
-                        <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                        <Icon className="w-5 h-5 sm:w-6 sm:h-6" weight="duotone" />
                       </div>
                     </div>
 
@@ -86,7 +92,7 @@ export function ProcessSteps() {
                   </div>
 
                   <div className="pt-3 border-t border-cream-border/60 flex items-center gap-1.5 text-xs font-semibold text-amber-oak">
-                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    <CheckCircle className="w-3.5 h-3.5 shrink-0" weight="fill" />
                     <span>{step.highlight}</span>
                   </div>
                 </div>
@@ -105,7 +111,7 @@ export function ProcessSteps() {
               href="/quote"
               variant="amber"
               size="sm"
-              rightIcon={<ArrowRight className="w-3.5 h-3.5" />}
+              rightIcon={<ArrowRight className="w-3.5 h-3.5" weight="bold" />}
               className="w-full sm:w-auto font-bold"
             >
               Request a Quote

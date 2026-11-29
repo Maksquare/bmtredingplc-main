@@ -1,5 +1,5 @@
 import React from "react";
-import { CheckCircle2, Loader2, AlertCircle, Clock } from "lucide-react";
+import { CheckCircle, CircleNotch, WarningCircle, Clock } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/utils";
 
 export type AutosaveStatus = "idle" | "saving" | "saved" | "unsaved" | "error";
@@ -37,14 +37,14 @@ export function AutosaveIndicator({
     >
       {status === "saving" && (
         <>
-          <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-600" />
+          <CircleNotch className="w-3.5 h-3.5 animate-spin text-amber-600" weight="bold" />
           <span>Saving to Supabase...</span>
         </>
       )}
 
       {status === "saved" && (
         <>
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+          <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" weight="fill" />
           <span>
             Saved{" "}
             {lastSavedAt ? (
@@ -60,14 +60,14 @@ export function AutosaveIndicator({
 
       {status === "unsaved" && (
         <>
-          <Clock className="w-3.5 h-3.5 text-charcoal-muted" />
+          <Clock className="w-3.5 h-3.5 text-charcoal-muted" weight="duotone" />
           <span>Unsaved edits pending</span>
         </>
       )}
 
       {status === "error" && (
         <>
-          <AlertCircle className="w-3.5 h-3.5 text-red-600" />
+          <WarningCircle className="w-3.5 h-3.5 text-red-600" weight="fill" />
           <span>{errorMessage || "Save failed. Check network."}</span>
         </>
       )}

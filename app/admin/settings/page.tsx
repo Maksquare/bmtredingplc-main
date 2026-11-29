@@ -2,27 +2,23 @@
 
 import React, { useState } from "react";
 import {
-  Settings,
-  Building2,
+  Buildings,
   Phone,
-  Mail,
+  EnvelopeSimple,
   MapPin,
   Clock,
-  Globe,
-  Save,
-  RotateCcw,
+  GlobeSimple,
+  FloppyDisk,
+  ArrowCounterClockwise,
   Check,
-  AlertTriangle,
-  HardDrive,
+  Warning,
   ShieldCheck,
   Truck,
-  Layers,
-  FileText,
   Database,
-  UploadCloud,
-  Loader2,
-  Server,
-} from "lucide-react";
+  CloudArrowUp,
+  CircleNotch,
+  HardDrives,
+} from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { SiteSettings } from "@/types";
 
@@ -116,7 +112,7 @@ export default function SettingsAdminPage() {
             onClick={() => setIsResetConfirmOpen(true)}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-neutral-300 bg-white text-xs font-semibold text-neutral-700 hover:bg-neutral-50 transition-colors shadow-xs active:scale-95"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-neutral-500" />
+            <ArrowCounterClockwise className="w-3.5 h-3.5 text-neutral-500" weight="bold" />
             Reset Defaults
           </button>
           <button
@@ -124,7 +120,7 @@ export default function SettingsAdminPage() {
             onClick={handleSave}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#C8832A] text-white text-sm font-semibold hover:bg-[#B37220] transition-colors shadow-sm active:scale-95"
           >
-            <Save className="w-4 h-4" />
+            <FloppyDisk className="w-4 h-4" weight="duotone" />
             Save Changes
           </button>
         </div>
@@ -132,7 +128,7 @@ export default function SettingsAdminPage() {
 
       {saveSuccess && (
         <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center gap-2 animate-in fade-in duration-200">
-          <Check className="w-5 h-5 text-emerald-600 shrink-0" />
+          <Check className="w-5 h-5 text-emerald-600 shrink-0" weight="bold" />
           <span>Site and yard configurations have been saved successfully and persisted across sessions.</span>
         </div>
       )}
@@ -142,7 +138,7 @@ export default function SettingsAdminPage() {
         <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-xs space-y-5">
           <div className="flex items-center gap-3 border-b border-neutral-100 pb-3">
             <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-[#C8832A]">
-              <Building2 className="w-4 h-4" />
+              <Buildings className="w-4 h-4" weight="duotone" />
             </div>
             <div>
               <h3 className="text-base font-bold text-neutral-900 font-display">Brand & Company Identity</h3>
@@ -189,7 +185,7 @@ export default function SettingsAdminPage() {
         <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-xs space-y-5">
           <div className="flex items-center gap-3 border-b border-neutral-100 pb-3">
             <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
-              <Truck className="w-4 h-4" />
+              <Truck className="w-4 h-4" weight="duotone" />
             </div>
             <div>
               <h3 className="text-base font-bold text-neutral-900 font-display">Office &amp; Factory Locations</h3>
@@ -203,7 +199,7 @@ export default function SettingsAdminPage() {
                 Addis Ababa Office Address
               </label>
               <div className="relative">
-                <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+                <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" weight="duotone" />
                 <input
                   type="text"
                   name="address"
@@ -220,7 +216,7 @@ export default function SettingsAdminPage() {
                 Factory Location
               </label>
               <div className="relative">
-                <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+                <Buildings className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" weight="duotone" />
                 <input
                   type="text"
                   name="factory_address"
@@ -237,7 +233,7 @@ export default function SettingsAdminPage() {
                   Yard & Office Operating Hours
                 </label>
                 <div className="relative">
-                  <Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+                  <Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" weight="duotone" />
                   <input
                     type="text"
                     name="business_hours"
@@ -268,7 +264,7 @@ export default function SettingsAdminPage() {
         <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-xs space-y-5">
           <div className="flex items-center gap-3 border-b border-neutral-100 pb-3">
             <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
-              <Phone className="w-4 h-4" />
+              <Phone className="w-4 h-4" weight="duotone" />
             </div>
             <div>
               <h3 className="text-base font-bold text-neutral-900 font-display">Sales Hotlines & Direct Channels</h3>
@@ -282,7 +278,7 @@ export default function SettingsAdminPage() {
                 Primary Phone (Call / WhatsApp / Telegram)
               </label>
               <div className="relative">
-                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" weight="duotone" />
                 <input
                   type="text"
                   name="phone"
@@ -299,7 +295,7 @@ export default function SettingsAdminPage() {
                 Secondary Phone Line
               </label>
               <div className="relative">
-                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" weight="duotone" />
                 <input
                   type="text"
                   name="secondary_phone"
@@ -315,7 +311,7 @@ export default function SettingsAdminPage() {
                 Third Office Line
               </label>
               <div className="relative">
-                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" weight="duotone" />
                 <input
                   type="text"
                   name="tertiary_phone"
@@ -331,7 +327,7 @@ export default function SettingsAdminPage() {
                 WhatsApp &amp; Telegram Number
               </label>
               <div className="relative">
-                <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+                <GlobeSimple className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" weight="duotone" />
                 <input
                   type="text"
                   name="whatsapp"
@@ -348,7 +344,7 @@ export default function SettingsAdminPage() {
                 Sales & RFQ Inbound Email
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+                <EnvelopeSimple className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" weight="duotone" />
                 <input
                   type="email"
                   name="sales_email"
@@ -365,7 +361,7 @@ export default function SettingsAdminPage() {
                 General Administration Email
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+                <EnvelopeSimple className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" weight="duotone" />
                 <input
                   type="email"
                   name="contact_email"
@@ -383,7 +379,7 @@ export default function SettingsAdminPage() {
         <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-xs space-y-5">
           <div className="flex items-center gap-3 border-b border-neutral-100 pb-3">
             <div className="w-8 h-8 rounded-lg bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-600">
-              <Globe className="w-4 h-4" />
+              <GlobeSimple className="w-4 h-4" weight="duotone" />
             </div>
             <div>
               <h3 className="text-base font-bold text-neutral-900 font-display">Homepage Hero & Search SEO</h3>
@@ -441,7 +437,7 @@ export default function SettingsAdminPage() {
         <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-xs space-y-4">
           <div className="flex items-center gap-3 border-b border-neutral-100 pb-3">
             <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
-              <ShieldCheck className="w-4 h-4" />
+              <ShieldCheck className="w-4 h-4" weight="duotone" />
             </div>
             <div>
               <h3 className="text-base font-bold text-neutral-900 font-display">System Health & Live Data Counts</h3>
@@ -477,7 +473,7 @@ export default function SettingsAdminPage() {
           </div>
 
           <div className="p-3 bg-amber-50/60 rounded-lg border border-amber-200/70 text-xs text-amber-900 flex items-start gap-2">
-            <ShieldCheck className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" weight="duotone" />
             <div>
               <p className="font-semibold">Dual-Persistence Architecture Active</p>
               <p className="text-amber-800/80 mt-0.5">
@@ -491,7 +487,7 @@ export default function SettingsAdminPage() {
         <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-xs space-y-5">
           <div className="flex items-center gap-3 border-b border-neutral-100 pb-3">
             <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
-              <Database className="w-4 h-4" />
+              <Database className="w-4 h-4" weight="duotone" />
             </div>
             <div>
               <h3 className="text-base font-bold text-neutral-900 font-display">
@@ -512,9 +508,9 @@ export default function SettingsAdminPage() {
               }`}
             >
               {syncFeedback.success ? (
-                <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                <Check className="w-4 h-4 text-emerald-600 shrink-0" weight="bold" />
               ) : (
-                <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
+                <Warning className="w-4 h-4 text-red-600 shrink-0" weight="fill" />
               )}
               <span>{syncFeedback.message}</span>
             </div>
@@ -525,7 +521,7 @@ export default function SettingsAdminPage() {
             <div className="p-4 rounded-xl border border-neutral-200 bg-neutral-50/50 space-y-3 flex flex-col justify-between">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 text-emerald-700 font-bold">
-                  <Database className="w-4 h-4" />
+                  <Database className="w-4 h-4" weight="duotone" />
                   <span>Supabase PostgreSQL Database</span>
                 </div>
                 <p className="text-neutral-600 leading-relaxed">
@@ -545,12 +541,12 @@ export default function SettingsAdminPage() {
                 >
                   {isSyncing ? (
                     <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <CircleNotch className="w-3.5 h-3.5 animate-spin" weight="bold" />
                       <span>Syncing...</span>
                     </>
                   ) : (
                     <>
-                      <UploadCloud className="w-3.5 h-3.5" />
+                      <CloudArrowUp className="w-3.5 h-3.5" weight="duotone" />
                       <span>Sync Baseline to Supabase</span>
                     </>
                   )}
@@ -562,7 +558,7 @@ export default function SettingsAdminPage() {
             <div className="p-4 rounded-xl border border-neutral-200 bg-neutral-50/50 space-y-3 flex flex-col justify-between">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 text-amber-700 font-bold">
-                  <Server className="w-4 h-4" />
+                  <HardDrives className="w-4 h-4" weight="duotone" />
                   <span>cPanel Media &amp; PDF Storage</span>
                 </div>
                 <p className="text-neutral-600 leading-relaxed">
@@ -595,7 +591,7 @@ export default function SettingsAdminPage() {
             type="submit"
             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#C8832A] text-white text-sm font-semibold hover:bg-[#B37220] transition-colors shadow-sm active:scale-95"
           >
-            <Save className="w-4 h-4" />
+            <FloppyDisk className="w-4 h-4" weight="duotone" />
             Save Changes
           </button>
         </div>
@@ -606,7 +602,7 @@ export default function SettingsAdminPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-neutral-200 space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center gap-3 text-amber-600">
-              <AlertTriangle className="w-6 h-6 shrink-0" />
+              <Warning className="w-6 h-6 shrink-0" weight="duotone" />
               <h3 className="text-base font-bold text-neutral-900 font-display">
                 Reset Store to Factory Defaults?
               </h3>

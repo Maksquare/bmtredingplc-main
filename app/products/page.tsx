@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Layers, ArrowRight, Phone } from "lucide-react";
+import { Stack, ArrowRight, PhoneCall } from "@phosphor-icons/react/ssr";
 import { siteConfig } from "@/lib/siteConfig";
 import { products, categories } from "@/data/seed-data";
 import { Navbar } from "@/components/layout/Navbar";
@@ -40,7 +40,7 @@ export default async function ProductsPage({
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-surface border border-forest-light/40 text-xs font-bold tracking-widest uppercase text-amber-light">
-                  <Layers className="w-3.5 h-3.5 text-amber-light" />
+                  <Stack weight="duotone" className="w-4 h-4 text-amber-light" />
                   <span>Direct From Werabe Factory</span>
                 </div>
                 <h1 className="text-3xl sm:text-5xl font-display font-extrabold text-white tracking-tight">
@@ -52,14 +52,14 @@ export default async function ProductsPage({
               </div>
 
               <div className="flex flex-wrap gap-3 shrink-0">
-                <Button href="/quote" variant="amber" rightIcon={<ArrowRight className="w-4 h-4" />}>
+                <Button href="/quote" variant="amber" rightIcon={<ArrowRight weight="bold" className="w-4 h-4" />}>
                   Request Quote
                 </Button>
                 <Button
                   href={`tel:${siteConfig.contact.phone}`}
                   variant="ghost"
                   className="text-cream border border-white/20 hover:bg-white/10"
-                  leftIcon={<Phone className="w-4 h-4" />}
+                  leftIcon={<PhoneCall weight="duotone" className="w-4 h-4" />}
                 >
                   {siteConfig.contact.phoneDisplay}
                 </Button>

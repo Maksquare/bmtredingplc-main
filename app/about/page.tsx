@@ -4,14 +4,14 @@ import Link from "next/link";
 import {
   MapPin,
   Factory,
-  Layers,
-  Award,
-  CheckCircle2,
+  Stack,
+  Medal,
+  CheckCircle,
   ArrowRight,
-  Phone,
+  PhoneCall,
   Clock,
-  Users,
-} from "lucide-react";
+  UsersThree,
+} from "@phosphor-icons/react/ssr";
 import { siteConfig } from "@/lib/siteConfig";
 import { partners } from "@/data/seed-data";
 import { Navbar } from "@/components/layout/Navbar";
@@ -55,7 +55,7 @@ const milestones = [
 
 const values = [
   {
-    icon: Layers,
+    icon: Stack,
     title: "Focused Product Lineup",
     desc: "Instead of overcomplicating stock, we concentrate on perfecting Safarian boards (03mm, 06mm, 08mm, 12mm) and structural Plywood (16mm and 18mm special product) so every thickness is ready for active orders.",
   },
@@ -83,7 +83,7 @@ export default function AboutPage() {
           <Container size="wide" className="relative z-10">
             <Reveal variant="fade-up" className="max-w-3xl space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-surface border border-forest-light/40 text-xs font-bold tracking-widest uppercase text-amber-light">
-                <Award className="w-3.5 h-3.5 text-amber-light" />
+                <Medal weight="duotone" className="w-4 h-4 text-amber-light" />
                 <span>About {siteConfig.name} • 10+ Years in Ethiopia</span>
               </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white tracking-tight leading-tight">
@@ -93,7 +93,7 @@ export default function AboutPage() {
                 {siteConfig.name} combines manufacturing operations in {siteConfig.contact.factory.full} with commercial coordination in Addis Ababa (Ayer Tena, Shamo Tower, 3rd Floor) — serving 200+ furniture workshops, contractors, and enterprises nationwide.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
-                <Button href="/products" variant="amber" rightIcon={<ArrowRight className="w-4 h-4" />}>
+                <Button href="/products" variant="amber" rightIcon={<ArrowRight weight="bold" className="w-4 h-4" />}>
                   View Safarian &amp; Plywood
                 </Button>
                 <Button
@@ -114,7 +114,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="p-6 rounded-2xl bg-cream/60 border border-cream-border flex items-center gap-4">
                 <div className="w-12 h-12 rounded-xl bg-amber-oak/15 border border-amber-oak/30 flex items-center justify-center text-amber-oak shrink-0">
-                  <Clock className="w-6 h-6" />
+                  <Clock weight="duotone" className="w-6 h-6" />
                 </div>
                 <div>
                   <div className="text-3xl font-display font-extrabold text-forest-dark tabular-nums">10+</div>
@@ -126,7 +126,7 @@ export default function AboutPage() {
 
               <div className="p-6 rounded-2xl bg-cream/60 border border-cream-border flex items-center gap-4">
                 <div className="w-12 h-12 rounded-xl bg-amber-oak/15 border border-amber-oak/30 flex items-center justify-center text-amber-oak shrink-0">
-                  <Users className="w-6 h-6" />
+                  <UsersThree weight="duotone" className="w-6 h-6" />
                 </div>
                 <div>
                   <div className="text-3xl font-display font-extrabold text-forest-dark tabular-nums">200+</div>
@@ -138,7 +138,7 @@ export default function AboutPage() {
 
               <div className="p-6 rounded-2xl bg-forest-dark text-cream border border-forest-light/30 flex items-center gap-4">
                 <div className="w-12 h-12 rounded-xl bg-amber-oak flex items-center justify-center text-white shrink-0">
-                  <Award className="w-6 h-6" />
+                  <Medal weight="duotone" className="w-6 h-6" />
                 </div>
                 <div>
                   <div className="text-3xl font-display font-extrabold text-white tabular-nums">100%</div>
@@ -173,7 +173,7 @@ export default function AboutPage() {
                     "Direct client coordination with 200+ furniture workshops and contractors",
                   ].map((point) => (
                     <div key={point} className="flex items-start gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-amber-oak shrink-0 mt-0.5" />
+                      <CheckCircle weight="duotone" className="w-5 h-5 text-amber-oak shrink-0 mt-0.5" />
                       <span className="text-sm text-charcoal font-medium">{point}</span>
                     </div>
                   ))}
@@ -185,7 +185,7 @@ export default function AboutPage() {
                   <StaggerItem key={val.title}>
                     <div className="p-6 rounded-2xl bg-white border border-cream-border shadow-xs hover:shadow-md hover:border-amber-oak/40 transition-all duration-300 flex gap-4">
                       <div className="w-11 h-11 rounded-xl bg-amber-oak/10 border border-amber-oak/20 flex items-center justify-center text-amber-oak shrink-0">
-                        <val.icon className="w-5 h-5" />
+                        <val.icon weight="duotone" className="w-5 h-5" />
                       </div>
                       <div className="space-y-1.5">
                         <h3 className="text-lg font-display font-bold text-charcoal">
@@ -298,14 +298,14 @@ export default function AboutPage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <Button href="/quote" variant="amber" rightIcon={<ArrowRight className="w-4 h-4" />}>
+                <Button href="/quote" variant="amber" rightIcon={<ArrowRight weight="bold" className="w-4 h-4" />}>
                   Request a Quote
                 </Button>
                 <Button
                   href={`tel:${siteConfig.contact.phone}`}
                   variant="ghost"
                   className="border border-white/20 text-white hover:bg-white/10"
-                  leftIcon={<Phone className="w-4 h-4" />}
+                  leftIcon={<PhoneCall weight="duotone" className="w-4 h-4" />}
                 >
                   {siteConfig.contact.phoneDisplay}
                 </Button>

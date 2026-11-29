@@ -3,7 +3,14 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Layers, ArrowLeft, Home, FileText, Search, PhoneCall } from "lucide-react";
+import {
+  Stack,
+  ArrowLeft,
+  House,
+  FileText,
+  MagnifyingGlass,
+  PhoneCall,
+} from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -42,7 +49,7 @@ export default function NotFound() {
         <Container size="narrow" className="text-center space-y-8 relative z-10 max-w-2xl">
           <div className="relative inline-flex flex-col items-center">
             <div className="w-24 h-24 rounded-3xl bg-forest text-amber-light flex items-center justify-center shadow-2xl border border-forest-light/40 rotate-6 transition-transform hover:rotate-0 duration-300">
-              <Layers className="w-12 h-12" />
+              <Stack className="w-12 h-12" weight="duotone" />
             </div>
             <span className="mt-4 px-3 py-1 rounded-full bg-amber-oak/15 border border-amber-oak/30 text-amber-oak text-xs font-extrabold uppercase tracking-widest">
               404 • Page Not Found
@@ -60,7 +67,7 @@ export default function NotFound() {
 
           <form onSubmit={handleSearch} className="max-w-md mx-auto">
             <div className="flex items-center gap-2 p-1.5 bg-white border border-cream-border rounded-2xl shadow-sm focus-within:ring-2 focus-within:ring-amber-oak focus-within:border-amber-oak transition-all">
-              <Search className="w-5 h-5 text-charcoal-subtle ml-3 shrink-0" />
+              <MagnifyingGlass className="w-5 h-5 text-charcoal-subtle ml-3 shrink-0" weight="bold" />
               <input
                 type="search"
                 value={searchQuery}
@@ -96,21 +103,21 @@ export default function NotFound() {
             <Button
               href="/"
               variant="primary"
-              leftIcon={<Home className="w-4 h-4" />}
+              leftIcon={<House className="w-4 h-4" weight="duotone" />}
             >
               Return Homepage
             </Button>
             <Button
               href="/products"
               variant="outline"
-              leftIcon={<ArrowLeft className="w-4 h-4" />}
+              leftIcon={<ArrowLeft className="w-4 h-4" weight="bold" />}
             >
               Browse Catalog
             </Button>
             <Button
               href="/quote"
               variant="amber"
-              leftIcon={<FileText className="w-4 h-4" />}
+              leftIcon={<FileText className="w-4 h-4" weight="duotone" />}
             >
               Request Quote
             </Button>
@@ -121,7 +128,7 @@ export default function NotFound() {
               href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
               className="inline-flex items-center gap-2 text-xs font-bold text-forest hover:text-amber-oak transition-colors"
             >
-              <PhoneCall className="w-3.5 h-3.5" />
+              <PhoneCall className="w-3.5 h-3.5" weight="duotone" />
               <span>Need help? Call {siteConfig.contact.phoneDisplay}</span>
             </a>
           </div>

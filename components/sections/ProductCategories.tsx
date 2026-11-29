@@ -6,14 +6,14 @@ import dynamic from "next/dynamic";
 import CountUp from "react-countup";
 import {
   ArrowUpRight,
-  Sparkles,
+  CrownSimple,
   Factory,
   MapPin,
-  Users,
-  Award,
+  UsersThree,
+  Medal,
   ShieldCheck,
-  CheckCircle2,
-} from "lucide-react";
+  CheckCircle,
+} from "@phosphor-icons/react";
 import { Container } from "@/components/ui/Container";
 import { PartnerLogoBadge } from "@/components/ui/PartnerLogoBadge";
 import type { PanelGaugeSpec } from "@/components/products/PanelPrototype3D";
@@ -94,7 +94,7 @@ export function ProductCategories() {
                 className="w-9 h-9 rounded-full bg-[#F4EFE6] hover:bg-[#0B241B] text-[#141715] hover:text-white flex items-center justify-center shrink-0 transition-colors"
                 aria-label={`View Safarian ${safarianGauge} specifications`}
               >
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight weight="bold" className="w-4 h-4" />
               </Link>
             </div>
 
@@ -115,18 +115,19 @@ export function ProductCategories() {
                 className="font-bold text-[#9A5D12] hover:text-[#0B241B] inline-flex items-center gap-1 transition-colors shrink-0"
               >
                 <span>Inspect {safarianGauge} Spec</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight weight="bold" className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
 
           {/* Card 2: Plywood 16mm & 18mm Special Product Interactive 3D Prototype */}
-          <div className="rounded-[2rem] bg-white p-6 sm:p-8 border border-[#E5DEC9] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-5">
+          <div className="special-product-card rounded-[2rem] bg-white p-6 sm:p-8 border border-[#C8832A]/45 transition-all duration-300 flex flex-col justify-between space-y-5">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#9A5D12] mb-1">
-                  <Sparkles className="w-3.5 h-3.5 text-[#C8832A]" />
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#9A5D12] bg-[#FBF4EB] px-2.5 py-1 rounded-full border border-[#C8832A]/30 mb-1.5">
+                  <CrownSimple weight="duotone" className="w-3.5 h-3.5 text-[#C8832A]" />
                   <span>Flagship Special Product</span>
+                  <span className="special-beacon" aria-hidden="true" />
                 </div>
                 <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#141715]">
                   Plywood 16mm &amp; Special 18mm
@@ -140,7 +141,7 @@ export function ProductCategories() {
                 className="w-9 h-9 rounded-full bg-[#F4EFE6] hover:bg-[#C8832A] text-[#141715] hover:text-white flex items-center justify-center shrink-0 transition-colors"
                 aria-label={`View Plywood ${plywoodGauge} Special Product`}
               >
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight weight="bold" className="w-4 h-4" />
               </Link>
             </div>
 
@@ -161,7 +162,7 @@ export function ProductCategories() {
                 className="font-bold text-[#9A5D12] hover:text-[#0B241B] inline-flex items-center gap-1 transition-colors shrink-0"
               >
                 <span>Inspect {plywoodGauge} Spec</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight weight="bold" className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
@@ -180,7 +181,7 @@ export function ProductCategories() {
             <div className="relative pt-2 pb-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch">
               <div className="rounded-2xl bg-[#0B241B] text-white p-5 shadow-md flex flex-col justify-between gap-4 border border-white/10">
                 <div className="flex items-center justify-between">
-                  <Factory className="w-5 h-5 text-[#EAA84F]" />
+                  <Factory weight="duotone" className="w-5 h-5 text-[#EAA84F]" />
                   <span className="text-[10px] font-bold uppercase tracking-wider text-white/75">
                     Manufacturing
                   </span>
@@ -197,7 +198,7 @@ export function ProductCategories() {
 
               <div className="rounded-2xl bg-[#8E540E] text-white p-5 shadow-md flex flex-col justify-between gap-4">
                 <div className="flex items-center justify-between">
-                  <MapPin className="w-5 h-5 text-amber-200" />
+                  <MapPin weight="duotone" className="w-5 h-5 text-amber-200" />
                   <span className="text-[10px] font-bold uppercase tracking-wider text-white/90">
                     Head Office
                   </span>
@@ -230,7 +231,7 @@ export function ProductCategories() {
                 className="w-9 h-9 rounded-full bg-[#F4EFE6] hover:bg-[#0B241B] text-[#141715] hover:text-white flex items-center justify-center shrink-0 transition-colors"
                 aria-label="Learn more about bmtradingplc"
               >
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight weight="bold" className="w-4 h-4" />
               </Link>
             </div>
 
@@ -238,7 +239,7 @@ export function ProductCategories() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="p-3.5 rounded-xl bg-white border border-[#E5DEC9]">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#5A6961]">
-                    <Award className="w-3.5 h-3.5 text-[#C8832A] shrink-0" />
+                    <Medal weight="duotone" className="w-4 h-4 text-[#C8832A] shrink-0" />
                     <span>Experience</span>
                   </div>
                   <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#141715] mt-1 tabular-nums">
@@ -252,7 +253,7 @@ export function ProductCategories() {
 
                 <div className="p-3.5 rounded-xl bg-white border border-[#E5DEC9]">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#5A6961]">
-                    <Users className="w-3.5 h-3.5 text-[#0B241B] shrink-0" />
+                    <UsersThree weight="duotone" className="w-4 h-4 text-[#0B241B] shrink-0" />
                     <span>Client Base</span>
                   </div>
                   <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#141715] mt-1 tabular-nums">
@@ -266,7 +267,7 @@ export function ProductCategories() {
 
                 <div className="p-3.5 rounded-xl bg-[#0B241B] text-white border border-[#0B241B]">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-200">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#EAA84F] shrink-0" />
+                    <ShieldCheck weight="duotone" className="w-4 h-4 text-[#EAA84F] shrink-0" />
                     <span>Quality</span>
                   </div>
                   <div className="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1 tabular-nums">
@@ -293,7 +294,7 @@ export function ProductCategories() {
                   ))}
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0B241B]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C8832A]" />
+                  <CheckCircle weight="duotone" className="w-4 h-4 text-[#C8832A]" />
                   Active Ethiopian Supply
                 </span>
               </div>

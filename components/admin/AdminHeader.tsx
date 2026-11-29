@@ -2,8 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Menu, Plus, ExternalLink, Bell, HardDrive, ShieldCheck, UserCheck } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { List, Bell, UserCheck } from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { AdminRole } from "@/types";
 
@@ -34,7 +33,7 @@ export function AdminHeader({
             className="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20 active:scale-95 transition-all lg:hidden"
             aria-label="Toggle navigation menu"
           >
-            <Menu className="w-5 h-5" />
+            <List className="w-5 h-5" weight="bold" />
           </button>
 
           <div className="min-w-0">
@@ -53,7 +52,7 @@ export function AdminHeader({
         <div className="flex items-center gap-2.5 sm:gap-3">
           {/* Role-Based Access Testing Selector */}
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/10 border border-white/15 text-xs text-white">
-            <UserCheck className="w-3.5 h-3.5 text-amber-400" />
+            <UserCheck className="w-3.5 h-3.5 text-amber-400" weight="duotone" />
             <span className="hidden sm:inline text-[11px] text-white/70 font-medium">Role:</span>
             <select
               value={currentRole}
@@ -80,7 +79,7 @@ export function AdminHeader({
               className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold hover:bg-amber-500/30 transition-colors"
               title={`${pendingCount} pending requests`}
             >
-              <Bell className="w-3.5 h-3.5" />
+              <Bell className="w-3.5 h-3.5" weight="duotone" />
               <span>{pendingCount} Pending</span>
             </Link>
           )}

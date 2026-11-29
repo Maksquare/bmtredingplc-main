@@ -6,18 +6,18 @@ import { useRouter, useSearchParams } from "next/navigation";
 import {
   ShieldCheck,
   Lock,
-  Mail,
+  EnvelopeSimple,
   ArrowRight,
   ArrowLeft,
-  Loader2,
-  AlertCircle,
+  CircleNotch,
+  WarningCircle,
   Eye,
-  EyeOff,
-  CheckCircle2,
-  Sparkles,
-  Building2,
+  EyeSlash,
+  CheckCircle,
+  CrownSimple,
+  Buildings,
   Check,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { gsap } from "gsap";
 
@@ -153,7 +153,7 @@ function LoginForm() {
           href="/"
           className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-all text-xs font-medium group py-1.5 px-3 rounded-full hover:bg-white/5 border border-transparent hover:border-white/10"
         >
-          <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform duration-200 text-amber-400" />
+          <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform duration-200 text-amber-400" weight="bold" />
           <span>Return to Public Website</span>
         </Link>
 
@@ -178,7 +178,7 @@ function LoginForm() {
             <div className="relative inline-flex items-center justify-center mx-auto mb-1 group">
               <div className="absolute -inset-2 bg-gradient-to-r from-amber-500 to-amber-700 rounded-2xl blur-md opacity-40 group-hover:opacity-60 transition duration-300" />
               <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-b from-[#1E3B2E] to-[#0A1A13] border border-amber-400/40 flex items-center justify-center shadow-inner">
-                <Building2 className="w-7 h-7 text-amber-400 drop-shadow-md" />
+                <Buildings className="w-7 h-7 text-amber-400 drop-shadow-md" weight="duotone" />
               </div>
             </div>
 
@@ -204,7 +204,7 @@ function LoginForm() {
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-amber-300 font-bold text-[10px] uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <CrownSimple className="w-3.5 h-3.5 text-amber-400 shrink-0" weight="duotone" />
                 <span>Authorized Staff Demo Access</span>
               </div>
               <button
@@ -214,7 +214,7 @@ function LoginForm() {
               >
                 {justAutoFilled ? (
                   <>
-                    <Check className="w-3 h-3 text-emerald-400" />
+                    <Check className="w-3 h-3 text-emerald-400" weight="bold" />
                     <span className="text-emerald-300">Filled</span>
                   </>
                 ) : (
@@ -238,7 +238,7 @@ function LoginForm() {
           {/* Error Notice */}
           {errorMessage && (
             <div className="p-3.5 rounded-2xl bg-red-950/70 border border-red-500/40 text-red-200 text-xs flex items-start gap-2.5 shadow-sm animate-in fade-in slide-in-from-top-1 duration-200">
-              <AlertCircle className="w-4 h-4 shrink-0 text-red-400 mt-0.5" />
+              <WarningCircle className="w-4 h-4 shrink-0 text-red-400 mt-0.5" weight="fill" />
               <div className="leading-snug">{errorMessage}</div>
             </div>
           )}
@@ -251,12 +251,12 @@ function LoginForm() {
                 <span>Staff Email Address</span>
                 {isEmailValid && (
                   <span className="text-[10px] text-emerald-400 font-normal lowercase flex items-center gap-1">
-                    <Check className="w-3 h-3" /> valid
+                    <Check className="w-3 h-3" weight="bold" /> valid
                   </span>
                 )}
               </label>
               <div className="relative group">
-                <Mail className="w-4 h-4 text-white/40 group-focus-within:text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200" />
+                <EnvelopeSimple className="w-4 h-4 text-white/40 group-focus-within:text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200" weight="duotone" />
                 <input
                   type="email"
                   value={email}
@@ -278,7 +278,7 @@ function LoginForm() {
                 <span className="text-[10px] text-white/40">Min. 6 characters</span>
               </div>
               <div className="relative group">
-                <Lock className="w-4 h-4 text-white/40 group-focus-within:text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200" />
+                <Lock className="w-4 h-4 text-white/40 group-focus-within:text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200" weight="duotone" />
                 <input
                   type={showPassword ? "text" : "password"}
                   value={password}
@@ -295,9 +295,9 @@ function LoginForm() {
                   className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/90 transition-colors p-1 rounded-md focus:outline-none"
                 >
                   {showPassword ? (
-                    <EyeOff className="w-4 h-4" />
+                    <EyeSlash className="w-4 h-4" weight="duotone" />
                   ) : (
-                    <Eye className="w-4 h-4" />
+                    <Eye className="w-4 h-4" weight="duotone" />
                   )}
                 </button>
               </div>
@@ -312,18 +312,18 @@ function LoginForm() {
               >
                 {isLoading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-amber-200" />
+                    <CircleNotch className="w-4 h-4 animate-spin text-amber-200" weight="bold" />
                     <span>Verifying Credentials...</span>
                   </>
                 ) : isSuccess ? (
                   <>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-300" />
+                    <CheckCircle className="w-4 h-4 text-emerald-300" weight="fill" />
                     <span className="text-white">Authenticated • Opening Dashboard...</span>
                   </>
                 ) : (
                   <>
                     <span>Sign In to Admin Dashboard</span>
-                    <ArrowRight className="w-4 h-4 text-amber-200 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-amber-200 group-hover:translate-x-1 transition-transform duration-200 shrink-0" weight="bold" />
                   </>
                 )}
               </button>
@@ -333,7 +333,7 @@ function LoginForm() {
           {/* Secure Environment Footer */}
           <div className="pt-2 border-t border-white/10 text-center text-[10px] text-white/45 space-y-1">
             <div className="flex items-center justify-center gap-1.5 text-white/60 font-medium">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400/80" />
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400/80" weight="duotone" />
               <span>Protected by 256-bit SSL & Supabase Auth</span>
             </div>
             <p>Access is strictly reserved for authorized {siteConfig.name} personnel.</p>
@@ -354,7 +354,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#05130D] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-amber-400" />
+          <CircleNotch className="w-8 h-8 animate-spin text-amber-400" weight="bold" />
         </div>
       }
     >

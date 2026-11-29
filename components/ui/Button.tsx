@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Loader2 } from "lucide-react";
+import { CircleNotch } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
 export interface ButtonProps
@@ -86,7 +86,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           />
         )}
 
-        {isLoading && <Loader2 className="w-4 h-4 animate-spin shrink-0 text-current" />}
+        {isLoading && <CircleNotch weight="bold" className="w-4 h-4 animate-spin shrink-0 text-current" />}
         {!isLoading && leftIcon && (
           <span className="shrink-0 transition-transform duration-150 group-hover:-translate-x-0.5">
             {leftIcon}

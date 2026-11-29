@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Menu, Phone, ArrowUpRight } from "lucide-react";
+import { List, PhoneCall, ArrowUpRight } from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { useScrolled } from "@/hooks/useScrolled";
 import { MobileMenu } from "./MobileMenu";
@@ -98,7 +98,7 @@ export function Navbar() {
                 className="hidden xl:inline-flex items-center gap-2 text-xs font-bold text-[#141715] hover:text-[#C8832A] bg-white hover:bg-[#FBF4EB] transition-colors py-2 px-3.5 rounded-full border border-[#E5DEC9]"
                 title="Call bmtradingplc Office"
               >
-                <Phone className="w-3.5 h-3.5 text-[#C8832A]" />
+                <PhoneCall weight="duotone" className="w-4 h-4 text-[#C8832A]" />
                 <span className="tabular-nums">{siteConfig.contact.phoneDisplay}</span>
               </a>
 
@@ -108,7 +108,7 @@ export function Navbar() {
               >
                 <span>Request a Quote</span>
                 <span className="w-7 h-7 rounded-full bg-[#C8832A] text-white flex items-center justify-center transition-transform duration-200 group-hover:rotate-45">
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight weight="bold" className="w-3.5 h-3.5" />
                 </span>
               </Link>
             </div>
@@ -120,7 +120,7 @@ export function Navbar() {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#141715] text-white text-xs font-bold shadow-xs"
               >
                 <span>Quote</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#EAA84F]" />
+                <ArrowUpRight weight="bold" className="w-3.5 h-3.5 text-[#EAA84F]" />
               </Link>
 
               <button
@@ -129,7 +129,7 @@ export function Navbar() {
                 className="p-2.5 rounded-full bg-white text-[#141715] hover:bg-[#F4EFE6] border border-[#E5DEC9] active:scale-95 transition-all flex items-center justify-center min-w-[40px] min-h-[40px]"
                 aria-label="Open mobile navigation menu"
               >
-                <Menu className="w-5 h-5" />
+                <List weight="bold" className="w-5 h-5" />
               </button>
             </div>
           </div>

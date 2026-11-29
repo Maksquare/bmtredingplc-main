@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { X } from "lucide-react";
+import { X } from "@phosphor-icons/react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -97,7 +97,7 @@ export function Modal({
                   className="p-1.5 rounded-lg text-charcoal-subtle hover:text-charcoal hover:bg-cream-surface transition-colors"
                   aria-label="Close modal"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-5 h-5" weight="bold" />
                 </button>
               </div>
             )}
@@ -109,7 +109,7 @@ export function Modal({
                 className="absolute top-4 right-4 z-20 p-2 rounded-full bg-cream-surface/80 text-charcoal hover:bg-cream-border transition-colors"
                 aria-label="Close modal"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" weight="bold" />
               </button>
             )}
 

@@ -3,18 +3,14 @@
 import React, { useState, useMemo } from "react";
 import {
   Users,
-  Search,
-  ShieldAlert,
-  ShieldCheck,
-  Building2,
-  Mail,
+  MagnifyingGlass,
+  Buildings,
+  EnvelopeSimple,
   Phone,
-  CheckCircle2,
-  X,
-  AlertTriangle,
+  Warning,
   Lock,
-  Unlock,
-} from "lucide-react";
+  LockOpen,
+} from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { Customer, CustomerStatus } from "@/types";
 import { AdminHeader } from "@/components/admin/AdminHeader";
@@ -96,7 +92,7 @@ export default function AdminCustomersPage() {
       <div className="bg-white p-4 sm:p-5 rounded-2xl border border-cream-border shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-charcoal-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <MagnifyingGlass className="w-4 h-4 text-charcoal-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" weight="bold" />
             <input
               type="text"
               placeholder="Search by engineer name, construction company, or email..."
@@ -152,7 +148,7 @@ export default function AdminCustomersPage() {
                         {cust.name}
                       </h4>
                       <div className="flex items-center gap-1.5 text-xs text-forest font-semibold mt-0.5">
-                        <Building2 className="w-3.5 h-3.5 text-amber-oak" />
+                        <Buildings className="w-3.5 h-3.5 text-amber-oak" weight="duotone" />
                         <span>{cust.company}</span>
                       </div>
                     </div>
@@ -174,11 +170,11 @@ export default function AdminCustomersPage() {
 
                   <div className="space-y-1 text-xs text-charcoal-muted pt-1">
                     <div className="flex items-center gap-2">
-                      <Mail className="w-3.5 h-3.5 text-charcoal-subtle" />
+                      <EnvelopeSimple className="w-3.5 h-3.5 text-charcoal-subtle" weight="duotone" />
                       <span className="truncate">{cust.email}</span>
                     </div>
                     <div className="flex items-center gap-2 font-mono text-[11px]">
-                      <Phone className="w-3.5 h-3.5 text-charcoal-subtle" />
+                      <Phone className="w-3.5 h-3.5 text-charcoal-subtle" weight="duotone" />
                       <span>{cust.phone}</span>
                     </div>
                   </div>
@@ -221,12 +217,12 @@ export default function AdminCustomersPage() {
                   >
                     {isBlocked ? (
                       <>
-                        <Unlock className="w-3 h-3" />
+                        <LockOpen className="w-3 h-3" weight="bold" />
                         <span>Unblock Account</span>
                       </>
                     ) : (
                       <>
-                        <Lock className="w-3 h-3" />
+                        <Lock className="w-3 h-3" weight="bold" />
                         <span>Block Account</span>
                       </>
                     )}
@@ -271,7 +267,7 @@ export default function AdminCustomersPage() {
                   : "bg-red-100 text-red-700"
               }`}
             >
-              <AlertTriangle className="w-6 h-6" />
+              <Warning className="w-6 h-6" weight="duotone" />
             </div>
 
             <div className="space-y-1">

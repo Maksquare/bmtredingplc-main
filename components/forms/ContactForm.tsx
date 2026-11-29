@@ -4,7 +4,13 @@ import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Send, CheckCircle2, AlertCircle, RotateCw, Phone } from "lucide-react";
+import {
+  PaperPlaneTilt,
+  CheckCircle,
+  WarningCircle,
+  ArrowClockwise,
+  PhoneCall,
+} from "@phosphor-icons/react";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/lib/toast-context";
@@ -104,7 +110,7 @@ export function ContactForm() {
         aria-live="polite"
       >
         <div className="w-16 h-16 rounded-full bg-forest text-white flex items-center justify-center mx-auto shadow-md">
-          <CheckCircle2 className="w-8 h-8 text-amber-light" />
+          <CheckCircle weight="duotone" className="w-8 h-8 text-amber-light" />
         </div>
         <div className="space-y-2">
           <h3 className="text-2xl font-display font-bold text-forest-dark">
@@ -125,7 +131,7 @@ export function ContactForm() {
           <Button
             href={`tel:${siteConfig.contact.phone}`}
             variant="amber"
-            leftIcon={<Phone className="w-4 h-4" />}
+            leftIcon={<PhoneCall weight="duotone" className="w-4 h-4" />}
           >
             Call {siteConfig.contact.phoneDisplay}
           </Button>
@@ -142,7 +148,7 @@ export function ContactForm() {
           role="alert"
         >
           <div className="flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
+            <WarningCircle weight="duotone" className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
             <span>{submitError}</span>
           </div>
           <button
@@ -150,7 +156,7 @@ export function ContactForm() {
             onClick={handleSubmit(onSubmit)}
             className="inline-flex items-center gap-1 font-bold underline shrink-0"
           >
-            <RotateCw className="w-3.5 h-3.5" />
+            <ArrowClockwise weight="bold" className="w-3.5 h-3.5" />
             Retry
           </button>
         </div>
@@ -225,7 +231,7 @@ export function ContactForm() {
           isLoading={isSubmitting}
           loadingText="Sending Message..."
           disabled={isSubmitting}
-          rightIcon={<Send className="w-4 h-4" />}
+          rightIcon={<PaperPlaneTilt weight="duotone" className="w-4 h-4" />}
           className="font-bold shadow-md"
         >
           Send Message

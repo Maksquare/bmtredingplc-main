@@ -4,13 +4,13 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Layers,
-  Sparkles,
-  Phone,
+  Stack,
+  CrownSimple,
+  PhoneCall,
   Factory,
   ArrowUpRight,
-  Building2,
-} from "lucide-react";
+  Buildings,
+} from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Container } from "@/components/ui/Container";
 
@@ -57,7 +57,7 @@ export function StatsCounters() {
           <div className="lg:col-span-4 space-y-5">
             <div className="p-6 rounded-2xl bg-white border border-[#E5DEC9] shadow-md lg:-rotate-2 hover:rotate-0 transition-transform duration-300 space-y-3">
               <div className="w-10 h-10 rounded-xl bg-[#FBF4EB] text-[#C8832A] flex items-center justify-center">
-                <Layers className="w-5 h-5" />
+                <Stack weight="duotone" className="w-5 h-5" />
               </div>
               <h3 className="font-display text-lg font-extrabold text-[#141715]">
                 Four Safarian Gauges
@@ -69,7 +69,7 @@ export function StatsCounters() {
 
             <div className="p-6 rounded-2xl bg-white border border-[#E5DEC9] shadow-md lg:rotate-1 hover:rotate-0 transition-transform duration-300 space-y-3">
               <div className="w-10 h-10 rounded-xl bg-[#0B241B]/10 text-[#0B241B] flex items-center justify-center">
-                <Building2 className="w-5 h-5" />
+                <Buildings weight="duotone" className="w-5 h-5" />
               </div>
               <h3 className="font-display text-lg font-extrabold text-[#141715]">
                 200+ Trusted Clients
@@ -80,9 +80,9 @@ export function StatsCounters() {
             </div>
           </div>
 
-          {/* Centerpiece Vertical Display Card */}
+          {/* Centerpiece Vertical Display Card — Special Product Subtle Animation */}
           <div className="lg:col-span-4">
-            <div className="rounded-[2rem] bg-white p-3.5 shadow-2xl border border-[#E5DEC9]">
+            <div className="special-product-card rounded-[2rem] bg-white p-3.5 border border-[#C8832A]/45">
               <div className="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-[#0B241B]">
                 <Image
                   src="/images/products/plywood-18mm-special.jpg"
@@ -94,9 +94,9 @@ export function StatsCounters() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#071711] via-[#071711]/35 to-transparent" />
 
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#C8832A] text-white text-[11px] font-extrabold uppercase tracking-wider shadow-md">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    Special Product
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C8832A] text-white text-[11px] font-extrabold uppercase tracking-wider shadow-md">
+                    <CrownSimple weight="duotone" className="w-4 h-4 text-amber-100" />
+                    <span>Special Product</span>
                   </span>
                 </div>
 
@@ -118,7 +118,7 @@ export function StatsCounters() {
                     className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-white text-[#141715] hover:bg-[#FBF4EB] font-bold text-xs transition-colors"
                   >
                     <span>Explore 18mm Specifications</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#C8832A]" />
+                    <ArrowUpRight weight="bold" className="w-4 h-4 text-[#C8832A]" />
                   </Link>
                 </div>
               </div>
@@ -129,7 +129,7 @@ export function StatsCounters() {
           <div className="lg:col-span-4 space-y-5">
             <div className="p-6 rounded-2xl bg-white border border-[#E5DEC9] shadow-md lg:rotate-2 hover:rotate-0 transition-transform duration-300 space-y-3">
               <div className="w-10 h-10 rounded-xl bg-[#FBF4EB] text-[#C8832A] flex items-center justify-center">
-                <Factory className="w-5 h-5" />
+                <Factory weight="duotone" className="w-5 h-5" />
               </div>
               <h3 className="font-display text-lg font-extrabold text-[#141715]">
                 10+ Years &amp; 100% Quality
@@ -141,7 +141,7 @@ export function StatsCounters() {
 
             <div className="p-6 rounded-2xl bg-white border border-[#E5DEC9] shadow-md lg:-rotate-1 hover:rotate-0 transition-transform duration-300 space-y-3">
               <div className="w-10 h-10 rounded-xl bg-[#0B241B]/10 text-[#0B241B] flex items-center justify-center">
-                <Phone className="w-5 h-5" />
+                <PhoneCall weight="duotone" className="w-5 h-5" />
               </div>
               <h3 className="font-display text-lg font-extrabold text-[#141715]">
                 Direct Sales Lines

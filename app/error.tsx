@@ -2,7 +2,14 @@
 
 import React, { useEffect } from "react";
 import Link from "next/link";
-import { AlertTriangle, RotateCw, Home, PhoneCall, Layers, ShieldCheck } from "lucide-react";
+import {
+  Warning,
+  ArrowsClockwise,
+  House,
+  PhoneCall,
+  Stack,
+  ShieldCheck,
+} from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -33,7 +40,7 @@ export default function GlobalError({
           href="/contact"
           className="text-xs font-bold text-amber-light hover:underline flex items-center gap-1.5"
         >
-          <PhoneCall className="w-3.5 h-3.5" />
+          <PhoneCall className="w-3.5 h-3.5" weight="duotone" />
           {siteConfig.contact.phoneDisplay}
         </Link>
       </header>
@@ -45,7 +52,7 @@ export default function GlobalError({
         <Container size="narrow" className="text-center max-w-lg space-y-8 relative z-10">
           <div className="inline-flex flex-col items-center">
             <div className="w-20 h-20 rounded-3xl bg-red-50 border-2 border-red-200 text-red-600 flex items-center justify-center shadow-lg">
-              <AlertTriangle className="w-10 h-10" />
+              <Warning className="w-10 h-10" weight="duotone" />
             </div>
             <span className="mt-4 px-3 py-1 rounded-full bg-red-100 text-red-800 text-[11px] font-extrabold uppercase tracking-widest border border-red-200">
               Temporary Glitch
@@ -66,7 +73,7 @@ export default function GlobalError({
               type="button"
               variant="amber"
               onClick={() => reset()}
-              leftIcon={<RotateCw className="w-4 h-4" />}
+              leftIcon={<ArrowsClockwise className="w-4 h-4" weight="bold" />}
               className="w-full sm:w-auto font-bold shadow-md"
             >
               Try Again
@@ -74,7 +81,7 @@ export default function GlobalError({
             <Button
               href="/"
               variant="outline"
-              leftIcon={<Home className="w-4 h-4" />}
+              leftIcon={<House className="w-4 h-4" weight="duotone" />}
               className="w-full sm:w-auto"
             >
               Return Home
@@ -82,7 +89,7 @@ export default function GlobalError({
             <Button
               href="/products"
               variant="ghost"
-              leftIcon={<Layers className="w-4 h-4" />}
+              leftIcon={<Stack className="w-4 h-4" weight="duotone" />}
               className="w-full sm:w-auto"
             >
               View Products
@@ -91,7 +98,7 @@ export default function GlobalError({
 
           <div className="p-4 rounded-2xl bg-white border border-cream-border shadow-xs space-y-2 text-xs text-charcoal-light">
             <p className="font-semibold text-charcoal flex items-center justify-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-forest" />
+              <ShieldCheck className="w-4 h-4 text-forest" weight="duotone" />
               <span>Need help immediately?</span>
             </p>
             <p>

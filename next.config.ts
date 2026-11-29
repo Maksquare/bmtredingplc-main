@@ -21,7 +21,12 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
-    optimizePackageImports: ["lucide-react", "framer-motion", "three", "recharts"],
+    optimizePackageImports: [
+      "@phosphor-icons/react",
+      "framer-motion",
+      "three",
+      "recharts",
+    ],
   },
   async headers() {
     return [

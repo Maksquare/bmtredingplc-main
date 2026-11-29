@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 import { products } from "@/data/seed-data";
 import { ProductCard } from "@/components/products/ProductCard";
 import { Section } from "@/components/ui/Section";
@@ -27,7 +27,7 @@ export function FeaturedProducts() {
             className="inline-flex items-center gap-1.5 font-bold text-xs sm:text-sm text-[#0B241B] hover:text-[#C8832A] transition-colors group shrink-0"
           >
             <span>Open Interactive Catalog</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight weight="bold" className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
 

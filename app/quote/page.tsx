@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { FileText, Phone, MapPin } from "lucide-react";
+import { FileText, PhoneCall, MapPin } from "@phosphor-icons/react/ssr";
 import { siteConfig } from "@/lib/siteConfig";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -38,7 +38,7 @@ export default async function QuotePage({
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-surface border border-forest-light/40 text-xs font-bold tracking-widest uppercase text-amber-light">
-                  <FileText className="w-3.5 h-3.5 text-amber-light" />
+                  <FileText weight="duotone" className="w-4 h-4 text-amber-light" />
                   <span>Direct Supply Coordination</span>
                 </div>
                 <h1 className="text-3xl sm:text-5xl font-display font-extrabold text-white tracking-tight">
@@ -51,11 +51,11 @@ export default async function QuotePage({
 
               <div className="flex flex-col gap-2 text-xs text-cream/85 bg-forest-surface/80 p-4 rounded-2xl border border-forest-light/40">
                 <span className="flex items-center gap-2 font-semibold text-amber-light">
-                  <Phone className="w-4 h-4 shrink-0" />
+                  <PhoneCall weight="duotone" className="w-4 h-4 shrink-0" />
                   <span>{siteConfig.contact.phoneDisplay} (Call / WhatsApp / Telegram)</span>
                 </span>
                 <span className="flex items-center gap-2 text-cream/75">
-                  <MapPin className="w-4 h-4 shrink-0 text-amber-oak" />
+                  <MapPin weight="duotone" className="w-4 h-4 shrink-0 text-amber-oak" />
                   <span>{siteConfig.contact.address.full}</span>
                 </span>
               </div>

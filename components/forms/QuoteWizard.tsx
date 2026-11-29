@@ -3,18 +3,19 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  CheckCircle2,
-  ChevronRight,
-  ChevronLeft,
-  Layers,
+  CheckCircle,
+  CaretRight,
+  CaretLeft,
+  Stack,
   MapPin,
   UserCheck,
-  Sparkles,
-  Phone,
-  AlertCircle,
-  RotateCw,
-  Send,
-} from "lucide-react";
+  CrownSimple,
+  SealCheck,
+  PhoneCall,
+  WarningCircle,
+  ArrowClockwise,
+  PaperPlaneTilt,
+} from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
@@ -206,7 +207,7 @@ export function QuoteWizard({
         aria-live="polite"
       >
         <div className="w-20 h-20 rounded-full bg-forest text-amber-light flex items-center justify-center mx-auto shadow-lg">
-          <CheckCircle2 className="w-10 h-10" />
+          <CheckCircle weight="duotone" className="w-10 h-10" />
         </div>
 
         <div className="space-y-2">
@@ -231,7 +232,7 @@ export function QuoteWizard({
             href={`tel:${siteConfig.contact.phone}`}
             className="inline-flex items-center gap-1.5 font-extrabold text-forest hover:text-amber-oak"
           >
-            <Phone className="w-4 h-4" />
+            <PhoneCall weight="duotone" className="w-4 h-4" />
             {siteConfig.contact.phoneDisplay}
           </a>
         </div>
@@ -260,7 +261,7 @@ export function QuoteWizard({
       {/* Stepper Header */}
       <div className="bg-forest-dark text-white px-6 sm:px-8 py-5 border-b border-forest-light/30 flex items-center justify-between gap-4">
         {[
-          { num: 1, label: "Board & Thickness", icon: Layers },
+          { num: 1, label: "Board & Thickness", icon: Stack },
           { num: 2, label: "Delivery & Schedule", icon: MapPin },
           { num: 3, label: "Contact & Submit", icon: UserCheck },
         ].map((item) => {
@@ -286,7 +287,7 @@ export function QuoteWizard({
                     : "bg-white/10 text-white border-white/20"
                 }`}
               >
-                {done ? <CheckCircle2 className="w-4 h-4" /> : item.num}
+                {done ? <CheckCircle weight="fill" className="w-4 h-4" /> : item.num}
               </span>
               <span className="hidden sm:block text-xs font-bold uppercase tracking-wider">
                 {item.label}
@@ -304,7 +305,7 @@ export function QuoteWizard({
             role="alert"
           >
             <div className="flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+              <WarningCircle weight="duotone" className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
               <span>{errorMessage}</span>
             </div>
             <button
@@ -312,7 +313,7 @@ export function QuoteWizard({
               onClick={handleSubmit}
               className="inline-flex items-center gap-1 font-bold underline shrink-0"
             >
-              <RotateCw className="w-3.5 h-3.5" />
+              <ArrowClockwise weight="bold" className="w-3.5 h-3.5" />
               Retry
             </button>
           </div>
@@ -353,7 +354,7 @@ export function QuoteWizard({
                           </span>
                           {prod.specialThickness && (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-oak text-white text-[10px] font-extrabold uppercase">
-                              <Sparkles className="w-3 h-3" />
+                              <CrownSimple weight="duotone" className="w-3.5 h-3.5 text-amber-100" />
                               18mm Special
                             </span>
                           )}
@@ -383,15 +384,16 @@ export function QuoteWizard({
                           selected
                             ? "border-forest bg-forest text-white shadow-sm"
                             : isSpecial
-                            ? "border-amber-oak bg-amber-oak/10 text-charcoal hover:bg-amber-oak/20"
+                            ? "special-product-card border-amber-oak bg-amber-oak/10 text-charcoal hover:bg-amber-oak/20"
                             : "border-cream-border bg-cream/40 text-charcoal hover:bg-white"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-1">
                           <span className="text-base font-display font-extrabold">{t}</span>
                           {isSpecial && (
-                            <Sparkles
-                              className={`w-3.5 h-3.5 ${selected ? "text-amber-300" : "text-amber-oak"}`}
+                            <SealCheck
+                              weight="fill"
+                              className={`w-4 h-4 ${selected ? "text-amber-300" : "text-amber-oak"}`}
                             />
                           )}
                         </div>
@@ -462,7 +464,7 @@ export function QuoteWizard({
                   variant="amber"
                   size="lg"
                   onClick={nextStep}
-                  rightIcon={<ChevronRight className="w-4 h-4" />}
+                  rightIcon={<CaretRight weight="bold" className="w-4 h-4" />}
                 >
                   Continue to Delivery
                 </Button>
@@ -521,7 +523,7 @@ export function QuoteWizard({
                   type="button"
                   variant="outline"
                   onClick={() => setStep(1)}
-                  leftIcon={<ChevronLeft className="w-4 h-4" />}
+                  leftIcon={<CaretLeft weight="bold" className="w-4 h-4" />}
                 >
                   Back
                 </Button>
@@ -530,7 +532,7 @@ export function QuoteWizard({
                   variant="amber"
                   size="lg"
                   onClick={nextStep}
-                  rightIcon={<ChevronRight className="w-4 h-4" />}
+                  rightIcon={<CaretRight weight="bold" className="w-4 h-4" />}
                 >
                   Continue to Contact Details
                 </Button>
@@ -614,7 +616,7 @@ export function QuoteWizard({
                   type="button"
                   variant="outline"
                   onClick={() => setStep(2)}
-                  leftIcon={<ChevronLeft className="w-4 h-4" />}
+                  leftIcon={<CaretLeft weight="bold" className="w-4 h-4" />}
                 >
                   Back
                 </Button>
@@ -625,7 +627,7 @@ export function QuoteWizard({
                   isLoading={submitting}
                   loadingText="Submitting Request..."
                   disabled={submitting}
-                  rightIcon={<Send className="w-4 h-4" />}
+                  rightIcon={<PaperPlaneTilt weight="duotone" className="w-4 h-4" />}
                 >
                   Submit Quote Request
                 </Button>

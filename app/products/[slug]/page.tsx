@@ -5,14 +5,14 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
-  Layers,
-  CheckCircle2,
+  Stack,
+  CheckCircle,
   MapPin,
   Factory,
-  Phone,
+  PhoneCall,
   FileText,
-  Sparkles,
-} from "lucide-react";
+  CrownSimple,
+} from "@phosphor-icons/react/ssr";
 import { siteConfig } from "@/lib/siteConfig";
 import { products } from "@/data/seed-data";
 import { Navbar } from "@/components/layout/Navbar";
@@ -140,7 +140,7 @@ export default async function ProductDetailPage({
                 href="/products"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-forest hover:text-amber-oak transition-colors"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft weight="bold" className="w-3.5 h-3.5" />
                 <span>Back to Catalog</span>
               </Link>
             </div>
@@ -159,7 +159,7 @@ export default async function ProductDetailPage({
                 <div className="p-5 rounded-2xl bg-white border border-cream-border grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div className="flex items-start gap-3">
                     <div className="w-9 h-9 rounded-xl bg-amber-oak/10 text-amber-oak flex items-center justify-center shrink-0">
-                      <Factory className="w-4 h-4" />
+                      <Factory weight="duotone" className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="font-bold text-charcoal">Werabe Factory Production</div>
@@ -168,7 +168,7 @@ export default async function ProductDetailPage({
                   </div>
                   <div className="flex items-start gap-3">
                     <div className="w-9 h-9 rounded-xl bg-forest/10 text-forest flex items-center justify-center shrink-0">
-                      <MapPin className="w-4 h-4" />
+                      <MapPin weight="duotone" className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="font-bold text-charcoal">Addis Ababa Office</div>
@@ -191,7 +191,7 @@ export default async function ProductDetailPage({
                         size="default"
                         className="bg-amber-oak text-white border-amber-oak"
                       >
-                        <Sparkles className="w-3.5 h-3.5 mr-1 inline" />
+                        <CrownSimple weight="duotone" className="w-3.5 h-3.5 mr-1 inline" />
                         Includes 18mm Special Product
                       </Badge>
                     )}
@@ -226,7 +226,7 @@ export default async function ProductDetailPage({
                     href={`tel:${siteConfig.contact.phone}`}
                     variant="amber"
                     size="sm"
-                    leftIcon={<Phone className="w-4 h-4" />}
+                    leftIcon={<PhoneCall weight="duotone" className="w-4 h-4" />}
                     className="shrink-0"
                   >
                     Call Office
@@ -244,7 +244,7 @@ export default async function ProductDetailPage({
               {/* Specifications Table */}
               <div className="lg:col-span-7 space-y-5">
                 <div className="flex items-center gap-2.5">
-                  <Layers className="w-5 h-5 text-amber-oak" />
+                  <Stack weight="duotone" className="w-5 h-5 text-amber-oak" />
                   <h2 className="text-2xl font-display font-extrabold text-charcoal">
                     Panel Specifications
                   </h2>
@@ -278,7 +278,7 @@ export default async function ProductDetailPage({
               {/* Practical Applications */}
               <div className="lg:col-span-5 space-y-5">
                 <div className="flex items-center gap-2.5">
-                  <FileText className="w-5 h-5 text-amber-oak" />
+                  <FileText weight="duotone" className="w-5 h-5 text-amber-oak" />
                   <h2 className="text-2xl font-display font-extrabold text-charcoal">
                     Recommended Uses
                   </h2>
@@ -288,7 +288,7 @@ export default async function ProductDetailPage({
                   <ul className="space-y-3.5">
                     {product.applications.map((app) => (
                       <li key={app} className="flex items-start gap-3 text-sm text-charcoal">
-                        <CheckCircle2 className="w-4 h-4 text-amber-oak shrink-0 mt-1" />
+                        <CheckCircle weight="duotone" className="w-4 h-4 text-amber-oak shrink-0 mt-1" />
                         <span className="leading-relaxed">{app}</span>
                       </li>
                     ))}
@@ -299,7 +299,7 @@ export default async function ProductDetailPage({
                       href={`/quote?product=${encodeURIComponent(product.name)}`}
                       variant="primary"
                       className="w-full"
-                      rightIcon={<ArrowRight className="w-4 h-4" />}
+                      rightIcon={<ArrowRight weight="bold" className="w-4 h-4" />}
                     >
                       Request Quote for {product.name}
                     </Button>
@@ -323,7 +323,7 @@ export default async function ProductDetailPage({
                   className="text-xs font-bold text-amber-oak hover:underline inline-flex items-center gap-1"
                 >
                   <span>Full Lineup</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight weight="bold" className="w-3.5 h-3.5" />
                 </Link>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
