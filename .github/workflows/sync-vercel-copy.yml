@@ -1,0 +1,30 @@
+name: Sync to Vercel Copy Repository
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  sync-copy:
+    # Guard so syncing this file to bmtredingplcc does not re-trigger inside the copy repo
+    if: github.repository == 'Maksquare/bmtredingplc-main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout full repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push main branch to bmtredingplcc
+        env:
+          COPY_REPO_TOKEN: ${{ secrets.COPY_REPO_TOKEN }}
+        run: |
+          if [ -z "$COPY_REPO_TOKEN" ]; then
+            echo "::notice::COPY_REPO_TOKEN secret is not set yet. Add a Personal Access Token with Contents write access on Maksquare/bmtredingplcc as the COPY_REPO_TOKEN repository secret to enable automatic GitHub sync."
+            exit 0
+          fi
+
+          git push "https://x-access-token:${COPY_REPO_TOKEN}@github.com/Maksquare/bmtredingplcc.git" HEAD:refs/heads/main
