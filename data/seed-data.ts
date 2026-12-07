@@ -48,8 +48,10 @@ export const products: Product[] = [
     category_id: "cat-1",
     category_name: "Safarian",
     images: [
+      "/images/products/safarian-workshop.jpg",
       "/images/products/safarian-main.jpg",
       "/images/products/safarian-detail.jpg",
+      "/images/products/safarian-tiered.jpg",
     ],
     specs: {
       thickness: "03mm, 06mm, 08mm, 12mm",
