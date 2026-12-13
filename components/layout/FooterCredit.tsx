@@ -10,7 +10,7 @@ import {
   useSpring,
   type Variants,
 } from "framer-motion";
-import { ArrowUpRight, PhoneCall } from "@phosphor-icons/react";
+import { ArrowUpRight, PhoneCall, Sparkle } from "@phosphor-icons/react";
 
 const BRAND = "AME PRIME";
 const SITE_URL = "https://ameprime.pro.et";
@@ -94,9 +94,17 @@ export function FooterCredit() {
             variants={fadeUp}
             className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#7A867D]"
           >
-            <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-              <span className="credit-pulse absolute inline-flex h-full w-full rounded-full bg-[#C8832A]/60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#C8832A]" />
+            <span
+              aria-hidden="true"
+              className="credit-mark relative flex h-4 w-4 shrink-0 items-center justify-center"
+            >
+              <span className="credit-halo absolute inset-0 rounded-full border border-[#C8832A]/40" />
+              <span className="credit-spark relative flex items-center justify-center">
+                <Sparkle weight="fill" className="h-3 w-3 text-[#C8832A]" />
+              </span>
+              <span className="credit-twinkle absolute -right-0.5 -top-0.5">
+                <Sparkle weight="fill" className="h-1.5 w-1.5 text-[#EAA84F]" />
+              </span>
             </span>
             Made by
           </motion.span>
