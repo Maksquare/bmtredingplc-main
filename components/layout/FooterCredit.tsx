@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import Image from "next/image";
 import {
   motion,
   useMotionTemplate,
@@ -9,9 +10,12 @@ import {
   useSpring,
   type Variants,
 } from "framer-motion";
-import { ArrowUpRight } from "@phosphor-icons/react";
+import { ArrowUpRight, PhoneCall } from "@phosphor-icons/react";
 
 const BRAND = "AME PRIME";
+const SITE_URL = "https://ameprime.pro.et";
+const PHONE_DISPLAY = "0954 944 389";
+const PHONE_HREF = "tel:+251954944389";
 
 const containerVariants: Variants = {
   hidden: {},
@@ -84,7 +88,7 @@ export function FooterCredit() {
           className="hidden sm:block h-px w-9 lg:w-14 bg-gradient-to-r from-transparent to-[#CDBA98]"
         />
 
-        <div className="flex flex-col items-center gap-y-1.5 gap-x-3.5 px-5 sm:flex-row sm:px-4">
+        <div className="flex flex-col items-center gap-y-2 gap-x-3 px-5 sm:flex-row sm:px-4">
           {/* "Made by" label with a slow breathing beacon */}
           <motion.span
             variants={fadeUp}
@@ -97,13 +101,30 @@ export function FooterCredit() {
             Made by
           </motion.span>
 
-          {/* Brand + descriptor */}
-          <span className="flex items-center gap-2.5">
+          {/* Brand link: logo + wordmark + descriptor + arrow */}
+          <motion.a
+            variants={fadeUp}
+            href={SITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${BRAND} Media & Communication — visit ${SITE_URL.replace("https://", "")}`}
+            className="group/link inline-flex items-center gap-2 rounded-lg outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-[#C8832A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6EDDE] sm:gap-2.5"
+          >
+            <span className="relative flex h-7 w-6 shrink-0 items-center justify-center">
+              <Image
+                src="/images/ame-prime-logo.png"
+                alt=""
+                width={207}
+                height={255}
+                className="h-6 w-auto transition-transform duration-300 ease-out group-hover/link:-rotate-6 group-hover/link:scale-110 sm:h-7"
+              />
+            </span>
+
             <span className="relative inline-flex flex-col items-start">
               <span className="overflow-hidden py-0.5">
                 <motion.span
                   variants={maskReveal}
-                  className="relative block font-display text-sm font-extrabold tracking-tight text-[#0B241B] sm:text-[15px]"
+                  className="relative block font-display text-sm font-extrabold tracking-tight text-[#0B241B] transition-colors duration-300 group-hover/link:text-[#9A5D12] sm:text-[15px]"
                 >
                   {BRAND}
                   <span
@@ -116,29 +137,47 @@ export function FooterCredit() {
               {/* Hairline underline that grows on hover */}
               <span
                 aria-hidden="true"
-                className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-gradient-to-r from-[#C8832A] via-[#EAA84F] to-transparent transition-transform duration-500 ease-out group-hover:scale-x-100"
+                className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-gradient-to-r from-[#C8832A] via-[#EAA84F] to-transparent transition-transform duration-500 ease-out group-hover/link:scale-x-100"
               />
             </span>
 
-            <motion.span
-              variants={fadeUp}
-              className="text-[11px] font-medium text-[#5A6961] sm:text-xs"
-            >
+            <span className="text-[11px] font-medium text-[#5A6961] transition-colors duration-300 group-hover/link:text-[#3D4A43] sm:text-xs">
               Media &amp; Communication
-            </motion.span>
-          </span>
+            </span>
 
-          {/* Arrow badge — lifts and rotates on hover */}
-          <motion.span
-            variants={fadeUp}
-            className="relative flex h-6 w-6 items-center justify-center rounded-full border border-[#D8CBB4] bg-white/70 text-[#9A5D12] transition-colors duration-300 group-hover:border-[#C8832A] group-hover:bg-[#C8832A] group-hover:text-white"
-          >
-            <ArrowUpRight
-              weight="bold"
+            {/* Arrow badge — fills and rotates on hover */}
+            <span
               aria-hidden="true"
-              className="h-3 w-3 transition-transform duration-300 ease-out group-hover:rotate-45"
+              className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#D8CBB4] bg-white/70 text-[#9A5D12] transition-colors duration-300 group-hover/link:border-[#C8832A] group-hover/link:bg-[#C8832A] group-hover/link:text-white"
+            >
+              <ArrowUpRight
+                weight="bold"
+                className="h-3 w-3 transition-transform duration-300 ease-out group-hover/link:rotate-45"
+              />
+            </span>
+          </motion.a>
+
+          {/* Divider dot */}
+          <motion.span
+            aria-hidden="true"
+            variants={fadeUp}
+            className="hidden h-1 w-1 rounded-full bg-[#C9B48C] sm:block"
+          />
+
+          {/* Phone link */}
+          <motion.a
+            variants={fadeUp}
+            href={PHONE_HREF}
+            aria-label={`Call AME PRIME on ${PHONE_DISPLAY}`}
+            className="group/phone inline-flex items-center gap-1.5 rounded-lg text-[11px] font-semibold tabular-nums text-[#5A6961] outline-none transition-colors duration-300 hover:text-[#9A5D12] focus-visible:ring-2 focus-visible:ring-[#C8832A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6EDDE] sm:text-xs"
+          >
+            <PhoneCall
+              weight="duotone"
+              aria-hidden="true"
+              className="h-3.5 w-3.5 text-[#C8832A] transition-transform duration-300 ease-out group-hover/phone:-rotate-12"
             />
-          </motion.span>
+            <span>{PHONE_DISPLAY}</span>
+          </motion.a>
         </div>
 
         {/* Right rule */}
