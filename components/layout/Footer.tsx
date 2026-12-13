@@ -11,6 +11,7 @@ import {
 } from "@phosphor-icons/react/ssr";
 import { siteConfig } from "@/lib/siteConfig";
 import { Container } from "@/components/ui/Container";
+import { FooterCredit } from "@/components/layout/FooterCredit";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -187,6 +188,11 @@ export function Footer() {
                 Staff Portal
               </Link>
             </div>
+          </div>
+
+          {/* Crafted-by credit */}
+          <div className="mt-6 border-t border-[#E5DCC9] pt-6">
+            <FooterCredit />
           </div>
         </Container>
       </div>
