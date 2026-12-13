@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useId, useRef } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -16,6 +16,9 @@ const BRAND = "AME PRIME";
 const SITE_URL = "https://ameprime.pro.et";
 const PHONE_DISPLAY = "0954 944 389";
 const PHONE_HREF = "tel:+251954944389";
+
+const CROWN_PATH =
+  "M5.5 21.5 L3.5 9.5 L11 14.5 L16 5.5 L21 14.5 L28.5 9.5 L26.5 21.5 Z";
 
 const containerVariants: Variants = {
   hidden: {},
@@ -46,6 +49,13 @@ const maskReveal: Variants = {
 export function FooterCredit() {
   const reduceMotion = useReducedMotion();
   const cardRef = useRef<HTMLDivElement>(null);
+
+  // Stable, unique gradient/clip ids for the crown artwork.
+  const rawId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const goldId = `ame-crown-gold-${rawId}`;
+  const bandId = `ame-crown-band-${rawId}`;
+  const sheenId = `ame-crown-sheen-${rawId}`;
+  const clipId = `ame-crown-clip-${rawId}`;
 
   // Pointer-tracked spotlight that follows the cursor across the credit.
   const glowX = useMotionValue(0);
@@ -96,14 +106,153 @@ export function FooterCredit() {
           >
             <span
               aria-hidden="true"
-              className="credit-mark relative flex h-4 w-4 shrink-0 items-center justify-center"
+              className="relative flex h-6 w-6 shrink-0 items-center justify-center"
             >
-              <span className="credit-halo absolute inset-0 rounded-full border border-[#C8832A]/40" />
-              <span className="credit-spark relative flex items-center justify-center">
-                <Sparkle weight="fill" className="h-3 w-3 text-[#C8832A]" />
-              </span>
-              <span className="credit-twinkle absolute -right-0.5 -top-0.5">
-                <Sparkle weight="fill" className="h-1.5 w-1.5 text-[#EAA84F]" />
+              {/* Pulsing halo + warm glow */}
+              <span className="credit-halo absolute inset-1 rounded-full border border-[#C8832A]/35" />
+              <span className="credit-crown-glow absolute inset-0 rounded-full" />
+
+              <svg
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="credit-crown relative h-5 w-5"
+              >
+                <defs>
+                  <linearGradient
+                    id={goldId}
+                    x1="16"
+                    y1="5.5"
+                    x2="16"
+                    y2="26"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stopColor="#F8DC86" />
+                    <stop offset="0.42" stopColor="#E2A63E" />
+                    <stop offset="0.66" stopColor="#F3C763" />
+                    <stop offset="1" stopColor="#A5641A" />
+                  </linearGradient>
+                  <linearGradient
+                    id={bandId}
+                    x1="16"
+                    y1="20.8"
+                    x2="16"
+                    y2="26"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stopColor="#E0A63F" />
+                    <stop offset="1" stopColor="#8A5514" />
+                  </linearGradient>
+                  <linearGradient id={sheenId} x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
+                    <stop offset="50%" stopColor="#FFF7E0" stopOpacity="0.95" />
+                    <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+                  </linearGradient>
+                  <clipPath id={clipId}>
+                    <path d={CROWN_PATH} />
+                    <rect x="4.8" y="20.8" width="22.4" height="5.2" rx="1.6" />
+                  </clipPath>
+                </defs>
+
+                {/* Crown body */}
+                <path
+                  d={CROWN_PATH}
+                  fill={`url(#${goldId})`}
+                  stroke="#8A5514"
+                  strokeWidth="0.55"
+                  strokeLinejoin="round"
+                />
+
+                {/* Base band */}
+                <rect
+                  x="4.8"
+                  y="20.8"
+                  width="22.4"
+                  height="5.2"
+                  rx="1.6"
+                  fill={`url(#${bandId})`}
+                  stroke="#7A4A12"
+                  strokeWidth="0.55"
+                />
+
+                {/* Metallic rim light */}
+                <path
+                  d="M3.5 9.5 L11 14.5 L16 5.5 L21 14.5 L28.5 9.5"
+                  stroke="#FFF0C4"
+                  strokeWidth="0.55"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  opacity="0.8"
+                />
+
+                {/* Jewels */}
+                <circle
+                  cx="16"
+                  cy="5.5"
+                  r="1.9"
+                  fill="#0B3B2E"
+                  stroke="#F4D27A"
+                  strokeWidth="0.45"
+                  className="credit-gem-pulse"
+                />
+                <circle cx="15.4" cy="4.9" r="0.5" fill="#8FE8C2" opacity="0.9" />
+                <circle
+                  cx="3.5"
+                  cy="9.5"
+                  r="1.5"
+                  fill="#0B3B2E"
+                  stroke="#F4D27A"
+                  strokeWidth="0.4"
+                />
+                <circle
+                  cx="28.5"
+                  cy="9.5"
+                  r="1.5"
+                  fill="#0B3B2E"
+                  stroke="#F4D27A"
+                  strokeWidth="0.4"
+                />
+                <circle
+                  cx="10.3"
+                  cy="23.4"
+                  r="1.05"
+                  fill="#0B3B2E"
+                  stroke="#F4D27A"
+                  strokeWidth="0.35"
+                />
+                <circle
+                  cx="16"
+                  cy="23.4"
+                  r="1.3"
+                  fill="#0B3B2E"
+                  stroke="#F4D27A"
+                  strokeWidth="0.4"
+                />
+                <circle
+                  cx="21.7"
+                  cy="23.4"
+                  r="1.05"
+                  fill="#0B3B2E"
+                  stroke="#F4D27A"
+                  strokeWidth="0.35"
+                />
+
+                {/* Travelling gold shine */}
+                <g clipPath={`url(#${clipId})`}>
+                  <rect
+                    className="credit-crown-sheen"
+                    x="-10"
+                    y="0"
+                    width="9"
+                    height="32"
+                    fill={`url(#${sheenId})`}
+                  />
+                </g>
+              </svg>
+
+              {/* Micro glint */}
+              <span className="credit-glint absolute -right-0.5 -top-0.5">
+                <Sparkle weight="fill" className="h-2 w-2 text-[#D99A38]" />
               </span>
             </span>
             Made by
