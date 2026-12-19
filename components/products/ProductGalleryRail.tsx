@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
+import { resolveWebsiteAsset } from "@/lib/media-url";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
@@ -71,14 +72,16 @@ export function ProductGalleryRail({ product }: ProductGalleryRailProps) {
     product.slug.toLowerCase().includes("plywood") ||
     product.name.toLowerCase().includes("plywood");
 
-  const fallbackImage = isPlywood
-    ? "/images/products/plywood-18mm-special.jpg"
-    : "/images/products/safarian-main.jpg";
+  const fallbackImage = resolveWebsiteAsset(
+    isPlywood ? "products/plywood-18mm-special.jpg" : "products/safarian-main.jpg"
+  );
 
   const images = useMemo(() => {
     const raw =
       product.images && product.images.length > 0 ? product.images : [fallbackImage];
-    return raw.map((src, idx) => (imgErrors[idx] ? fallbackImage : src));
+    return raw.map((src, idx) =>
+      imgErrors[idx] ? fallbackImage : resolveWebsiteAsset(src)
+    );
   }, [product.images, imgErrors, fallbackImage]);
 
   const currentImage = images[activeIndex] || fallbackImage;

@@ -4,12 +4,13 @@ import React from "react";
 import Link from "next/link";
 import { List, Bell, UserCheck } from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
+import { useAdminSidebar } from "./AdminLayoutClient";
 import { AdminRole } from "@/types";
 
 interface AdminHeaderProps {
   title: string;
   subtitle?: string;
-  onOpenSidebar: () => void;
+  onOpenSidebar?: () => void;
   action?: React.ReactNode;
 }
 
@@ -19,6 +20,8 @@ export function AdminHeader({
   onOpenSidebar,
   action,
 }: AdminHeaderProps) {
+  const openSidebarFromCtx = useAdminSidebar();
+  const handleOpenSidebar = onOpenSidebar || openSidebarFromCtx;
   const { quotes, inquiries, currentRole, setCurrentRole } = useAdminData();
   const pendingCount = quotes.filter((q) => q.status === "pending").length + inquiries.filter((i) => i.status === "new").length;
 
@@ -29,7 +32,7 @@ export function AdminHeader({
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
-            onClick={onOpenSidebar}
+            onClick={handleOpenSidebar}
             className="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20 active:scale-95 transition-all lg:hidden"
             aria-label="Toggle navigation menu"
           >

@@ -18,6 +18,7 @@ import {
   CloudArrowUp,
   CircleNotch,
   HardDrives,
+  ArrowsClockwise,
 } from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { SiteSettings } from "@/types";
@@ -40,6 +41,68 @@ export default function SettingsAdminPage() {
   const [isResetConfirmOpen, setIsResetConfirmOpen] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
   const [syncFeedback, setSyncFeedback] = useState<{ success: boolean; message: string } | null>(null);
+  const [isTestingCpanel, setIsTestingCpanel] = useState(false);
+  const [isSyncingCpanel, setIsSyncingCpanel] = useState(false);
+  const [cpanelFeedback, setCpanelFeedback] = useState<{
+    success: boolean;
+    message: string;
+    mode?: string;
+    publicBaseUrl?: string;
+  } | null>(null);
+
+  const handleTestCpanel = async () => {
+    setIsTestingCpanel(true);
+    setCpanelFeedback(null);
+    try {
+      const res = await fetch("/api/admin/cpanel-sync");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.health) {
+        throw new Error(data.error || "Unable to verify cPanel storage health.");
+      }
+      setCpanelFeedback({
+        success: Boolean(data.health.ok),
+        mode: data.health.mode,
+        publicBaseUrl: data.health.publicBaseUrl,
+        message: `${data.health.details} (${data.health.mode} → ${data.health.publicBaseUrl})`,
+      });
+    } catch (err: unknown) {
+      setCpanelFeedback({
+        success: false,
+        message:
+          err instanceof Error ? err.message : "Failed to inspect cPanel storage.",
+      });
+    } finally {
+      setIsTestingCpanel(false);
+    }
+  };
+
+  const handleSyncWebsiteImagesToCpanel = async () => {
+    setIsSyncingCpanel(true);
+    setCpanelFeedback(null);
+    try {
+      const res = await fetch("/api/admin/cpanel-sync", { method: "POST" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        throw new Error(
+          data.error || "Failed to upload website images to cPanel."
+        );
+      }
+      setCpanelFeedback({
+        success: true,
+        message: `Uploaded ${data.uploadedCount ?? 0} of ${data.totalCount ?? 0} website images to cPanel successfully.`,
+      });
+    } catch (err: unknown) {
+      setCpanelFeedback({
+        success: false,
+        message:
+          err instanceof Error
+            ? err.message
+            : "Could not upload website images to cPanel.",
+      });
+    } finally {
+      setIsSyncingCpanel(false);
+    }
+  };
 
   const handleSyncSupabase = async () => {
     setIsSyncing(true);
@@ -557,22 +620,64 @@ export default function SettingsAdminPage() {
             {/* cPanel Storage Card */}
             <div className="p-4 rounded-xl border border-neutral-200 bg-neutral-50/50 space-y-3 flex flex-col justify-between">
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-amber-700 font-bold">
-                  <HardDrives className="w-4 h-4" weight="duotone" />
-                  <span>cPanel Media &amp; PDF Storage</span>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-amber-700 font-bold">
+                    <HardDrives className="w-4 h-4" weight="duotone" />
+                    <span>cPanel Media &amp; PDF Storage</span>
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/70 px-2 py-0.5 rounded border border-amber-300">
+                    {cpanelFeedback?.mode ? `Mode: ${cpanelFeedback.mode}` : "cPanel Ready"}
+                  </span>
                 </div>
                 <p className="text-neutral-600 leading-relaxed">
-                  All Safarian &amp; Plywood photography, catalog PDFs, and factory media assets are stored directly with 30-day caching.
+                  All Safarian &amp; Plywood photography, partner logos, and spec PDFs serve from{" "}
+                  <code className="font-mono bg-white px-1 py-0.5 rounded border text-[11px]">
+                    {cpanelFeedback?.publicBaseUrl || "/assets/uploads"}
+                  </code>{" "}
+                  (supports both local cPanel disk and <code className="font-mono text-[11px]">remote_http</code> PHP bridge).
                 </p>
+
+                {cpanelFeedback && (
+                  <div
+                    className={`p-2 rounded-lg text-[11px] font-medium border ${
+                      cpanelFeedback.success
+                        ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                        : "bg-red-50 border-red-200 text-red-800"
+                    }`}
+                  >
+                    {cpanelFeedback.message}
+                  </div>
+                )}
               </div>
 
-              <div className="pt-2 border-t border-neutral-200/60 flex items-center justify-between">
-                <span className="text-[11px] text-neutral-500">
-                  Gateway: <code className="font-mono bg-white px-1 py-0.5 rounded border">cpanel-storage/</code>
-                </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/70 px-2 py-0.5 rounded border border-amber-300">
-                  Ready for cPanel
-                </span>
+              <div className="pt-2 border-t border-neutral-200/60 flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={handleTestCpanel}
+                  disabled={isTestingCpanel}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-neutral-700 text-xs font-bold hover:bg-neutral-100 disabled:opacity-50 transition-colors"
+                >
+                  {isTestingCpanel ? (
+                    <CircleNotch className="w-3.5 h-3.5 animate-spin" weight="bold" />
+                  ) : (
+                    <ArrowsClockwise className="w-3.5 h-3.5" weight="bold" />
+                  )}
+                  <span>{isTestingCpanel ? "Checking..." : "Test Connection"}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleSyncWebsiteImagesToCpanel}
+                  disabled={isSyncingCpanel}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C8832A] text-white text-xs font-bold hover:bg-[#B37220] disabled:opacity-50 transition-colors shadow-2xs"
+                >
+                  {isSyncingCpanel ? (
+                    <CircleNotch className="w-3.5 h-3.5 animate-spin" weight="bold" />
+                  ) : (
+                    <CloudArrowUp className="w-3.5 h-3.5" weight="duotone" />
+                  )}
+                  <span>{isSyncingCpanel ? "Uploading..." : "Upload Website Images"}</span>
+                </button>
               </div>
             </div>
           </div>

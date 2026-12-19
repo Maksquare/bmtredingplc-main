@@ -16,6 +16,7 @@ import {
 } from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Container } from "@/components/ui/Container";
+import { resolveWebsiteAsset } from "@/lib/media-url";
 
 const HERO_GAUGES = [
   {
@@ -291,8 +292,8 @@ export function Hero() {
                 <Image
                   src={
                     activeGauge.product === "Plywood"
-                      ? "/images/products/plywood-18mm-special.jpg"
-                      : "/images/products/safarian-main.jpg"
+                      ? resolveWebsiteAsset("products/plywood-18mm-special.jpg")
+                      : resolveWebsiteAsset("products/safarian-main.jpg")
                   }
                   alt={`${activeGauge.product} ${activeGauge.thickness} sheet panel`}
                   fill

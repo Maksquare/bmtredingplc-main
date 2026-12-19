@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
+import { isSupabasePublicConfigured } from "@/lib/supabase/env";
 import {
   STAFF_SESSION_COOKIE,
   verifySignedStaffToken,
@@ -29,10 +30,7 @@ export async function requireAdminSession(): Promise<VerifiedAdmin | null> {
     };
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-  if (supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("placeholder-project")) {
+  if (isSupabasePublicConfigured()) {
     try {
       const supabase = await createClient();
       const {

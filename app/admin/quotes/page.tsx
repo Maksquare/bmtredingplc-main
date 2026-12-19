@@ -9,11 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { EmptyState } from "@/components/ui/EmptyState";
 
-export default function AdminQuotesPage({
-  onOpenSidebar,
-}: {
-  onOpenSidebar?: () => void;
-}) {
+export default function AdminQuotesPage() {
   const { quotes, updateQuoteStatus, deleteQuote } = useAdminData();
 
   const [search, setSearch] = useState("");
@@ -67,7 +63,6 @@ export default function AdminQuotesPage({
       <AdminHeader
         title="Contractor Quotes & RFQ Processing"
         subtitle={`Managing ${quotes.length} wholesale quotation requests across Ethiopia`}
-        onOpenSidebar={onOpenSidebar || (() => {})}
       />
 
       <div className="p-4 sm:p-6 lg:p-8 space-y-6 flex-1">

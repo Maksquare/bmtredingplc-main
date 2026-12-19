@@ -8,11 +8,7 @@ import { Inquiry } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 
-export default function AdminInquiriesPage({
-  onOpenSidebar,
-}: {
-  onOpenSidebar?: () => void;
-}) {
+export default function AdminInquiriesPage() {
   const { inquiries, updateInquiryStatus, deleteInquiry } = useAdminData();
 
   const [search, setSearch] = useState("");
@@ -63,7 +59,6 @@ export default function AdminInquiriesPage({
       <AdminHeader
         title="Customer Inquiries & Messages"
         subtitle={`Managing ${inquiries.length} customer messages and project leads`}
-        onOpenSidebar={onOpenSidebar || (() => {})}
       />
 
       <div className="p-4 sm:p-6 lg:p-8 space-y-6 flex-1">

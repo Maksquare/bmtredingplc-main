@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "build": "next build --webpack",
+    "postbuild": "node scripts/prepare-standalone.mjs",
+    "start": "node server.js",
+    "lint": "eslint",
+    "cpanel:upload-images": "node scripts/upload-images-to-cpanel.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.3",

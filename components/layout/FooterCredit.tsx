@@ -11,6 +11,7 @@ import {
   type Variants,
 } from "framer-motion";
 import { ArrowUpRight, PhoneCall, Sparkle } from "@phosphor-icons/react";
+import { resolveWebsiteAsset } from "@/lib/media-url";
 
 const BRAND = "AME PRIME";
 const SITE_URL = "https://ameprime.pro.et";
@@ -269,7 +270,7 @@ export function FooterCredit() {
           >
             <span className="relative flex h-7 w-6 shrink-0 items-center justify-center">
               <Image
-                src="/images/ame-prime-logo.png"
+                src={resolveWebsiteAsset("company/ame-prime-logo.png")}
                 alt=""
                 width={207}
                 height={255}

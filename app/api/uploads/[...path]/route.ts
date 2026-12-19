@@ -2,10 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 
-const UPLOAD_DIR =
-  process.env.UPLOAD_DIR ||
-  path.join(process.cwd(), "uploads");
-
 const MIME_MAP: Record<string, string> = {
   jpg: "image/jpeg",
   jpeg: "image/jpeg",
@@ -20,6 +16,11 @@ export async function GET(
   { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
+    const uploadDir =
+      process.env.CPANEL_UPLOAD_DIRECTORY ||
+      process.env.UPLOAD_DIR ||
+      path.join(process.cwd(), "public", "assets", "uploads");
+
     const resolvedParams = await params;
     const pathSegments = resolvedParams.path;
 
@@ -28,7 +29,7 @@ export async function GET(
     }
 
     const relativePath = pathSegments.join("/");
-    const resolvedUploadDir = path.resolve(/*turbopackIgnore: true*/ UPLOAD_DIR);
+    const resolvedUploadDir = path.resolve(/*turbopackIgnore: true*/ uploadDir);
     const filePath = path.resolve(/*turbopackIgnore: true*/ resolvedUploadDir, relativePath);
 
     // Prevent path traversal including sibling-directory prefix match

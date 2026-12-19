@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import crypto from "node:crypto";
 import { createClient } from "@/lib/supabase/server";
+import { isSupabasePublicConfigured } from "@/lib/supabase/env";
 import {
   createSignedStaffToken,
   STAFF_SESSION_COOKIE,
@@ -46,11 +47,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
     // 1. Try Supabase Auth when configured
-    if (supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("placeholder-project")) {
+    if (isSupabasePublicConfigured()) {
       try {
         const supabase = await createClient();
         const { data, error } = await supabase.auth.signInWithPassword({
@@ -72,10 +70,14 @@ export async function POST(request: NextRequest) {
           role: "administrator",
         });
 
+        const isHttps =
+          request.headers.get("x-forwarded-proto")?.includes("https") ||
+          request.nextUrl.protocol === "https:";
+
         const cookieStore = await cookies();
         cookieStore.set(STAFF_SESSION_COOKIE, token, {
           httpOnly: true,
-          secure: process.env.NODE_ENV === "production",
+          secure: isHttps,
           sameSite: "lax",
           path: "/",
           maxAge: 60 * 60 * 24 * 7,
@@ -114,10 +116,14 @@ export async function POST(request: NextRequest) {
       role: "administrator",
     });
 
+    const isHttps =
+      request.headers.get("x-forwarded-proto")?.includes("https") ||
+      request.nextUrl.protocol === "https:";
+
     const cookieStore = await cookies();
     cookieStore.set(STAFF_SESSION_COOKIE, signedToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: isHttps,
       sameSite: "lax",
       path: "/",
       maxAge: 60 * 60 * 24 * 7,

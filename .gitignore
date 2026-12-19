@@ -44,3 +44,10 @@ next-env.d.ts
 # agent skills & local tooling
 .agents/
 skills-lock.json
+
+# runtime local uploads (keep initial website assets in public/assets/uploads/{products,company})
+/uploads/
+/public/assets/uploads/_*
+
+# local reference starter kit (contains upstream templates & sample env)
+/cpanel-starter-kit/

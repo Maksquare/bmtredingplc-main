@@ -4,6 +4,11 @@ import {
   STAFF_SESSION_COOKIE,
   verifySignedStaffToken,
 } from "@/lib/auth/session";
+import {
+  getSupabaseUrl,
+  getSupabasePublicKey,
+  isSupabasePublicConfigured,
+} from "./env";
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
@@ -14,17 +19,10 @@ export async function updateSession(request: NextRequest) {
   const rawStaffSession = request.cookies.get(STAFF_SESSION_COOKIE)?.value;
   const verifiedStaff = verifySignedStaffToken(rawStaffSession);
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
   let hasAuthUser = Boolean(verifiedStaff);
 
-  if (
-    supabaseUrl &&
-    supabaseAnonKey &&
-    !supabaseUrl.includes("placeholder-project")
-  ) {
-    const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
+  if (isSupabasePublicConfigured()) {
+    const supabase = createServerClient(getSupabaseUrl(), getSupabasePublicKey(), {
       cookies: {
         getAll() {
           return request.cookies.getAll();

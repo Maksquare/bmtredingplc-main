@@ -1,6 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Inter } from "next/font/google";
 import { siteConfig } from "@/lib/siteConfig";
+import { resolveWebsiteAsset } from "@/lib/media-url";
+
+function toAbsoluteAssetUrl(pathOrUrl: string): string {
+  const resolved = resolveWebsiteAsset(pathOrUrl);
+  return resolved.startsWith("http")
+    ? resolved
+    : `${siteConfig.url}${resolved.startsWith("/") ? resolved : `/${resolved}`}`;
+}
 import { MobileBottomBar } from "@/components/layout/MobileBottomBar";
 import { ToastProvider } from "@/lib/toast-context";
 import { OfflineBanner } from "@/components/system/OfflineBanner";
@@ -97,7 +105,7 @@ export default function RootLayout({
         name: siteConfig.name,
         legalName: siteConfig.legalName,
         url: siteConfig.url,
-        logo: `${siteConfig.url}/logo.png`,
+        logo: toAbsoluteAssetUrl("company/logo.png"),
         description: siteConfig.description,
         email: siteConfig.contact.email,
         telephone: siteConfig.contact.phone,
@@ -133,7 +141,7 @@ export default function RootLayout({
         "@id": `${siteConfig.url}/#factory`,
         name: `${siteConfig.name} Manufacturing Plant`,
         url: siteConfig.url,
-        image: `${siteConfig.url}/images/products/plywood-18mm-special.jpg`,
+        image: toAbsoluteAssetUrl("products/plywood-18mm-special.jpg"),
         telephone: siteConfig.contact.phone,
         address: {
           "@type": "PostalAddress",

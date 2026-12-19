@@ -1,4 +1,5 @@
 import { createClient as createServerClient, createAdminClient } from "./server";
+import { isSupabasePublicConfigured } from "./env";
 import {
   Product,
   Category,
@@ -15,11 +16,7 @@ import {
   testimonials as initialTestimonials,
 } from "@/data/seed-data";
 
-const isSupabaseConfigured = () => {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  return Boolean(url && key && !url.includes("placeholder-project"));
-};
+const isSupabaseConfigured = isSupabasePublicConfigured;
 
 // ============================================================================
 // 1. PRODUCTS DATABASE OPERATIONS
@@ -345,7 +342,13 @@ export async function getSupabasePartners(): Promise<Partner[]> {
       .order("order_index", { ascending: true });
 
     if (error || !data || data.length === 0) return initialPartners;
-    return data;
+    return data.map((partner) => {
+      if (partner.logo_url) return partner;
+      const seedMatch = initialPartners.find(
+        (s) => s.id === partner.id || s.name.toLowerCase() === String(partner.name || "").toLowerCase()
+      );
+      return seedMatch?.logo_url ? { ...partner, logo_url: seedMatch.logo_url } : partner;
+    });
   } catch {
     return initialPartners;
   }
@@ -396,8 +399,9 @@ export async function getSupabaseMediaAssets(): Promise<MediaAsset[]> {
 export async function insertSupabaseMediaAsset(asset: Omit<MediaAsset, "id" | "created_at">): Promise<boolean> {
   try {
     const supabase = createAdminClient();
+    const uniqueSuffix = Math.random().toString(36).slice(2, 7);
     const { error } = await supabase.from("media_assets").insert({
-      id: `media-${Date.now()}`,
+      id: `media-${Date.now()}-${uniqueSuffix}`,
       filename: asset.file_name,
       file_url: asset.file_url,
       file_type: asset.mime_type || "application/octet-stream",

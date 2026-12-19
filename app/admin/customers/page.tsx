@@ -85,7 +85,6 @@ export default function AdminCustomersPage() {
       <AdminHeader
         title="Contractor & Customer Accounts"
         subtitle="Manage certified construction accounts, credit clearance, and order histories"
-        onOpenSidebar={() => {}}
       />
 
       {/* Filter and Search Bar */}

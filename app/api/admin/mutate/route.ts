@@ -1,12 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { isSupabaseAdminConfigured } from "@/lib/supabase/env";
 import { requireAdminSession } from "@/lib/auth/require-admin";
 
-const isConfigured = () => {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  return Boolean(url && key && !url.includes("placeholder-project"));
-};
+const isConfigured = isSupabaseAdminConfigured;
 
 const VALID_ENTITIES = new Set([
   "product",

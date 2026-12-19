@@ -1,14 +1,11 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { isSupabaseAdminConfigured } from "@/lib/supabase/env";
 import { requireAdminSession } from "@/lib/auth/require-admin";
 import { categories, products, partners, testimonials } from "@/data/seed-data";
 import { siteConfig } from "@/lib/siteConfig";
 
-const isConfigured = () => {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  return Boolean(url && key && !url.includes("placeholder-project"));
-};
+const isConfigured = isSupabaseAdminConfigured;
 
 export async function GET() {
   const admin = await requireAdminSession();
@@ -68,6 +65,14 @@ export async function GET() {
         }
       : null;
 
+    const enrichedPartners = (partRes.data || []).map((pt: Record<string, unknown>) => {
+      if (pt.logo_url) return pt;
+      const seedMatch = partners.find(
+        (s) => s.id === pt.id || s.name.toLowerCase() === String(pt.name || "").toLowerCase()
+      );
+      return seedMatch?.logo_url ? { ...pt, logo_url: seedMatch.logo_url } : pt;
+    });
+
     return NextResponse.json({
       configured: true,
       data: {
@@ -75,7 +80,7 @@ export async function GET() {
         categories: catRes.data || [],
         quotes: quoteRes.data || [],
         inquiries: inqRes.data || [],
-        partners: partRes.data || [],
+        partners: enrichedPartners,
         testimonials: testRes.data || [],
         media: mappedMedia,
         settings: mappedSettings,
@@ -98,7 +103,7 @@ export async function POST() {
 
   if (!isConfigured()) {
     return NextResponse.json(
-      { error: "Supabase service key missing in .env.local" },
+      { error: "Supabase service key missing in server environment configuration" },
       { status: 400 }
     );
   }
@@ -140,7 +145,7 @@ export async function POST() {
     );
     results.products = prodErr ? `error: ${prodErr.message}` : "seeded";
 
-    const { error: partErr } = await supabase.from("partners").upsert(
+    let { error: partErr } = await supabase.from("partners").upsert(
       partners.map((pt) => ({
         id: pt.id,
         name: pt.name,
@@ -153,6 +158,21 @@ export async function POST() {
       })),
       { onConflict: "id" }
     );
+    if (partErr && partErr.message.includes("logo_url")) {
+      const retryPart = await supabase.from("partners").upsert(
+        partners.map((pt) => ({
+          id: pt.id,
+          name: pt.name,
+          category: pt.category || "Commercial Partner",
+          initials: pt.initials || "BM",
+          website_url: pt.website_url,
+          order_index: pt.order_index,
+          is_active: pt.is_active ?? true,
+        })),
+        { onConflict: "id" }
+      );
+      partErr = retryPart.error;
+    }
     results.partners = partErr ? `error: ${partErr.message}` : "seeded";
 
     const { error: testErr } = await supabase.from("testimonials").upsert(
@@ -200,9 +220,34 @@ export async function POST() {
       major_clients_count: 200,
     };
 
-    const { error: setErr } = existingSettings
+    let { error: setErr } = existingSettings
       ? await supabase.from("site_settings").update(settingsPayload).eq("id", existingSettings.id)
       : await supabase.from("site_settings").insert(settingsPayload);
+    if (setErr && /column|schema cache/i.test(setErr.message)) {
+      const fallbackSettings = {
+        company_name: settingsPayload.company_name,
+        legal_name: settingsPayload.legal_name,
+        tagline: settingsPayload.tagline,
+        description: settingsPayload.description,
+        contact_email: settingsPayload.contact_email,
+        sales_email: settingsPayload.sales_email,
+        phone: settingsPayload.phone,
+        phone_display: settingsPayload.phone_display,
+        whatsapp: settingsPayload.whatsapp,
+        telegram: settingsPayload.telegram,
+        street_address: settingsPayload.street_address,
+        city: settingsPayload.city,
+        region: settingsPayload.region,
+        country: settingsPayload.country,
+        business_hours: settingsPayload.business_hours,
+        years_experience: settingsPayload.years_experience,
+        major_clients_count: settingsPayload.major_clients_count,
+      };
+      const retrySet = existingSettings
+        ? await supabase.from("site_settings").update(fallbackSettings).eq("id", existingSettings.id)
+        : await supabase.from("site_settings").insert(fallbackSettings);
+      setErr = retrySet.error;
+    }
     results.settings = setErr ? `error: ${setErr.message}` : "seeded";
 
     return NextResponse.json({

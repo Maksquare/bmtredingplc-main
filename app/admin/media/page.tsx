@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
-import Image from "next/image";
+import React, { useState } from "react";
 import {
   HardDrives,
   UploadSimple,
@@ -17,11 +16,16 @@ import {
   X,
   WarningCircle,
   Eye,
+  CloudArrowUp,
+  CircleNotch,
+  CheckCircle,
 } from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { MediaAsset } from "@/types";
+import { resolveWebsiteAsset } from "@/lib/media-url";
+import { uploadAssetToCpanel } from "@/lib/client-upload";
 
-type FolderFilter = "all" | "products" | "gallery" | "specs" | "brand" | "general";
+type FolderFilter = "all" | MediaAsset["folder"];
 
 function formatBytes(bytes?: number): string {
   if (!bytes || bytes === 0) return "—";
@@ -46,6 +50,11 @@ export default function MediaAdminPage() {
   const [nameInput, setNameInput] = useState("");
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const [isSyncingCpanel, setIsSyncingCpanel] = useState(false);
+  const [cpanelFeedback, setCpanelFeedback] = useState<{
+    success: boolean;
+    message: string;
+  } | null>(null);
 
   // Copy feedback state
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -71,6 +80,57 @@ export default function MediaAdminPage() {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
+  const handleSyncWebsiteImages = async () => {
+    setIsSyncingCpanel(true);
+    setCpanelFeedback(null);
+    try {
+      const res = await fetch("/api/admin/cpanel-sync", { method: "POST" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        throw new Error(
+          data.error || "Failed to upload website images to cPanel storage."
+        );
+      }
+
+      if (Array.isArray(data.results)) {
+        for (const item of data.results) {
+          if (item?.success && item.fileUrl && item.fileName && item.folder) {
+            const exists = media.some(
+              (m) =>
+                m.file_url === item.fileUrl ||
+                (m.file_name === item.fileName && m.folder === item.folder)
+            );
+            if (!exists) {
+              addMediaAsset({
+                file_name: item.fileName,
+                file_url: item.fileUrl,
+                mime_type: item.fileName.endsWith(".png")
+                  ? "image/png"
+                  : "image/jpeg",
+                folder: item.folder as MediaAsset["folder"],
+              });
+            }
+          }
+        }
+      }
+
+      setCpanelFeedback({
+        success: true,
+        message: `Uploaded ${data.uploadedCount ?? 0} of ${data.totalCount ?? 0} website images to cPanel.`,
+      });
+    } catch (err: unknown) {
+      setCpanelFeedback({
+        success: false,
+        message:
+          err instanceof Error
+            ? err.message
+            : "Could not upload website images to cPanel.",
+      });
+    } finally {
+      setIsSyncingCpanel(false);
+    }
+  };
+
   const handleFileUpload = async (e: React.FormEvent) => {
     e.preventDefault();
     setUploadError(null);
@@ -83,38 +143,16 @@ export default function MediaAdminPage() {
 
       setIsUploading(true);
       try {
-        const formData = new FormData();
-        formData.append("file", selectedFile);
-        formData.append("folder", uploadFolder);
-
-        const res = await fetch("/api/uploads", {
-          method: "POST",
-          body: formData,
-        });
-
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || "Upload failed");
-        }
-
-        if (data.asset) {
-          addMediaAsset(data.asset);
-        }
+        const asset = await uploadAssetToCpanel(selectedFile, uploadFolder);
+        addMediaAsset(asset);
         setIsUploadModalOpen(false);
         setSelectedFile(null);
       } catch (err: unknown) {
-        console.warn("Server upload failed, creating local asset:", err);
-        // Fallback: create object URL or direct entry
-        const fallbackAsset: Omit<MediaAsset, "id" | "created_at"> = {
-          file_name: selectedFile.name,
-          file_url: URL.createObjectURL(selectedFile),
-          file_size_bytes: selectedFile.size,
-          mime_type: selectedFile.type,
-          folder: uploadFolder,
-        };
-        addMediaAsset(fallbackAsset);
-        setIsUploadModalOpen(false);
-        setSelectedFile(null);
+        setUploadError(
+          err instanceof Error
+            ? err.message
+            : "cPanel upload failed. Please check permissions and storage settings."
+        );
       } finally {
         setIsUploading(false);
       }
@@ -154,17 +192,59 @@ export default function MediaAdminPage() {
             Store and manage Safarian &amp; Plywood product photographs, catalog PDFs, factory images, and brand assets.
           </p>
         </div>
-        <button
-          onClick={() => {
-            setUploadError(null);
-            setIsUploadModalOpen(true);
-          }}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#C8832A] text-white text-sm font-semibold hover:bg-[#B37220] transition-colors shadow-sm active:scale-95"
-        >
-          <UploadSimple className="w-4 h-4" weight="bold" />
-          Upload Asset
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={handleSyncWebsiteImages}
+            disabled={isSyncingCpanel}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-300 bg-white text-neutral-800 text-sm font-semibold hover:bg-neutral-50 transition-colors shadow-xs disabled:opacity-60"
+          >
+            {isSyncingCpanel ? (
+              <CircleNotch className="w-4 h-4 animate-spin text-[#C8832A]" weight="bold" />
+            ) : (
+              <CloudArrowUp className="w-4 h-4 text-[#C8832A]" weight="duotone" />
+            )}
+            <span>{isSyncingCpanel ? "Uploading to cPanel..." : "Sync Website Images to cPanel"}</span>
+          </button>
+          <button
+            onClick={() => {
+              setUploadError(null);
+              setIsUploadModalOpen(true);
+            }}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#C8832A] text-white text-sm font-semibold hover:bg-[#B37220] transition-colors shadow-sm active:scale-95"
+          >
+            <UploadSimple className="w-4 h-4" weight="bold" />
+            Upload Asset
+          </button>
+        </div>
       </div>
+
+      {cpanelFeedback && (
+        <div
+          className={`p-3 rounded-xl border text-xs flex items-center justify-between gap-3 ${
+            cpanelFeedback.success
+              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+              : "bg-rose-50 border-rose-200 text-rose-800"
+          }`}
+        >
+          <div className="flex items-center gap-2">
+            {cpanelFeedback.success ? (
+              <CheckCircle className="w-4 h-4 shrink-0" weight="fill" />
+            ) : (
+              <WarningCircle className="w-4 h-4 shrink-0" weight="fill" />
+            )}
+            <span className="font-medium">{cpanelFeedback.message}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCpanelFeedback(null)}
+            className="p-1 rounded hover:bg-black/5"
+            aria-label="Dismiss notification"
+          >
+            <X className="w-3.5 h-3.5" weight="bold" />
+          </button>
+        </div>
+      )}
 
       {/* KPI Overview Pills */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -241,8 +321,10 @@ export default function MediaAdminPage() {
           {[
             { id: "all", label: "All Assets", count: media.length },
             { id: "products", label: "Products", count: media.filter((m) => m.folder === "products").length },
+            { id: "categories", label: "Categories", count: media.filter((m) => m.folder === "categories").length },
+            { id: "company", label: "Partners & Company", count: media.filter((m) => m.folder === "company").length },
+            { id: "documents", label: "Documents & Specs", count: media.filter((m) => m.folder === "documents" || m.folder === "specs").length },
             { id: "gallery", label: "Factory & Showroom", count: media.filter((m) => m.folder === "gallery").length },
-            { id: "specs", label: "Spec Sheets & PDFs", count: media.filter((m) => m.folder === "specs").length },
             { id: "brand", label: "Brand & Logos", count: media.filter((m) => m.folder === "brand").length },
             { id: "general", label: "General", count: media.filter((m) => m.folder === "general").length },
           ].map((tab) => (
@@ -301,12 +383,12 @@ export default function MediaAdminPage() {
                 <div className="relative aspect-4/3 w-full bg-neutral-100 flex items-center justify-center overflow-hidden">
                   {isImage ? (
                     <img
-                      src={asset.file_url}
+                      src={resolveWebsiteAsset(asset.file_url)}
                       alt={asset.file_name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       onError={(e) => {
                         (e.target as HTMLImageElement).src =
-                          "/images/products/plywood-18mm-special.jpg";
+                          resolveWebsiteAsset("products/plywood-18mm-special.jpg");
                       }}
                     />
                   ) : isPdf ? (
@@ -547,10 +629,13 @@ export default function MediaAdminPage() {
                   onChange={(e) => setUploadFolder(e.target.value as MediaAsset["folder"])}
                   className="w-full px-3 py-2 border border-neutral-200 rounded-lg text-sm bg-neutral-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C8832A]/20 focus:border-[#C8832A]"
                 >
-                  <option value="products">Products (Plywood & Timber specs)</option>
+                  <option value="products">Products (Plywood &amp; Safarian)</option>
+                  <option value="categories">Categories</option>
+                  <option value="company">Company &amp; Partner Logos</option>
+                  <option value="documents">Documents &amp; Spec PDFs</option>
                   <option value="gallery">Factory &amp; Showroom Photos</option>
-                  <option value="specs">Spec Sheets & Certificates (PDF)</option>
-                  <option value="brand">Brand Assets & Logos</option>
+                  <option value="specs">Legacy Spec Sheets (PDF)</option>
+                  <option value="brand">Brand Assets &amp; Logos</option>
                   <option value="general">General Assets</option>
                 </select>
               </div>
@@ -610,7 +695,7 @@ export default function MediaAdminPage() {
                       type="url"
                       value={urlInput}
                       onChange={(e) => setUrlInput(e.target.value)}
-                      placeholder="/images/products/plywood-18mm-special.jpg or CDN link"
+                      placeholder="https://bmtradingplc.com/assets/uploads/products/plywood-18mm-special.jpg"
                       required
                       className="w-full px-3 py-2 border border-neutral-200 rounded-lg text-sm bg-neutral-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C8832A]/20 focus:border-[#C8832A]"
                     />
@@ -661,7 +746,7 @@ export default function MediaAdminPage() {
             <div className="relative aspect-16/10 w-full bg-neutral-100 rounded-xl overflow-hidden flex items-center justify-center">
               {previewAsset.mime_type?.startsWith("image") ? (
                 <img
-                  src={previewAsset.file_url}
+                  src={resolveWebsiteAsset(previewAsset.file_url)}
                   alt={previewAsset.file_name}
                   className="w-full h-full object-contain"
                 />

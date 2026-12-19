@@ -23,6 +23,7 @@ import {
   inventoryAdjustments as initialAdjustments,
 } from "@/data/seed-data";
 import { siteConfig } from "@/lib/siteConfig";
+import { resolveWebsiteAsset } from "@/lib/media-url";
 
 const seedQuotes: Quote[] = [
   {
@@ -125,8 +126,8 @@ const seedMedia: MediaAsset[] = [
   {
     id: "media-1",
     file_name: "safarian-main.jpg",
-    file_url: "/images/products/safarian-main.jpg",
-    file_size_bytes: 664245,
+    file_url: resolveWebsiteAsset("products/safarian-main.jpg"),
+    file_size_bytes: 89795,
     mime_type: "image/jpeg",
     folder: "products",
     created_at: new Date(Date.now() - 3600000 * 240).toISOString(),
@@ -134,7 +135,7 @@ const seedMedia: MediaAsset[] = [
   {
     id: "media-2",
     file_name: "plywood-18mm-special.jpg",
-    file_url: "/images/products/plywood-18mm-special.jpg",
+    file_url: resolveWebsiteAsset("products/plywood-18mm-special.jpg"),
     file_size_bytes: 792933,
     mime_type: "image/jpeg",
     folder: "products",
@@ -143,7 +144,7 @@ const seedMedia: MediaAsset[] = [
   {
     id: "media-3",
     file_name: "plywood-16mm-stack.jpg",
-    file_url: "/images/products/plywood-16mm-stack.jpg",
+    file_url: resolveWebsiteAsset("products/plywood-16mm-stack.jpg"),
     file_size_bytes: 699264,
     mime_type: "image/jpeg",
     folder: "products",
@@ -152,7 +153,7 @@ const seedMedia: MediaAsset[] = [
   {
     id: "media-4",
     file_name: "safarian-detail.jpg",
-    file_url: "/images/products/safarian-detail.jpg",
+    file_url: resolveWebsiteAsset("products/safarian-detail.jpg"),
     file_size_bytes: 735075,
     mime_type: "image/jpeg",
     folder: "gallery",

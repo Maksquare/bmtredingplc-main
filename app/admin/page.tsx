@@ -23,11 +23,7 @@ import { AdminOnboardingTour } from "@/components/admin/AdminOnboardingTour";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { useToast } from "@/lib/toast-context";
 
-export default function AdminDashboardPage({
-  onOpenSidebar,
-}: {
-  onOpenSidebar?: () => void;
-}) {
+export default function AdminDashboardPage() {
   const { products, categories, quotes, inquiries, partners } = useAdminData();
   const { showToast } = useToast();
 
@@ -74,7 +70,6 @@ export default function AdminDashboardPage({
       <AdminHeader
         title="Dashboard Overview"
         subtitle="Real-time timber wholesale inventory, contractor quotes, and lead pipeline"
-        onOpenSidebar={onOpenSidebar || (() => {})}
         action={
           <div className="flex items-center gap-2">
             <Button

@@ -10,8 +10,18 @@ export const siteConfig = {
   name: "bmtradingplc",
   legalName: "bmtradingplc",
   domain: "bmtradingplc.com",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://bmtradingplc.com",
-  assetsUrl: process.env.NEXT_PUBLIC_ASSETS_BASE_URL || "https://files.bmtradingplc.com",
+  url: (
+    process.env.NEXT_PUBLIC_APP_URL ||
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://bmtradingplc.com"
+  ).replace(/\/$/, ""),
+  assetsUrl: (
+    process.env.CPANEL_REMOTE_PUBLIC_BASE_URL ||
+    process.env.CPANEL_PUBLIC_ASSET_BASE_URL ||
+    process.env.NEXT_PUBLIC_CPANEL_MEDIA_URL ||
+    process.env.NEXT_PUBLIC_ASSETS_BASE_URL ||
+    "https://bmtradingplc.com/assets/uploads"
+  ).replace(/\/$/, ""),
   description:
     "Over 10 years supplying Safarian boards (03mm, 06mm, 08mm, 12mm) and precision Plywood (16mm and 18mm special product) from our Werabe factory and Addis Ababa office.",
   tagline: "Safarian Boards & Structural Plywood Solutions",

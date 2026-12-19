@@ -180,7 +180,15 @@ export interface MediaAsset {
   file_url: string;
   file_size_bytes?: number;
   mime_type?: string;
-  folder: "products" | "gallery" | "specs" | "brand" | "general";
+  folder:
+    | "products"
+    | "categories"
+    | "company"
+    | "documents"
+    | "gallery"
+    | "specs"
+    | "brand"
+    | "general";
   created_at: string;
 }
 

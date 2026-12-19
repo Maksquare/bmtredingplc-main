@@ -23,6 +23,7 @@ import { Container } from "@/components/ui/Container";
 import { PartnerLogoBadge } from "@/components/ui/PartnerLogoBadge";
 import { partners } from "@/data/seed-data";
 import { siteConfig } from "@/lib/siteConfig";
+import { resolveWebsiteAsset } from "@/lib/media-url";
 
 const DynamicProductLightbox = dynamic(
   () => import("@/components/products/ProductLightbox").then((m) => m.ProductLightbox),
@@ -43,28 +44,28 @@ const SAFARIAN_PHOTO_SPECS: ProductPhotoSpec[] = [
     gauge: "03mm",
     plies: 3,
     use: "Cabinet backs & drawer bottoms",
-    image: "/images/products/safarian-main.jpg",
+    image: resolveWebsiteAsset("products/safarian-main.jpg"),
     alt: "Safarian 03mm to 12mm graduated panel sheets showing smooth calibrated top face veneer",
   },
   {
     gauge: "06mm",
     plies: 5,
     use: "Recessed panels & interior linings",
-    image: "/images/products/safarian-detail.jpg",
+    image: resolveWebsiteAsset("products/safarian-detail.jpg"),
     alt: "Close-up of stacked 06mm Safarian boards showing tightly bonded multi-ply core",
   },
   {
     gauge: "08mm",
     plies: 5,
     use: "Doors, shelving & shopfit partitions",
-    image: "/images/products/safarian-tiered.jpg",
+    image: resolveWebsiteAsset("products/safarian-tiered.jpg"),
     alt: "Calibrated 08mm Safarian hardwood boards stacked in ascending thickness profile",
   },
   {
     gauge: "12mm",
     plies: 7,
     use: "Heavy boxes & structural frames",
-    image: "/images/products/safarian-workshop.jpg",
+    image: resolveWebsiteAsset("products/safarian-workshop.jpg"),
     alt: "Stacked 12mm Safarian furniture-grade structural boards ready for commercial joinery",
   },
 ];
@@ -74,14 +75,14 @@ const PLYWOOD_PHOTO_SPECS: ProductPhotoSpec[] = [
     gauge: "16mm",
     plies: 9,
     use: "Wardrobes, heavy worktops & millwork",
-    image: "/images/products/plywood-16mm-stack.jpg",
+    image: resolveWebsiteAsset("products/plywood-16mm-stack.jpg"),
     alt: "Wholesale warehouse pallet stack of 16mm structural commercial plywood sheets",
   },
   {
     gauge: "18mm",
     plies: 11,
     use: "Special Product flagship heavy architecture board",
-    image: "/images/products/plywood-18mm-special.jpg",
+    image: resolveWebsiteAsset("products/plywood-18mm-special.jpg"),
     alt: "18mm Special Product flagship 11-ply heavy structural plywood sheets in sunlit showroom",
     special: true,
   },

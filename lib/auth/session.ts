@@ -14,7 +14,9 @@ export interface StaffSessionPayload {
 function getSessionSecret(): string {
   return (
     process.env.AUTH_SESSION_SECRET ||
+    process.env.SUPABASE_SECRET_KEY ||
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.CPANEL_REMOTE_API_SECRET ||
     process.env.CPANEL_UPLOAD_SECRET ||
     "bmtradingplc-dev-session-signing-secret-2026"
   );

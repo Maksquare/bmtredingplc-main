@@ -1,23 +1,31 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, PencilSimple, Trash, Star, X } from "@phosphor-icons/react";
+import {
+  Plus,
+  PencilSimple,
+  Trash,
+  Star,
+  X,
+  UploadSimple,
+  CircleNotch,
+  WarningCircle,
+} from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { Testimonial } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { PartnerLogoBadge } from "@/components/ui/PartnerLogoBadge";
+import { uploadAssetToCpanel } from "@/lib/client-upload";
 
-export default function AdminTestimonialsPage({
-  onOpenSidebar,
-}: {
-  onOpenSidebar?: () => void;
-}) {
-  const { testimonials, partners, addTestimonial, updateTestimonial, deleteTestimonial } = useAdminData();
+export default function AdminTestimonialsPage() {
+  const { testimonials, partners, addTestimonial, updateTestimonial, deleteTestimonial, addMediaAsset } = useAdminData();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<Testimonial | null>(null);
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
     client_name: "",
@@ -32,6 +40,7 @@ export default function AdminTestimonialsPage({
 
   const handleOpenCreate = () => {
     setEditingItem(null);
+    setUploadError(null);
     setFormData({
       client_name: "",
       company: "",
@@ -47,6 +56,7 @@ export default function AdminTestimonialsPage({
 
   const handleOpenEdit = (t: Testimonial) => {
     setEditingItem(t);
+    setUploadError(null);
     setFormData({
       client_name: t.client_name,
       company: t.company,
@@ -58,6 +68,22 @@ export default function AdminTestimonialsPage({
       is_active: t.is_active,
     });
     setIsModalOpen(true);
+  };
+
+  const handleAvatarUpload = async (file: File) => {
+    setIsUploadingAvatar(true);
+    setUploadError(null);
+    try {
+      const asset = await uploadAssetToCpanel(file, "company", { imagesOnly: true });
+      addMediaAsset(asset);
+      setFormData((prev) => ({ ...prev, avatar_url: asset.file_url }));
+    } catch (err: unknown) {
+      setUploadError(
+        err instanceof Error ? err.message : "Failed to upload company logo to cPanel."
+      );
+    } finally {
+      setIsUploadingAvatar(false);
+    }
   };
 
   const handleSave = (e: React.FormEvent) => {
@@ -86,7 +112,6 @@ export default function AdminTestimonialsPage({
       <AdminHeader
         title="Verified Client Testimonials CMS"
         subtitle={`Managing ${testimonials.length} contractor reviews & project endorsements`}
-        onOpenSidebar={onOpenSidebar || (() => {})}
         action={
           <Button
             variant="amber"
@@ -234,14 +259,41 @@ export default function AdminTestimonialsPage({
               </div>
             </div>
 
-            <div className="space-y-1">
-              <label className="font-bold text-charcoal block">Company Logo Image Path / URL</label>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <label className="font-bold text-charcoal block">Company Logo Image (cPanel)</label>
+                <label className="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px] transition-colors">
+                  {isUploadingAvatar ? (
+                    <CircleNotch className="w-3.5 h-3.5 animate-spin" weight="bold" />
+                  ) : (
+                    <UploadSimple className="w-3.5 h-3.5" weight="bold" />
+                  )}
+                  <span>{isUploadingAvatar ? "Uploading..." : "Upload Logo to cPanel"}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    disabled={isUploadingAvatar}
+                    onChange={(e) => {
+                      if (e.target.files && e.target.files[0]) {
+                        handleAvatarUpload(e.target.files[0]);
+                      }
+                    }}
+                  />
+                </label>
+              </div>
+              {uploadError && (
+                <div className="p-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[11px] flex items-center gap-1.5">
+                  <WarningCircle className="w-3.5 h-3.5 shrink-0" weight="fill" />
+                  <span>{uploadError}</span>
+                </div>
+              )}
               <div className="flex items-center gap-3">
                 <input
                   type="text"
                   value={formData.avatar_url}
                   onChange={(e) => setFormData({ ...formData, avatar_url: e.target.value })}
-                  placeholder="/images/partners/midroc.jpg"
+                  placeholder="/assets/uploads/company/midroc.jpg"
                   className="flex-1 h-10 px-3 bg-cream-surface/60 rounded-xl border border-cream-border text-charcoal font-medium focus:bg-white focus:border-amber-oak focus:outline-none"
                 />
                 <PartnerLogoBadge

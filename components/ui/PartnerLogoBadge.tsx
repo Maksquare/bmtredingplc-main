@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { resolveWebsiteAsset } from "@/lib/media-url";
 
 interface PartnerLogoBadgeProps {
   logoUrl?: string;
@@ -24,6 +25,7 @@ export function PartnerLogoBadge({
   className,
 }: PartnerLogoBadgeProps) {
   const [failed, setFailed] = useState(false);
+  const resolvedLogo = logoUrl ? resolveWebsiteAsset(logoUrl) : "";
 
   const sizeClasses = {
     sm: "h-9 min-w-[2.5rem] px-2 rounded-lg",
@@ -43,7 +45,7 @@ export function PartnerLogoBadge({
     lg: { width: 140, height: 40 },
   }[size];
 
-  if (!logoUrl || failed) {
+  if (!resolvedLogo || failed) {
     return (
       <div
         className={cn(
@@ -66,11 +68,11 @@ export function PartnerLogoBadge({
       )}
     >
       <Image
-        src={logoUrl}
+        src={resolvedLogo}
         alt={`${name} logo`}
         width={dims.width}
         height={dims.height}
-        unoptimized={!logoUrl.startsWith("/")}
+        unoptimized={!resolvedLogo.startsWith("/")}
         onError={() => setFailed(true)}
         className={cn(imgClasses, "object-contain select-none")}
       />

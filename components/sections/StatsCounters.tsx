@@ -13,6 +13,7 @@ import {
 } from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Container } from "@/components/ui/Container";
+import { resolveWebsiteAsset } from "@/lib/media-url";
 
 export function StatsCounters() {
   return (
@@ -85,7 +86,7 @@ export function StatsCounters() {
             <div className="special-product-card rounded-[2rem] bg-white p-3.5 border border-[#C8832A]/45">
               <div className="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-[#0B241B]">
                 <Image
-                  src="/images/products/plywood-18mm-special.jpg"
+                  src={resolveWebsiteAsset("products/plywood-18mm-special.jpg")}
                   alt="18mm Special Product Plywood layers"
                   fill
                   sizes="(max-width: 1024px) 100vw, 380px"

@@ -2,39 +2,48 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Plus, PencilSimple, Trash, X } from "@phosphor-icons/react";
+import {
+  Plus,
+  PencilSimple,
+  Trash,
+  X,
+  UploadSimple,
+  CircleNotch,
+  WarningCircle,
+} from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { Category } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
+import { resolveWebsiteAsset } from "@/lib/media-url";
+import { uploadAssetToCpanel } from "@/lib/client-upload";
 
-export default function AdminCategoriesPage({
-  onOpenSidebar,
-}: {
-  onOpenSidebar?: () => void;
-}) {
-  const { categories, products, addCategory, updateCategory, deleteCategory } = useAdminData();
+export default function AdminCategoriesPage() {
+  const { categories, products, addCategory, updateCategory, deleteCategory, addMediaAsset } = useAdminData();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
     name: "",
     slug: "",
     description: "",
-    image_url: "/images/products/plywood-18mm-special.jpg",
+    image_url: "/assets/uploads/products/plywood-18mm-special.jpg",
     order_index: 0,
     is_active: true,
   });
 
   const handleOpenCreate = () => {
     setEditingCategory(null);
+    setUploadError(null);
     setFormData({
       name: "",
       slug: "",
       description: "",
-      image_url: "/images/products/plywood-18mm-special.jpg",
+      image_url: "/assets/uploads/products/plywood-18mm-special.jpg",
       order_index: categories.length + 1,
       is_active: true,
     });
@@ -43,6 +52,7 @@ export default function AdminCategoriesPage({
 
   const handleOpenEdit = (cat: Category) => {
     setEditingCategory(cat);
+    setUploadError(null);
     setFormData({
       name: cat.name,
       slug: cat.slug,
@@ -52,6 +62,22 @@ export default function AdminCategoriesPage({
       is_active: cat.is_active,
     });
     setIsModalOpen(true);
+  };
+
+  const handleCategoryImageUpload = async (file: File) => {
+    setIsUploadingImage(true);
+    setUploadError(null);
+    try {
+      const asset = await uploadAssetToCpanel(file, "categories", { imagesOnly: true });
+      addMediaAsset(asset);
+      setFormData((prev) => ({ ...prev, image_url: asset.file_url }));
+    } catch (err: unknown) {
+      setUploadError(
+        err instanceof Error ? err.message : "Failed to upload category image to cPanel."
+      );
+    } finally {
+      setIsUploadingImage(false);
+    }
   };
 
   const handleSave = (e: React.FormEvent) => {
@@ -90,7 +116,6 @@ export default function AdminCategoriesPage({
       <AdminHeader
         title="Product Categories Management"
         subtitle={`Organizing ${categories.length} timber classification lines`}
-        onOpenSidebar={onOpenSidebar || (() => {})}
         action={
           <Button
             variant="amber"
@@ -118,7 +143,7 @@ export default function AdminCategoriesPage({
                   {/* Category Image Preview */}
                   <div className="relative aspect-[16/9] w-full bg-charcoal">
                     <Image
-                      src={cat.image_url || "/images/products/plywood-18mm-special.jpg"}
+                      src={resolveWebsiteAsset(cat.image_url || "products/plywood-18mm-special.jpg")}
                       alt={cat.name}
                       fill
                       sizes="350px"
@@ -232,13 +257,40 @@ export default function AdminCategoriesPage({
               />
             </div>
 
-            <div className="space-y-1">
-              <label className="font-bold text-charcoal block">Image URL</label>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <label className="font-bold text-charcoal block">Category Image (cPanel)</label>
+                <label className="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px] transition-colors">
+                  {isUploadingImage ? (
+                    <CircleNotch className="w-3.5 h-3.5 animate-spin" weight="bold" />
+                  ) : (
+                    <UploadSimple className="w-3.5 h-3.5" weight="bold" />
+                  )}
+                  <span>{isUploadingImage ? "Uploading..." : "Upload Image to cPanel"}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    disabled={isUploadingImage}
+                    onChange={(e) => {
+                      if (e.target.files && e.target.files[0]) {
+                        handleCategoryImageUpload(e.target.files[0]);
+                      }
+                    }}
+                  />
+                </label>
+              </div>
+              {uploadError && (
+                <div className="p-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[11px] flex items-center gap-1.5">
+                  <WarningCircle className="w-3.5 h-3.5 shrink-0" weight="fill" />
+                  <span>{uploadError}</span>
+                </div>
+              )}
               <input
-                type="url"
+                type="text"
                 value={formData.image_url}
                 onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-                placeholder="https://..."
+                placeholder="/assets/uploads/categories/... or https://bmtradingplc.com/assets/uploads/..."
                 className="w-full h-10 px-3 bg-cream-surface/60 rounded-xl border border-cream-border text-charcoal font-medium focus:bg-white focus:border-amber-oak focus:outline-none"
               />
             </div>

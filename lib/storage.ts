@@ -2,13 +2,18 @@ import fs from "fs";
 import path from "path";
 import crypto from "crypto";
 
-// Default upload directory outside the application build tree
+// Default upload directory inside public/assets/uploads or configured path
 const UPLOAD_DIR =
+  process.env.CPANEL_UPLOAD_DIRECTORY ||
   process.env.UPLOAD_DIR ||
-  path.join(process.cwd(), "uploads");
+  path.join(process.cwd(), "public", "assets", "uploads");
 
 const ASSETS_BASE_URL =
-  process.env.NEXT_PUBLIC_ASSETS_BASE_URL || "https://files.bmtradingplc.com";
+  process.env.CPANEL_PUBLIC_ASSET_BASE_URL ||
+  process.env.CPANEL_REMOTE_PUBLIC_BASE_URL ||
+  process.env.NEXT_PUBLIC_CPANEL_MEDIA_URL ||
+  process.env.NEXT_PUBLIC_ASSETS_BASE_URL ||
+  "/assets/uploads";
 
 // Allowed extensions and magic byte signatures
 const ALLOWED_EXTENSIONS = [
@@ -92,11 +97,8 @@ function verifyMagicBytes(buffer: Buffer): string | null {
 export async function uploadFile({
   folder,
   buffer,
-  originalFilename,
-  mimeType,
 }: UploadOptions): Promise<UploadResult> {
-  // 1. Verify extension and magic bytes
-  const extFromName = path.extname(originalFilename).toLowerCase().replace(".", "");
+  // 1. Verify magic bytes
   const detectedExt = verifyMagicBytes(buffer);
 
   if (!detectedExt) {

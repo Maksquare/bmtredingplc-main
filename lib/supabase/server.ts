@@ -1,14 +1,19 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+import {
+  getSupabaseUrl,
+  getSupabasePublicKey,
+  getSupabaseSecretKey,
+} from "./env";
 
 export async function createClient() {
   const cookieStore = await cookies();
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://placeholder-project.supabase.co";
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "placeholder-anon-key";
+  const supabaseUrl = getSupabaseUrl();
+  const supabasePublicKey = getSupabasePublicKey();
 
-  return createServerClient(supabaseUrl, supabaseAnonKey, {
+  return createServerClient(supabaseUrl, supabasePublicKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll();
@@ -28,12 +33,12 @@ export async function createClient() {
 }
 
 /**
- * Server-only Admin Client utilizing the SUPABASE_SERVICE_ROLE_KEY.
+ * Server-only Admin Client utilizing SUPABASE_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY.
  * Never expose this or call it on the client.
  */
 export function createAdminClient() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://placeholder-project.supabase.co";
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "placeholder-service-key";
+  const supabaseUrl = getSupabaseUrl();
+  const serviceRoleKey = getSupabaseSecretKey() || "placeholder-service-key";
 
   return createSupabaseClient(supabaseUrl, serviceRoleKey, {
     auth: {
@@ -42,4 +47,3 @@ export function createAdminClient() {
     },
   });
 }
-

@@ -3,6 +3,7 @@ import { contactApiSchema } from "@/lib/validations";
 import { sendEmail } from "@/lib/email";
 import { siteConfig } from "@/lib/siteConfig";
 import { createAdminClient } from "@/lib/supabase/server";
+import { isSupabaseAdminConfigured } from "@/lib/supabase/env";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
 
 export async function POST(request: NextRequest) {
@@ -43,7 +44,7 @@ export async function POST(request: NextRequest) {
 
     // 1. Database Insertion (Supabase) if configured
     try {
-      if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      if (isSupabaseAdminConfigured()) {
         const supabase = createAdminClient();
         await supabase.from("inquiries").insert({
           id: `inq-${Date.now()}`,

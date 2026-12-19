@@ -26,12 +26,10 @@ import { Product, ProductSpecs } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { resolveWebsiteAsset } from "@/lib/media-url";
+import { uploadAssetToCpanel } from "@/lib/client-upload";
 
-export default function AdminProductsPage({
-  onOpenSidebar,
-}: {
-  onOpenSidebar?: () => void;
-}) {
+export default function AdminProductsPage() {
   const {
     products,
     categories,
@@ -85,7 +83,7 @@ export default function AdminProductsPage({
     moisture_content: "8% – 12%",
     formaldehyde_emission: "E0 / CARB Phase 2",
     applications: "High-Rise Concrete Formwork, Structural Slabs",
-    imageUrl: "/images/products/plywood-18mm-special.jpg",
+    imageUrl: "/assets/uploads/products/plywood-18mm-special.jpg",
     is_featured: false,
     status: "published" as Product["status"],
   });
@@ -152,57 +150,23 @@ export default function AdminProductsPage({
   const handleImageUpload = async (file: File, isSecondaryAngle: boolean = false) => {
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-      setUploadError("Please select a valid image file (JPG, PNG, WEBP, AVIF, SVG).");
-      return;
-    }
-
-    if (file.size > 25 * 1024 * 1024) {
-      setUploadError("Image size exceeds 25MB limit.");
-      return;
-    }
-
     setIsUploading(true);
     setUploadError(null);
 
     try {
-      const body = new FormData();
-      body.append("file", file);
-      body.append("folder", "products");
-
-      const res = await fetch("/api/uploads", {
-        method: "POST",
-        body,
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to upload image");
-      }
-
-      if (data.asset) {
-        addMediaAsset(data.asset);
-        if (isSecondaryAngle) {
-          setGalleryImages((prev) => [...prev, data.asset.file_url]);
-        } else {
-          setFormData((prev) => ({ ...prev, imageUrl: data.asset.file_url }));
-        }
+      const asset = await uploadAssetToCpanel(file, "products", { imagesOnly: true });
+      addMediaAsset(asset);
+      if (isSecondaryAngle) {
+        setGalleryImages((prev) => [...prev, asset.file_url]);
+      } else {
+        setFormData((prev) => ({ ...prev, imageUrl: asset.file_url }));
       }
     } catch (err: unknown) {
-      console.warn("Server upload failed, using object URL fallback:", err);
-      const fallbackUrl = URL.createObjectURL(file);
-      addMediaAsset({
-        file_name: file.name,
-        file_url: fallbackUrl,
-        file_size_bytes: file.size,
-        mime_type: file.type,
-        folder: "products",
-      });
-      if (isSecondaryAngle) {
-        setGalleryImages((prev) => [...prev, fallbackUrl]);
-      } else {
-        setFormData((prev) => ({ ...prev, imageUrl: fallbackUrl }));
-      }
+      setUploadError(
+        err instanceof Error
+          ? err.message
+          : "Upload to cPanel failed. Ensure cPanel storage is configured and try again."
+      );
     } finally {
       setIsUploading(false);
     }
@@ -252,7 +216,7 @@ export default function AdminProductsPage({
     const finalImages =
       allImages.length > 0
         ? allImages
-        : ["/images/products/plywood-18mm-special.jpg"];
+        : [resolveWebsiteAsset("products/plywood-18mm-special.jpg")];
 
     if (editingProduct) {
       updateProduct(editingProduct.id, {
@@ -379,7 +343,6 @@ export default function AdminProductsPage({
       <AdminHeader
         title="Products & Specifications CMS"
         subtitle={`Managing ${products.length} industrial timber and engineered plywood products`}
-        onOpenSidebar={onOpenSidebar || (() => {})}
         action={
           <Button
             variant="amber"
@@ -549,7 +512,9 @@ export default function AdminProductsPage({
               <tbody className="divide-y divide-cream-border/60">
                 {filteredProducts.map((p) => {
                   const cat = categories.find((c) => c.id === p.category_id);
-                  const img = p.images[0] || "/images/products/plywood-18mm-special.jpg";
+                  const img = resolveWebsiteAsset(
+                    p.images[0] || "products/plywood-18mm-special.jpg"
+                  );
                   const isSelected = selectedIds.includes(p.id);
 
                   return (
@@ -919,7 +884,7 @@ export default function AdminProductsPage({
                     <div className="flex items-center gap-3 p-3 bg-white rounded-xl border border-cream-border shadow-xs">
                       <div className="relative w-20 h-16 rounded-lg overflow-hidden bg-charcoal border border-cream-border shrink-0">
                         <img
-                          src={formData.imageUrl}
+                          src={resolveWebsiteAsset(formData.imageUrl)}
                           alt="Primary preview"
                           className="w-full h-full object-cover"
                         />
@@ -989,7 +954,7 @@ export default function AdminProductsPage({
                                 Click to browse or drag &amp; drop product photo
                               </span>
                               <span className="text-[11px] text-charcoal-muted">
-                                Supports JPG, PNG, WEBP, AVIF up to 25MB (saved to /api/uploads/products)
+                                Supports JPG, PNG, WEBP, AVIF up to 25MB (uploaded to cPanel /assets/uploads/products)
                               </span>
                             </div>
                           </>
@@ -1029,7 +994,7 @@ export default function AdminProductsPage({
                           }`}
                         >
                           <img
-                            src={asset.file_url}
+                            src={resolveWebsiteAsset(asset.file_url)}
                             alt={asset.file_name}
                             className="w-full h-full object-cover"
                           />
@@ -1052,13 +1017,13 @@ export default function AdminProductsPage({
                     type="url"
                     value={formData.imageUrl}
                     onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                    placeholder="/images/products/plywood-18mm-special.jpg or CDN link"
+                    placeholder="/assets/uploads/products/plywood-18mm-special.jpg or CDN link"
                     className="w-full h-10 px-3 bg-white rounded-xl border border-cream-border text-charcoal font-medium focus:border-amber-oak focus:outline-none text-xs"
                   />
                   {formData.imageUrl && (
                     <div className="flex items-center gap-2 pt-1">
                       <div className="w-12 h-10 rounded-md overflow-hidden bg-charcoal border border-cream-border shrink-0">
-                        <img src={formData.imageUrl} alt="preview" className="w-full h-full object-cover" />
+                        <img src={resolveWebsiteAsset(formData.imageUrl)} alt="preview" className="w-full h-full object-cover" />
                       </div>
                       <span className="text-[11px] text-charcoal-muted truncate font-mono">{formData.imageUrl}</span>
                     </div>
@@ -1101,7 +1066,7 @@ export default function AdminProductsPage({
                         key={idx}
                         className="relative shrink-0 w-20 aspect-[16/10] rounded-lg overflow-hidden border border-cream-border group"
                       >
-                        <img src={imgUrl} alt={`Angle ${idx + 2}`} className="w-full h-full object-cover" />
+                        <img src={resolveWebsiteAsset(imgUrl)} alt={`Angle ${idx + 2}`} className="w-full h-full object-cover" />
                         <span className="absolute bottom-0.5 left-0.5 text-[8px] font-bold text-white bg-black/70 px-1 rounded">
                           Angle {idx + 2}
                         </span>

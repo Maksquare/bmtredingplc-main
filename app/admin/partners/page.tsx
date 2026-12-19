@@ -1,23 +1,31 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, PencilSimple, Trash, X, ArrowSquareOut } from "@phosphor-icons/react";
+import {
+  Plus,
+  PencilSimple,
+  Trash,
+  X,
+  ArrowSquareOut,
+  UploadSimple,
+  CircleNotch,
+  WarningCircle,
+} from "@phosphor-icons/react";
 import { useAdminData } from "@/lib/admin-store";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { Partner } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { PartnerLogoBadge } from "@/components/ui/PartnerLogoBadge";
+import { uploadAssetToCpanel } from "@/lib/client-upload";
 
-export default function AdminPartnersPage({
-  onOpenSidebar,
-}: {
-  onOpenSidebar?: () => void;
-}) {
-  const { partners, addPartner, updatePartner, deletePartner } = useAdminData();
+export default function AdminPartnersPage() {
+  const { partners, addPartner, updatePartner, deletePartner, addMediaAsset } = useAdminData();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingPartner, setEditingPartner] = useState<Partner | null>(null);
+  const [isUploadingLogo, setIsUploadingLogo] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -30,6 +38,7 @@ export default function AdminPartnersPage({
 
   const handleOpenCreate = () => {
     setEditingPartner(null);
+    setUploadError(null);
     setFormData({
       name: "",
       category: "Commercial & Home Furniture",
@@ -43,6 +52,7 @@ export default function AdminPartnersPage({
 
   const handleOpenEdit = (p: Partner) => {
     setEditingPartner(p);
+    setUploadError(null);
     setFormData({
       name: p.name,
       category: p.category || "Commercial & Home Furniture",
@@ -52,6 +62,22 @@ export default function AdminPartnersPage({
       order_index: p.order_index,
     });
     setIsModalOpen(true);
+  };
+
+  const handleLogoUpload = async (file: File) => {
+    setIsUploadingLogo(true);
+    setUploadError(null);
+    try {
+      const asset = await uploadAssetToCpanel(file, "company", { imagesOnly: true });
+      addMediaAsset(asset);
+      setFormData((prev) => ({ ...prev, logo_url: asset.file_url }));
+    } catch (err: unknown) {
+      setUploadError(
+        err instanceof Error ? err.message : "Failed to upload partner logo to cPanel."
+      );
+    } finally {
+      setIsUploadingLogo(false);
+    }
   };
 
   const handleSave = (e: React.FormEvent) => {
@@ -90,7 +116,6 @@ export default function AdminPartnersPage({
       <AdminHeader
         title="Client Partners & Logo Showcase"
         subtitle={`Managing ${partners.length} client partners with official branding logos`}
-        onOpenSidebar={onOpenSidebar || (() => {})}
         action={
           <Button
             variant="amber"
@@ -211,14 +236,41 @@ export default function AdminPartnersPage({
               />
             </div>
 
-            <div className="space-y-1">
-              <label className="font-bold text-charcoal block">Official Logo Image Path / URL</label>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <label className="font-bold text-charcoal block">Official Logo Image (cPanel)</label>
+                <label className="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px] transition-colors">
+                  {isUploadingLogo ? (
+                    <CircleNotch className="w-3.5 h-3.5 animate-spin" weight="bold" />
+                  ) : (
+                    <UploadSimple className="w-3.5 h-3.5" weight="bold" />
+                  )}
+                  <span>{isUploadingLogo ? "Uploading..." : "Upload Logo to cPanel"}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    disabled={isUploadingLogo}
+                    onChange={(e) => {
+                      if (e.target.files && e.target.files[0]) {
+                        handleLogoUpload(e.target.files[0]);
+                      }
+                    }}
+                  />
+                </label>
+              </div>
+              {uploadError && (
+                <div className="p-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[11px] flex items-center gap-1.5">
+                  <WarningCircle className="w-3.5 h-3.5 shrink-0" weight="fill" />
+                  <span>{uploadError}</span>
+                </div>
+              )}
               <div className="flex items-center gap-3">
                 <input
                   type="text"
                   value={formData.logo_url}
                   onChange={(e) => setFormData({ ...formData, logo_url: e.target.value })}
-                  placeholder="/images/partners/midroc.jpg"
+                  placeholder="/assets/uploads/company/midroc.jpg"
                   className="flex-1 h-10 px-3 bg-cream-surface/60 rounded-xl border border-cream-border text-charcoal font-medium focus:bg-white focus:border-amber-oak focus:outline-none"
                 />
                 <PartnerLogoBadge

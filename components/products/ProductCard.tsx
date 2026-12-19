@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { resolveWebsiteAsset } from "@/lib/media-url";
 import {
   ArrowRight,
   Stack,
@@ -25,12 +26,13 @@ export function ProductCard({ product }: { product: Product }) {
   const isLowStock = product.stock_status === "low_stock";
   const hasSpecialVariant = product.variants?.some((v) => v.is_special);
 
-  const primaryImage =
+  const rawPrimaryImage =
     !imgError && product.images?.[0]
       ? product.images[0]
       : product.slug === "plywood"
-      ? "/images/products/plywood-18mm-special.jpg"
-      : "/images/products/safarian-main.jpg";
+      ? "products/plywood-18mm-special.jpg"
+      : "products/safarian-main.jpg";
+  const primaryImage = resolveWebsiteAsset(rawPrimaryImage);
 
   return (
     <article

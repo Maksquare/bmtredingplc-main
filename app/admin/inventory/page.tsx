@@ -111,7 +111,6 @@ export default function AdminInventoryPage() {
       <AdminHeader
         title="Yard Inventory & Stock Management"
         subtitle="Live lumber quantities, stock adjustments, negative stock guards, and audit history"
-        onOpenSidebar={() => {}}
       />
 
       {/* Top Inventory Metrics Bar */}

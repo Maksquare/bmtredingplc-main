@@ -10,6 +10,7 @@ import {
   TeamMember,
   BlogPost,
 } from "@/types";
+import { resolveWebsiteAsset } from "@/lib/media-url";
 
 export const categories: Category[] = [
   {
@@ -18,7 +19,7 @@ export const categories: Category[] = [
     slug: "safarian",
     description:
       "Versatile precision wood panels manufactured at our Werabe facility in 4 exact thicknesses (03mm, 06mm, 08mm, and 12mm) for furniture cabinetry, backing panels, interior partitions, and joinery.",
-    image_url: "/images/products/safarian-main.jpg",
+    image_url: resolveWebsiteAsset("products/safarian-main.jpg"),
     order_index: 1,
     is_active: true,
     product_count: 1,
@@ -29,7 +30,7 @@ export const categories: Category[] = [
     slug: "plywood",
     description:
       "High-strength structural and furniture plywood crafted in 16mm and our signature 18mm Special Product thickness — built for heavy-duty commercial carpentry, formwork, and architectural joinery.",
-    image_url: "/images/products/plywood-18mm-special.jpg",
+    image_url: resolveWebsiteAsset("products/plywood-18mm-special.jpg"),
     order_index: 2,
     is_active: true,
     product_count: 1,
@@ -48,10 +49,10 @@ export const products: Product[] = [
     category_id: "cat-1",
     category_name: "Safarian",
     images: [
-      "/images/products/safarian-workshop.jpg",
-      "/images/products/safarian-main.jpg",
-      "/images/products/safarian-detail.jpg",
-      "/images/products/safarian-tiered.jpg",
+      resolveWebsiteAsset("products/safarian-workshop.jpg"),
+      resolveWebsiteAsset("products/safarian-main.jpg"),
+      resolveWebsiteAsset("products/safarian-detail.jpg"),
+      resolveWebsiteAsset("products/safarian-tiered.jpg"),
     ],
     specs: {
       thickness: "03mm, 06mm, 08mm, 12mm",
@@ -119,8 +120,8 @@ export const products: Product[] = [
     category_id: "cat-2",
     category_name: "Plywood",
     images: [
-      "/images/products/plywood-18mm-special.jpg",
-      "/images/products/plywood-16mm-stack.jpg",
+      resolveWebsiteAsset("products/plywood-18mm-special.jpg"),
+      resolveWebsiteAsset("products/plywood-16mm-stack.jpg"),
     ],
     specs: {
       thickness: "16mm, 18mm (Special Product)",
@@ -172,7 +173,7 @@ export const partners: Partner[] = [
     name: "MIDROC Investment Group",
     category: "Commercial & Civil Development",
     initials: "MIG",
-    logo_url: "/images/partners/midroc.jpg",
+    logo_url: resolveWebsiteAsset("company/midroc.jpg"),
     website_url: "https://www.midrocinvestmentgroup.com",
     order_index: 1,
     is_active: true,
@@ -182,7 +183,7 @@ export const partners: Partner[] = [
     name: "Mina Furniture",
     category: "Commercial & Home Furniture",
     initials: "MF",
-    logo_url: "/images/partners/mina-furniture.jpg",
+    logo_url: resolveWebsiteAsset("company/mina-furniture.jpg"),
     website_url: "https://minafurnitureet.com",
     order_index: 2,
     is_active: true,
@@ -192,7 +193,7 @@ export const partners: Partner[] = [
     name: "Warit Furniture",
     category: "Fine Joinery & Interiors",
     initials: "WF",
-    logo_url: "/images/partners/warit-furniture.png",
+    logo_url: resolveWebsiteAsset("company/warit-furniture.png"),
     website_url: "https://www.warytwoodworks.com",
     order_index: 3,
     is_active: true,
@@ -202,7 +203,7 @@ export const partners: Partner[] = [
     name: "Classic Furniture",
     category: "Bespoke Cabinetry & Furnishings",
     initials: "CF",
-    logo_url: "/images/partners/classic-furniture.jpg",
+    logo_url: resolveWebsiteAsset("company/classic-furniture.jpg"),
     website_url: "https://www.instagram.com/classic_furniture_ethio/",
     order_index: 4,
     is_active: true,
@@ -218,7 +219,7 @@ export const testimonials: Testimonial[] = [
     content:
       "Large-scale developments demand timber supply partners who deliver uniform thickness and structural strength without fail. bmtradingplc's 18mm special plywood and consistent dispatch from Werabe to our Addis Ababa sites have kept our finishing and carpentry schedules running smoothly across multiple landmark builds.",
     rating: 5,
-    avatar_url: "/images/partners/midroc.jpg",
+    avatar_url: resolveWebsiteAsset("company/midroc.jpg"),
     project_type: "Commercial & Residential Developments",
     is_active: true,
   },
@@ -230,7 +231,7 @@ export const testimonials: Testimonial[] = [
     content:
       "In fine furniture production, every millimeter of board calibration counts. Whether we are working with 3mm and 6mm Safarian boards for clean cabinet backing or building full carcasses with 12mm and 18mm plywood, bmtradingplc sheets cut cleanly on our saws, hold fasteners firmly, and arrive reliably every time.",
     rating: 5,
-    avatar_url: "/images/partners/mina-furniture.jpg",
+    avatar_url: resolveWebsiteAsset("company/mina-furniture.jpg"),
     project_type: "Series & Custom Furniture Line",
     is_active: true,
   },
@@ -242,7 +243,7 @@ export const testimonials: Testimonial[] = [
     content:
       "Our clients expect heirloom-grade wardrobes, dining sets, and architectural woodwork that stay perfectly flat for decades. bmtradingplc's 18mm special plywood has become the trusted backbone of our workshop — giving our craftsmen clean edges, smooth surfaces, and peace of mind on every bespoke commission.",
     rating: 5,
-    avatar_url: "/images/partners/classic-furniture.jpg",
+    avatar_url: resolveWebsiteAsset("company/classic-furniture.jpg"),
     project_type: "Bespoke Luxury Cabinetry",
     is_active: true,
   },

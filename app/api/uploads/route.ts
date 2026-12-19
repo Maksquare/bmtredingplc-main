@@ -64,8 +64,9 @@ export async function POST(request: NextRequest) {
     const formData = await request.formData();
     const file = formData.get("file") as File | null;
     const rawFolder = (formData.get("folder") as string) || "products";
-    const allowedFolders = ["products", "gallery", "specs", "brand", "general"];
+    const allowedFolders = ["products", "categories", "company", "documents", "gallery", "specs", "brand", "general"];
     const folder = allowedFolders.includes(rawFolder) ? rawFolder : "products";
+    const preserveName = formData.get("preserve_name") === "1";
 
     if (!file) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
@@ -93,7 +94,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const result = await uploadFileToCpanel({ file, folder });
+    const result = await uploadFileToCpanel({ file, folder, preserveName });
     if (!result.success || !result.file_url) {
       return NextResponse.json(
         { error: result.error || "Failed to store file to cPanel" },
@@ -107,7 +108,7 @@ export async function POST(request: NextRequest) {
       file_url: result.file_url,
       file_size_bytes: result.file_size_bytes,
       mime_type: result.mime_type,
-      folder: result.folder as "products" | "gallery" | "specs" | "brand" | "general",
+      folder: result.folder as "products" | "categories" | "company" | "documents" | "gallery" | "specs" | "brand" | "general",
       created_at: new Date().toISOString(),
       storage_type: result.storage_type,
     };
